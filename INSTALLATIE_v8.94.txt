@@ -1,0 +1,15 @@
+Versie 8.94: wisselen van Google-account.
+
+Wat is er veranderd:
+- Bij "Inloggen met Google" toont Google nu altijd de accountkeuze (prompt=select_account).
+  Na uitloggen logt de app dus niet meer stilletjes in met het laatst gebruikte account.
+- Geldt voor de app (app.js), de uitdagingen (competition.js) en de beheerpagina (admin.js).
+- Uitloggen deed al echt signOut; dat is ongewijzigd.
+- firestore.rules is NIET gewijzigd (blijft v8.92). functions/index.js is NIET gewijzigd.
+- De Google Sheets-import (beheer) is ongewijzigd.
+
+Wat je zelf nog moet doen:
+- Niets te deployen. Open de app en laat hem bijwerken naar 8.94 (melding "Nieuwe versie beschikbaar",
+  of app sluiten en opnieuw openen).
+- Testen: Instellingen > Uitloggen, daarna Inloggen met Google: je krijgt nu de accountkeuze.
+- Staat het andere account nog niet in de lijst? Kies "Een ander account gebruiken" in het Google-venster.

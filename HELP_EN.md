@@ -1,3 +1,6 @@
+### v8.94
+Version 8.94: switching Google accounts. When you log in, Google now always asks which account to use, also after logging out. This makes it easy to switch to another Google account on Android and in the browser.
+
 ### v8.93
 Version 8.93: firestore.rules is now published automatically. A GitHub Action (Firestore-regels publiceren) deploys the rules to Firebase on every push to main that changes firestore.rules, and can also be started by hand. One-time setup: a service account key as repository secret FIREBASE_SERVICE_ACCOUNT. Until that secret exists, the rules must still be pasted into the Firebase console by hand.
 

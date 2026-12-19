@@ -1,3 +1,7 @@
+## v8.94 - Wisselen van Google-account
+Versie 8.94: van Google-account wisselen. Bij inloggen vraagt Google nu altijd welk account je wilt gebruiken, ook na uitloggen. Zo kun je op Android en in de browser makkelijk overstappen naar een ander Google-account.
+Technisch: GoogleAuthProvider met setCustomParameters({prompt:'select_account'}) in app.js, competition.js en admin.js. Uitloggen deed al signOut(auth). firestore.rules en functions/index.js niet gewijzigd.
+
 ## v8.93 - Firestore-regels automatisch publiceren
 Versie 8.93: firestore.rules gaat nu automatisch live. Een GitHub-actie (Firestore-regels publiceren) publiceert de regels naar Firebase bij elke push naar main waarin firestore.rules wijzigt, en kan ook met de hand gestart worden. Eenmalig nodig: een serviceaccount-sleutel als secret FIREBASE_SERVICE_ACCOUNT in de repo. Zolang dat secret ontbreekt, moeten de regels nog met de hand in de Firebase-console geplakt worden.
 Technisch: nieuw .github/workflows/deploy-firestore-rules.yml (firebase-tools@13, deploy --only firestore:rules, project spanish-vocabulary-trainer; trigger push naar main op firestore.rules/firebase.json en workflow_dispatch). firebase.json wees al naar firestore.rules. firestore.rules zelf niet gewijzigd. Sleutel staat alleen als GitHub-secret, nooit in de repo.

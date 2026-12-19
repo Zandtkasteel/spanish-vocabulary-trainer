@@ -2,13 +2,15 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {getFunctions,httpsCallable} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js';
 import {firebaseConfig} from './firebase-config.js';
+// v8.94: altijd Google-accountkeuze tonen, zodat wisselen van account na uitloggen kan
+const googleProvider=()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return p;};
 const $=id=>document.getElementById(id),owner='zandtkasteel@gmail.com';
 const status=text=>$('status').textContent=text;
 if(firebaseConfig.apiKey==='REPLACE_ME')status('Vul eerst firebase-config.js in.');
 else {
  const app=initializeApp(firebaseConfig),auth=getAuth(app),fn=getFunctions(app,'us-central1');
  const call=(name,data={})=>httpsCallable(fn,name)(data).then(x=>x.data);
- $('login').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){status('Inloggen mislukt: '+e.message);}};
+ $('login').onclick=async()=>{try{await signInWithPopup(auth,googleProvider());}catch(e){status('Inloggen mislukt: '+e.message);}};
  $('logout').onclick=()=>signOut(auth);
  onAuthStateChanged(auth,async u=>{
   $('admin').hidden=true;

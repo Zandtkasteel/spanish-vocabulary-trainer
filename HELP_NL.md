@@ -1,3 +1,6 @@
+### v8.94
+Versie 8.94: van Google-account wisselen. Bij inloggen vraagt Google nu altijd welk account je wilt gebruiken, ook na uitloggen. Zo kun je op Android en in de browser makkelijk overstappen naar een ander Google-account.
+
 ### v8.93
 Versie 8.93: firestore.rules gaat nu automatisch live. Een GitHub-actie (Firestore-regels publiceren) publiceert de regels naar Firebase bij elke push naar main waarin firestore.rules wijzigt, en kan ook met de hand gestart worden. Eenmalig nodig: een serviceaccount-sleutel als secret FIREBASE_SERVICE_ACCOUNT in de repo. Zolang dat secret ontbreekt, moeten de regels nog met de hand in de Firebase-console geplakt worden.
 

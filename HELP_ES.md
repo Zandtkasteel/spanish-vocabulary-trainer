@@ -1,3 +1,6 @@
+### v8.94
+Versión 8.94: cambiar de cuenta de Google. Al iniciar sesión, Google pregunta ahora siempre qué cuenta usar, también después de cerrar sesión. Así puedes cambiar fácilmente a otra cuenta de Google en Android y en el navegador.
+
 ### v8.93
 Versión 8.93: firestore.rules se publica ahora automáticamente. Una acción de GitHub publica las reglas en Firebase con cada push a main que cambie firestore.rules, y también se puede iniciar a mano. Configuración única: una clave de cuenta de servicio como secreto FIREBASE_SERVICE_ACCOUNT del repositorio. Mientras falte ese secreto, las reglas se siguen pegando a mano en la consola de Firebase.
 

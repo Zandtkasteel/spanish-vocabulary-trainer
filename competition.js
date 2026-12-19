@@ -2,6 +2,8 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {getFirestore,doc,getDoc,setDoc,writeBatch,serverTimestamp,collection,getDocs,getDocsFromServer,getDocFromServer,runTransaction,query,where,onSnapshot} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import {firebaseConfig} from './firebase-config.js';
+// v8.94: altijd Google-accountkeuze tonen, zodat wisselen van account na uitloggen kan
+const googleProvider=()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return p;};
 const $=id=>document.getElementById(id),app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);let user=null,game=null,gameId='',index=0,good=0,mistakes=[],answered=false,username='',directory=new Map(),challengeUnsub=null;
 const msg=t=>$('status').textContent=t;
 // Maximaal aantal openstaande uitdagingen per gebruiker (instelling van de beheerder: settings/challenges, 0-100).
@@ -35,7 +37,7 @@ const pad2=n=>String(n).padStart(2,'0');
 const defaultTitle=()=>{const d=new Date();return 'Uitdaging_'+pad2(d.getDate())+pad2(d.getMonth()+1)+d.getFullYear()+'_'+pad2(d.getHours())+pad2(d.getMinutes())+pad2(d.getSeconds());};
 const isAutoTitle=v=>!v||/^(Spaanse[_ ])?[Uu]itdaging([_ ]\d{8}([_ ]\d{4,6})?)?$/.test(v);
 if($('title'))$('title').value=defaultTitle();
-$('login').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>msg(e.message));
+$('login').onclick=()=>signInWithPopup(auth,googleProvider()).catch(e=>msg(e.message));
 const cleanName=v=>String(v||'').trim().toLowerCase();
 async function loadUsername(){
  if(!user)return;
