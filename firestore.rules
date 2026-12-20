@@ -1,4 +1,4 @@
-// Versie v9.11 – 20 december 2026 (gebruikers reageren, archiveren en verwijderen eigen berichten; werk ook rulesVersion() bij)
+// Versie v9.12 – 20 december 2026 (inlogmethode + laatste login per gebruiker; v9.11: eigen berichten; werk ook rulesVersion() bij)
 rules_version = '2';
 
 service cloud.firestore {
@@ -171,6 +171,21 @@ service cloud.firestore {
                 || getAfter(
                   /databases/$(database)/documents/usernames/$(resource.data.username.lower())
                 ).data.uid != uid
+              )
+            ) ||
+            // v9.12: eigen inlogmethode (Google of e-mail + wachtwoord) en laatste login, max 1x per minuut.
+            (
+              request.resource.data.diff(resource.data)
+                .affectedKeys().hasOnly(['loginMethod', 'providers', 'lastLoginAt'])
+              && request.resource.data.loginMethod == request.auth.token.firebase.sign_in_provider
+              && request.resource.data.loginMethod in ['google.com', 'password']
+              && request.resource.data.providers is list
+              && request.resource.data.providers.size() <= 2
+              && request.resource.data.providers.hasOnly(['google.com', 'password'])
+              && request.resource.data.lastLoginAt == request.time
+              && (
+                !('lastLoginAt' in resource.data)
+                || request.time > resource.data.lastLoginAt + duration.value(60, 's')
               )
             ) ||
             // v8.82: maximaal een uitdaging per 30 seconden (wordt bij aanmaken gecontroleerd).
@@ -699,7 +714,7 @@ service cloud.firestore {
     // rulesVersion() moet gelijk zijn aan de versieregel bovenaan.
     // De testpagina leest diagnostics/rules-<versie>: alleen de live
     // versie is toegestaan, zo blijkt of de console-regels actueel zijn.
-    function rulesVersion() { return 'v9.11'; }
+    function rulesVersion() { return 'v9.12'; }
 
     match /diagnostics/{docId} {
       allow get: if owner()

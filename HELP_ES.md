@@ -1,3 +1,6 @@
+### v9.12
+Versión 9.12: ahora también puedes iniciar sesión con correo y contraseña. Google sigue funcionando. Pulsa 🔑 Iniciar sesión y elige Iniciar sesión con Google, o escribe tu correo y contraseña. ¿Eres nuevo? Elige Crear cuenta y pulsa el enlace del correo de confirmación; podrás practicar cuando el administrador te haya invitado. ¿Olvidaste tu contraseña? Escribe tu correo y pulsa ¿Olvidaste tu contraseña? para recibir un correo y crear una nueva. En Usuarios el administrador ve de cada cuenta el nombre de usuario, el método de inicio de sesión (Google o correo + contraseña), el último inicio de sesión y la fecha de creación. Nadie puede ver las contraseñas, tampoco el administrador.
+
 ### v9.11
 Versión 9.11: en Mis mensajes ahora puedes responder a la respuesta de administración (se muestra toda la conversación), y archivar un mensaje o quitarlo de tu lista. Con Mostrar mensajes archivados los vuelves a ver, y con Restaurar los recuperas. Si respondes, administración vuelve a ver el mensaje como nuevo (rojo).
 

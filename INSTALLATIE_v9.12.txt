@@ -1,0 +1,23 @@
+Spaanse woordentrainer – versie 9.12
+====================================
+
+Inloggen met e-mail en wachtwoord
+- Knop "🔑 Inloggen" opent een inlogvenster: Inloggen met Google (blijft werken) of e-mail + wachtwoord.
+- Account aanmaken: gebruiker krijgt een bevestigingsmail en kan pas inloggen na klikken op de link.
+  Een uitnodiging door de beheerder blijft nodig om te kunnen oefenen.
+- Wachtwoord vergeten?: Firebase stuurt een mail met een link om een nieuw wachtwoord in te stellen.
+- Beheer > Gebruikers toont per gebruiker: gebruikersnaam, inlogmethode (Google / E-mail + wachtwoord),
+  laatst ingelogd en account sinds. Wachtwoorden zijn voor niemand zichtbaar (Firebase slaat ze versleuteld op).
+  Bestaande gebruikers tonen "onbekend" tot ze één keer opnieuw inloggen.
+
+firestore.rules GEWIJZIGD (v9.12): gebruiker mag eigen loginMethod/providers/lastLoginAt bijwerken.
+De GitHub-actie publiceert de regels automatisch. Lukt dat niet: plak firestore.rules in
+Firebase-console > Firestore > Regels en klik Publiceren.
+Download: https://raw.githubusercontent.com/Zandtkasteel/spanish-vocabulary-trainer/main/firestore.rules
+
+Wat moet je zelf doen? (eenmalig)
+1. console.firebase.google.com > project spanish-vocabulary-trainer
+2. Authentication > Sign-in method > Add new provider > E-mail/wachtwoord
+3. Zet "E-mail/wachtwoord" aan (de optie "E-maillink" mag uit blijven) en klik Opslaan.
+Optioneel: Authentication > Templates om de afzender/tekst van de bevestigings- en resetmail aan te passen.
+Alle accounts (ook nog niet bevestigde) zie je in Authentication > Users.

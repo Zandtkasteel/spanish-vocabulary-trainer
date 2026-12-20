@@ -1,3 +1,6 @@
+### v9.12
+Version 9.12: you can now also sign in with email and password. Google sign-in keeps working. Click 🔑 Sign in and choose Sign in with Google, or enter your email address and password. New? Choose Create account and click the link in the confirmation email; you can practise once the administrator has invited you. Forgot your password? Enter your email address and click Forgot password? to receive an email to set a new one. Under Users the administrator sees each account's username, sign-in method (Google or email + password), last sign-in and creation date. Nobody can see passwords, not even the administrator.
+
 ### v9.11
 Version 9.11: in My messages you can now respond to the administrator's reply (the whole conversation is shown), and archive a message or remove it from your list. Show archived messages brings archived ones back into view, and Restore returns them. When you respond, the administrator sees the message as new (red) again.
 

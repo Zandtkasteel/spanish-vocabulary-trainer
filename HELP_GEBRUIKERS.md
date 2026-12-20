@@ -1,3 +1,6 @@
+### v9.12
+Versie 9.12: je kunt nu ook inloggen met e-mail en wachtwoord. Google-inloggen blijft gewoon werken. Klik op 🔑 Inloggen en kies Inloggen met Google, of vul je e-mailadres en wachtwoord in. Nieuw? Kies Account aanmaken en klik op de link in de bevestigingsmail; je kunt oefenen zodra de beheerder je heeft uitgenodigd. Wachtwoord vergeten? Vul je e-mailadres in en klik op Wachtwoord vergeten?, dan krijg je een mail om een nieuw wachtwoord in te stellen. De beheerder ziet bij Gebruikers per account de gebruikersnaam, de inlogmethode (Google of e-mail + wachtwoord), wanneer iemand voor het laatst inlogde en sinds wanneer het account bestaat. Wachtwoorden zelf kan niemand zien, ook de beheerder niet.
+
 ### v9.11
 Versie 9.11: in Mijn berichten kun je nu reageren op het antwoord van de beheerder (het hele gesprek staat onder elkaar), en een bericht archiveren of uit je lijst verwijderen. Gearchiveerde berichten zie je terug met het vinkje Gearchiveerde berichten tonen, en met Terugzetten haal je ze terug. Reageer je, dan krijgt de beheerder het bericht weer als nieuw (rood) te zien.
 
