@@ -1,0 +1,127 @@
+/* v9.05: welkomstscherm bij openen van de app.
+   Logo-animatie, begroeting met naam, live datum en tijd, lokaal weer (Open-Meteo,
+   alleen met toestemming voor locatie) en na 3 seconden automatisch naar het hoofdscherm.
+   Eén keer per browsersessie (terugkomen van de uitdagingspagina toont het niet opnieuw). */
+(()=>{'use strict';
+const DURATION=3000;
+const SEEN_KEY='spaans-welcome-seen-v905';
+const NAME_KEY='spaans-welcome-name';
+const WEATHER_KEY='spaans-welcome-weather';
+const WEATHER_MAX_AGE=30*60*1000;
+try{if(sessionStorage.getItem(SEEN_KEY))return;sessionStorage.setItem(SEEN_KEY,'1');}catch(e){}
+
+let lang='nl';try{lang=localStorage.getItem('spaans-a1-ui-language')||'nl';}catch(e){}
+if(!['nl','en','es'].includes(lang))lang='nl';
+const locale={nl:'nl-NL',en:'en-GB',es:'es-ES'}[lang];
+const T={
+ nl:{morning:'Goedemorgen',afternoon:'Goedemiddag',evening:'Goedenavond',night:'Goedenacht',welcome:'Welkom bij de Spaanse woordentrainer',fun:'Veel plezier met het spelen van deze app! 🎉',weatherLoading:'Weer ophalen…',weatherNone:'',skip:'Tik om verder te gaan',wind:'wind'},
+ en:{morning:'Good morning',afternoon:'Good afternoon',evening:'Good evening',night:'Good night',welcome:'Welcome to the Spanish Vocabulary Trainer',fun:'Have fun playing this app! 🎉',weatherLoading:'Fetching weather…',weatherNone:'',skip:'Tap to continue',wind:'wind'},
+ es:{morning:'Buenos días',afternoon:'Buenas tardes',evening:'Buenas noches',night:'Buenas noches',welcome:'Bienvenido al Entrenador de vocabulario español',fun:'¡Que disfrutes jugando con esta app! 🎉',weatherLoading:'Consultando el tiempo…',weatherNone:'',skip:'Toca para continuar',wind:'viento'}
+}[lang];
+// WMO-weercodes (Open-Meteo) -> emoji + omschrijving
+const W=[
+ [[0],'☀️',{nl:'Zonnig',en:'Sunny',es:'Soleado'}],
+ [[1],'🌤️',{nl:'Overwegend zonnig',en:'Mostly sunny',es:'Mayormente soleado'}],
+ [[2],'⛅',{nl:'Half bewolkt',en:'Partly cloudy',es:'Parcialmente nublado'}],
+ [[3],'☁️',{nl:'Bewolkt',en:'Cloudy',es:'Nublado'}],
+ [[45,48],'🌫️',{nl:'Mist',en:'Fog',es:'Niebla'}],
+ [[51,53,55,56,57],'🌦️',{nl:'Motregen',en:'Drizzle',es:'Llovizna'}],
+ [[61,63,65,66,67,80,81,82],'🌧️',{nl:'Regen',en:'Rain',es:'Lluvia'}],
+ [[71,73,75,77,85,86],'🌨️',{nl:'Sneeuw',en:'Snow',es:'Nieve'}],
+ [[95,96,99],'⛈️',{nl:'Onweer',en:'Thunderstorm',es:'Tormenta'}]
+];
+const describe=code=>{const hit=W.find(w=>w[0].includes(Number(code)));return hit?{icon:hit[1],text:hit[2][lang]}:{icon:'🌡️',text:''};};
+const nightIcon=(icon,isDay)=>isDay===0&&icon==='☀️'?'🌙':isDay===0&&(icon==='🌤️'||icon==='⛅')?'☁️':icon;
+
+const css=`#welcomeSplash{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden;color:#fff;text-align:center;cursor:pointer;
+ background:radial-gradient(circle at 50% 30%,#2a7bc0 0%,#174b79 55%,#0d2f50 100%);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;transition:opacity .6s ease,visibility .6s ease}
+#welcomeSplash.ws-leave{opacity:0;visibility:hidden;pointer-events:none}
+#welcomeSplash .ws-inner{max-width:520px;width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
+#welcomeSplash .ws-logo-wrap{position:relative;width:min(46vw,190px);aspect-ratio:1;margin-bottom:14px}
+#welcomeSplash .ws-ring{position:absolute;inset:-12px;border-radius:50%;background:conic-gradient(#c60b1e,#ffc400,#c60b1e,#ffc400,#c60b1e);animation:wsSpin 3s linear infinite,wsRingIn .9s ease both;filter:drop-shadow(0 0 18px #ffc40088)}
+#welcomeSplash .ws-ring::after{content:'';position:absolute;inset:7px;border-radius:50%;background:#174b79}
+#welcomeSplash .ws-logo{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;animation:wsDrop 1.1s cubic-bezier(.2,1.4,.4,1) both}
+#welcomeSplash .ws-logo img{width:100%;height:100%;object-fit:contain;transform:scale(1.45);filter:drop-shadow(0 8px 18px #0008);animation:wsPulse 1.2s ease-in-out 1.1s infinite alternate}
+@keyframes wsPulse{to{transform:scale(1.52)}}
+#welcomeSplash .ws-spark{position:absolute;width:10px;height:10px;border-radius:50%;background:#ffd84d;box-shadow:0 0 12px #ffd84d;opacity:0;animation:wsSpark 1.6s ease-out .7s both}
+#welcomeSplash h1{margin:6px 0 0;font-size:clamp(1.5rem,6vw,2.2rem);line-height:1.2;animation:wsUp .6s ease .55s both}
+#welcomeSplash .ws-sub{margin:0;font-size:clamp(.95rem,3.6vw,1.1rem);opacity:.92;animation:wsUp .6s ease .75s both}
+#welcomeSplash .ws-fun{margin:4px 0 8px;font-size:clamp(.95rem,3.6vw,1.1rem);font-weight:600;color:#ffd84d;animation:wsUp .6s ease .95s both}
+#welcomeSplash .ws-info{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px;animation:wsUp .6s ease 1.15s both}
+#welcomeSplash .ws-card{background:#ffffff1f;border:1px solid #ffffff38;border-radius:14px;padding:10px 14px;min-width:140px;backdrop-filter:blur(4px)}
+#welcomeSplash .ws-date{font-size:.9rem;opacity:.9}
+#welcomeSplash .ws-time{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+#welcomeSplash .ws-weather-main{font-size:1.35rem;font-weight:800}
+#welcomeSplash .ws-weather-sub{font-size:.85rem;opacity:.9}
+#welcomeSplash .ws-weather[hidden]{display:none}
+#welcomeSplash .ws-bar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:linear-gradient(90deg,#c60b1e,#ffc400);transform-origin:left;animation:wsBar ${DURATION}ms linear both}
+#welcomeSplash .ws-skip{position:absolute;bottom:16px;left:0;right:0;font-size:.78rem;opacity:.65}
+@keyframes wsSpin{to{transform:rotate(360deg)}}
+@keyframes wsRingIn{from{opacity:0;transform:scale(.4)}to{opacity:1}}
+@keyframes wsDrop{0%{opacity:0;transform:translateY(-60vh) rotate(-25deg) scale(.6)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes wsUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes wsBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes wsSpark{0%{opacity:0;transform:translate(0,0) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1)}}
+@media(prefers-reduced-motion:reduce){#welcomeSplash *{animation:none!important}#welcomeSplash .ws-bar{display:none}}`;
+
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
+let splash,timeEl,dateEl,titleEl,weatherBox,weatherMain,weatherSub,clock=0,closed=false;
+
+function greeting(){const h=new Date().getHours();return h<6?T.night:h<12?T.morning:h<18?T.afternoon:T.evening;}
+function cachedName(){try{return (localStorage.getItem(NAME_KEY)||'').trim();}catch(e){return '';}}
+function setTitle(name){titleEl.textContent=greeting()+(name?', '+name:'')+'!';}
+function tick(){const now=new Date();
+ dateEl.textContent=now.toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ timeEl.textContent=now.toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit',second:'2-digit'});}
+
+function showWeather(w){if(!w||closed)return;const d=describe(w.code);
+ weatherMain.textContent=nightIcon(d.icon,w.isDay)+' '+Math.round(w.temp)+'°C';
+ weatherSub.textContent=[w.place,d.text,w.wind!=null?T.wind+' '+Math.round(w.wind)+(lang==='nl'?' km/u':' km/h'):''].filter(Boolean).join(' · ');
+ weatherBox.hidden=false;}
+function readCache(){try{const c=JSON.parse(localStorage.getItem(WEATHER_KEY)||'null');return c&&Date.now()-c.at<WEATHER_MAX_AGE?c:null;}catch(e){return null;}}
+async function fetchWeather(lat,lon){
+ const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat.toFixed(3)+'&longitude='+lon.toFixed(3)+'&current=temperature_2m,weather_code,wind_speed_10m,is_day&timezone=auto');
+ if(!r.ok)throw Error('weer '+r.status);const j=await r.json();const c=j.current||{};
+ let place='';
+ try{const g=await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat.toFixed(3)+'&longitude='+lon.toFixed(3)+'&localityLanguage='+lang);
+  if(g.ok){const gj=await g.json();place=gj.city||gj.locality||'';}}catch(e){}
+ const w={temp:c.temperature_2m,code:c.weather_code,wind:c.wind_speed_10m,isDay:c.is_day,place,at:Date.now()};
+ if(typeof w.temp!=='number')throw Error('geen weerdata');
+ try{localStorage.setItem(WEATHER_KEY,JSON.stringify(w));}catch(e){}
+ return w;}
+async function loadWeather(){
+ const cached=readCache();if(cached){showWeather(cached);return;}
+ if(!('geolocation' in navigator)||!window.fetch)return;
+ try{if(navigator.permissions){const p=await navigator.permissions.query({name:'geolocation'});if(p.state==='denied')return;}}catch(e){}
+ weatherMain.textContent='🌤️';weatherSub.textContent=T.weatherLoading;weatherBox.hidden=false;
+ navigator.geolocation.getCurrentPosition(async pos=>{
+  try{showWeather(await fetchWeather(pos.coords.latitude,pos.coords.longitude));}catch(e){console.warn('Weerbericht:',e);if(!closed)weatherBox.hidden=true;}
+ },()=>{if(!closed)weatherBox.hidden=true;},{timeout:8000,maximumAge:WEATHER_MAX_AGE,enableHighAccuracy:false});}
+
+function close(){if(closed)return;closed=true;clearInterval(clock);splash.classList.add('ws-leave');setTimeout(()=>splash.remove(),700);}
+
+function build(){
+ document.getElementById('logoStartup')?.remove();
+ const style=el('style');style.id='welcome-splash-v905';style.textContent=css;document.head.appendChild(style);
+ splash=el('div');splash.id='welcomeSplash';splash.setAttribute('role','dialog');splash.setAttribute('aria-live','polite');splash.setAttribute('aria-label',T.welcome);
+ const inner=el('div','ws-inner');
+ const wrap=el('div','ws-logo-wrap');wrap.appendChild(el('div','ws-ring'));
+ const logo=el('div','ws-logo');const img=el('img');img.src='logo-app.png?v=9.05';img.alt='';logo.appendChild(img);wrap.appendChild(logo);
+ for(let i=0;i<10;i++){const s=el('span','ws-spark');const a=i/10*Math.PI*2;s.style.left=s.style.top='calc(50% - 5px)';
+  s.style.setProperty('--dx',Math.round(Math.cos(a)*140)+'px');s.style.setProperty('--dy',Math.round(Math.sin(a)*140)+'px');s.style.animationDelay=(0.7+i*0.03)+'s';wrap.appendChild(s);}
+ titleEl=el('h1');setTitle(cachedName());
+ const info=el('div','ws-info');
+ const timeCard=el('div','ws-card');dateEl=el('div','ws-date');timeEl=el('div','ws-time');timeCard.append(dateEl,timeEl);
+ weatherBox=el('div','ws-card ws-weather');weatherBox.hidden=true;weatherMain=el('div','ws-weather-main');weatherSub=el('div','ws-weather-sub');weatherBox.append(weatherMain,weatherSub);
+ info.append(timeCard,weatherBox);
+ inner.append(wrap,titleEl,el('p','ws-sub',T.welcome),el('p','ws-fun',T.fun),info);
+ splash.append(inner,el('div','ws-skip',T.skip),el('div','ws-bar'));
+ splash.addEventListener('click',close);
+ document.body.appendChild(splash);
+ tick();clock=setInterval(tick,1000);
+ setTimeout(close,DURATION);
+ loadWeather();}
+
+window.addEventListener('spanishWelcomeName',e=>{const n=String(e.detail?.name||'').trim();if(titleEl&&!closed&&n)setTitle(n);});
+if(document.body)build();else document.addEventListener('DOMContentLoaded',build,{once:true});
+})();

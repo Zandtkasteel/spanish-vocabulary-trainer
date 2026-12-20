@@ -1,3 +1,6 @@
+### v9.05
+Versión 9.05: nueva pantalla de bienvenida al abrir la app. El logo aparece con una animación, te saluda por tu nombre, muestra la fecha y la hora en directo y (si permites el acceso a tu ubicación) el tiempo local. Tras 3 segundos pasas automáticamente a la pantalla principal; toca para continuar enseguida. La pantalla aparece una vez cada vez que abres la app.
+
 ### v9.04
 Versión 9.04: Cerrar sesión es ahora un botón aparte, al final del menú de Configuración (ya no en Mantenimiento e información).
 

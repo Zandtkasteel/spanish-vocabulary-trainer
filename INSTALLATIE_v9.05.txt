@@ -1,0 +1,20 @@
+Spaanse woordentrainer – versie 9.05
+====================================
+
+Nieuw: welkomstscherm bij het openen van de app
+- Logo-animatie (valt in beeld met draaiende rood-gele ring en vonkjes).
+- Begroeting met naam: "Goedemorgen/-middag/-avond, <naam>!" + "Veel plezier met het spelen van deze app!".
+- Datum en tijd lopen live mee.
+- Lokaal weer (temperatuur, plaats, omschrijving, wind) via Open-Meteo, alleen als je locatie toestaat.
+- Na 3 seconden automatisch naar het hoofdscherm; tikken = direct door.
+- Verschijnt één keer per keer dat je de app opent (niet opnieuw na terugkomen van de uitdagingspagina).
+- Volgt de gekozen taal (NL/EN/ES).
+
+Technisch
+- Nieuw bestand welcome-splash.js (vervangt het oude logo-opstartscherm).
+- CSP in index.html: api.open-meteo.com en api.bigdatacloud.net toegevoegd (gratis, geen sleutel).
+- firestore.rules niet gewijzigd.
+
+Wat moet je zelf doen?
+- Niets. De eerste keer vraagt de browser om je locatie; kies Toestaan als je het weer wilt zien.
+  De naam verschijnt vanaf de tweede keer openen direct (wordt na inloggen onthouden op het apparaat).

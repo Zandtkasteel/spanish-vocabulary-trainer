@@ -1,3 +1,6 @@
+### v9.05
+Version 9.05: new welcome screen when the app opens. The logo appears with an animation, you are greeted by name, the date and time are shown live and (if you allow location access) you see the local weather. After 3 seconds you go to the main screen automatically; tap to continue straight away. The screen appears once each time you open the app.
+
 ### v9.04
 Version 9.04: Log out is now a separate button at the very bottom of the Settings menu (no longer under Maintenance and information).
 

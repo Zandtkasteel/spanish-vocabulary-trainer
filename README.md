@@ -1,3 +1,7 @@
+## v9.05 - Welkomstscherm met logo-animatie en weer
+Versie 9.05: nieuw welkomstscherm bij het openen van de app. Het logo verschijnt met een animatie, je wordt met je naam begroet, de datum en tijd lopen live mee en (als je toestemming geeft voor je locatie) zie je het lokale weer. Na 3 seconden ga je automatisch naar het hoofdscherm; tik om direct door te gaan. Het scherm verschijnt één keer per keer dat je de app opent.
+Technisch: nieuw bestand welcome-splash.js (vervangt #logoStartup), naam via localStorage spaans-welcome-name (gezet in app.js showWelcome), weer via Open-Meteo + plaatsnaam via BigDataCloud (beide zonder sleutel, toegevoegd aan CSP connect-src), cache 30 min, één keer per sessie (sessionStorage). firestore.rules niet gewijzigd.
+
 ## v9.04 - Uitloggen onderaan Instellingen
 Versie 9.04: Uitloggen staat nu los, helemaal onderaan het Instellingen-menu (niet meer in Onderhoud en informatie).
 Technisch: settings-menu-layout.js verplaatst #logout naar het einde van .modern-settings en houdt hem daar (MutationObserver). firestore.rules niet gewijzigd.

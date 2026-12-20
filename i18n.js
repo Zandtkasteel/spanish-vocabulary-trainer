@@ -52,7 +52,7 @@ if(!translated){for(const [rx,repl] of patterns[language]){if(rx.test(clean)){tr
 if(!translated){translated=clean.replace(/\b(Nederlands|Spaans|Meerkeuze|Zelf typen|Luisteren|Uitspraak|Oefenmodus|Woorden Selectie)\b/g,x=>D[x]?.[language]||x);}
 if(translated===clean){const version=clean.match(/^(.*?)(\s*·\s*v\d+\.\d+)$/);if(version){const head=version[1].replace(/^[^\p{L}\p{N}]+/u,'').trim();const prefix=version[1].slice(0,version[1].indexOf(head));if(D[head]?.[language])translated=prefix+D[head][language]+version[2];}}
 if(translated===clean)return value;const pre=value.match(/^\s*/)?.[0]||'';const post=value.match(/\s*$/)?.[0]||'';return pre+translated+post;}
-const skip=n=>{const el=n.parentElement;return !el||!!el.closest('script,style,textarea,[contenteditable="true"],#quizQuestion,#question,#choices,#answers,#vocabularyList,#uiLanguageChoice,#settingsUsernameInfo,#exerciseModeSummary,#perfectScoreDialog,#helpDialog .user-guide,#about .about-localized');};
+const skip=n=>{const el=n.parentElement;return !el||!!el.closest('#welcomeSplash,script,style,textarea,[contenteditable="true"],#quizQuestion,#question,#choices,#answers,#vocabularyList,#uiLanguageChoice,#settingsUsernameInfo,#exerciseModeSummary,#perfectScoreDialog,#helpDialog .user-guide,#about .about-localized');};
 function translateNode(node){if(skip(node))return;let original=originals.get(node);const current=node.nodeValue;
 if(original===undefined){original=current;originals.set(node,original);}else if(current!==rendered.get(node)&&current!==original){original=current;originals.set(node,original);}
 const result=translate(original);if(current!==result)node.nodeValue=result;rendered.set(node,result);}
