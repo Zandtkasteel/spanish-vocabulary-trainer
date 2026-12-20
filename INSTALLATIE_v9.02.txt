@@ -1,0 +1,16 @@
+Spaanse woordentrainer - versie 9.02
+=====================================
+
+Wat is er nieuw?
+- Gewone gebruikers krijgen een berichtenoverzicht zoals de admin.
+- Bovenaan: "✉ Mijn berichten: X nieuw antwoord · Y beantwoord · Z open". Klik = lijst.
+- Gekleurde lijst: rood nieuw antwoord, groen beantwoord, blauw verzonden/in behandeling.
+- Klik op een bericht: vraag + antwoord van de beheerder, knop Terug naar alle berichten.
+- Contact met beheerder: formulier met dezelfde lijst eronder. Meertalig (NL/EN/ES).
+- "Gelezen" wordt per apparaat onthouden (gebruikers mogen berichten in Firestore niet wijzigen).
+
+Technisch: admin-messages.js; versie 9.02 in index.html, competition.html, sw.js (CACHE spaans-v9-02).
+
+Wat moet je zelf doen?
+- Niets. GitHub Pages zet de nieuwe versie automatisch live.
+- firestore.rules en functions/index.js zijn NIET gewijzigd.

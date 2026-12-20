@@ -1,3 +1,6 @@
+### v9.02
+Versión 9.02: los usuarios ven ahora sus mensajes igual que el administrador. Arriba aparece el aviso Mis mensajes con respuestas nuevas, mensajes respondidos y abiertos. Haz clic para ver una lista de colores (rojo: respuesta nueva, verde: respondido, azul: enviado o en proceso). Haz clic en un mensaje para ver tu pregunta y la respuesta; Volver regresa a la lista. La misma lista aparece bajo el formulario de Contactar con administración.
+
 ### v9.01
 Versión 9.01: el botón Archivar vuelve junto a Responder+Guardar (archivar sin responder).
 

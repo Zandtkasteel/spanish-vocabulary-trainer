@@ -1,3 +1,6 @@
+### v9.02
+Version 9.02: regular users now see their messages just like the administrator. A My messages notice at the top shows new replies, answered and open messages. Click it for a coloured list (red: new reply, green: answered, blue: sent or in progress). Click a message to see your question and the administrator's reply; Back returns to the list. The same list appears below the form in Contact administrator.
+
 ### v9.01
 Version 9.01: the Archive button is back next to Reply+Save (archive without replying).
 
