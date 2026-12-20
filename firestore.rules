@@ -1,4 +1,4 @@
-// Versie v8.92 – 19 december 2026 (zelftest beheer; werk ook rulesVersion() bij)
+// Versie v8.97 – 20 december 2026 (instellingen per gebruiker; werk ook rulesVersion() bij)
 rules_version = '2';
 
 service cloud.firestore {
@@ -89,6 +89,25 @@ service cloud.firestore {
       return request.resource.data.keys().hasOnly(['weeks'])
         && request.resource.data.weeks is map
         && request.resource.data.weeks.size() <= 60;
+    }
+
+    // v8.97: laatste instellingen per gebruiker, users/{uid}/prefs/app
+    // {s: {naam: tekst}, updatedAt}
+    function prefStr(s, k, n) {
+      return !(k in s) || (s[k] is string && s[k].size() <= n);
+    }
+    function prefsShape() {
+      let s = request.resource.data.s;
+      return request.resource.data.keys().hasOnly(['s', 'updatedAt'])
+        && request.resource.data.updatedAt == request.time
+        && s is map
+        && s.keys().hasOnly(['lang', 'theme', 'speak', 'count', 'delay',
+             'never', 'mode', 'level', 'weekly', 'groups'])
+        && prefStr(s, 'lang', 10) && prefStr(s, 'theme', 10)
+        && prefStr(s, 'speak', 10) && prefStr(s, 'count', 10)
+        && prefStr(s, 'delay', 10) && prefStr(s, 'never', 10)
+        && prefStr(s, 'mode', 40) && prefStr(s, 'level', 40)
+        && prefStr(s, 'weekly', 10) && prefStr(s, 'groups', 600);
     }
 
     // ==========================================
@@ -240,6 +259,24 @@ service cloud.firestore {
           && self(uid)
           && ((activityId == 'daily' && activityShape())
             || (activityId == 'progress' && progressShape()));
+      }
+
+      // ========================================
+      // INSTELLINGEN (v8.97)
+      // ========================================
+
+      match /prefs/{prefId} {
+
+        allow get: if active()
+          && self(uid)
+          && prefId == 'app';
+
+        allow list, delete: if false;
+
+        allow create, update: if active()
+          && self(uid)
+          && prefId == 'app'
+          && prefsShape();
       }
     }
 
@@ -629,7 +666,7 @@ service cloud.firestore {
     // rulesVersion() moet gelijk zijn aan de versieregel bovenaan.
     // De testpagina leest diagnostics/rules-<versie>: alleen de live
     // versie is toegestaan, zo blijkt of de console-regels actueel zijn.
-    function rulesVersion() { return 'v8.92'; }
+    function rulesVersion() { return 'v8.97'; }
 
     match /diagnostics/{docId} {
       allow get: if owner()

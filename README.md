@@ -1,3 +1,7 @@
+## v8.97 - Instellingen per gebruiker bewaren
+Versie 8.97: je instellingen blijven bewaard. Je laatste keuzes (taal, thema, oefenmodus, leerniveau, hoofdgroepen, aantal vragen, automatisch doorgaan, uitspraak en weekranglijst) worden per gebruiker in je account opgeslagen. Na een update, herinstallatie of op een ander apparaat komen ze na inloggen vanzelf terug. Hoofdgroepen worden nu ook onthouden.
+Technisch: app.js bewaart de instellingen (localStorage-sleutels in PREF_KEYS) ook in Firestore users/{uid}/prefs/app {s:{lang,theme,speak,count,delay,never,mode,level,weekly,groups}, updatedAt}. Bij inloggen worden ze teruggezet (eenmalig herladen als taal/thema/aantal e.d. verschillen); elke wijziging wordt na 1,5 s opgeslagen. Hoofdgroepen per gebruiker in localStorage spaans-groups-v897:{uid}. firestore.rules v8.97: match /users/{uid}/prefs/{prefId} met prefsShape(). functions/index.js niet gewijzigd.
+
 ## v8.96 - Deelnamestatus in kop Weekcompetitie
 Versie 8.96: in Instellingen staat achter Weekcompetitie nu of je meedoet: (aan) of (uit), in plaats van (vrijwillig). De status wisselt direct mee als je het vinkje aan- of uitzet. Het hele blok Weekcompetitie is nu ook in het Engels en Spaans vertaald.
 Technisch: index.html (weekly-settings-placement-v870) maakt <span id="weeklyCompetitionState">; app.js updateWeeklyState() zet (aan)/(uit) bij init en bij wijzigen vinkje; i18n.js vertaalt (aan)/(uit) en alle teksten van het blok. firestore.rules en functions/index.js niet gewijzigd.

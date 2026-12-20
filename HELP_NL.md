@@ -1,3 +1,6 @@
+### v8.97
+Versie 8.97: je instellingen blijven bewaard. Je laatste keuzes (taal, thema, oefenmodus, leerniveau, hoofdgroepen, aantal vragen, automatisch doorgaan, uitspraak en weekranglijst) worden per gebruiker in je account opgeslagen. Na een update, herinstallatie of op een ander apparaat komen ze na inloggen vanzelf terug. Hoofdgroepen worden nu ook onthouden.
+
 ### v8.96
 Versie 8.96: in Instellingen staat achter Weekcompetitie nu of je meedoet: (aan) of (uit), in plaats van (vrijwillig). De status wisselt direct mee als je het vinkje aan- of uitzet. Het hele blok Weekcompetitie is nu ook in het Engels en Spaans vertaald.
 

@@ -1,3 +1,6 @@
+### v8.97
+Version 8.97: your settings are kept. Your latest choices (language, theme, practice mode, learning level, main groups, number of questions, auto-advance, pronunciation and weekly ranking) are saved per user in your account. After an update, reinstall or on another device they come back automatically after logging in. Main groups are now remembered too.
+
 ### v8.96
 Version 8.96: in Settings, the Weekly competition heading now shows whether you take part: (on) or (off), instead of (voluntary). The status changes immediately when you tick or untick the box. The whole Weekly competition section is now also translated into English and Spanish.
 

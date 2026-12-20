@@ -1,3 +1,6 @@
+### v8.97
+Versión 8.97: tu configuración se conserva. Tus últimas opciones (idioma, tema, modo de práctica, nivel, grupos principales, número de preguntas, avance automático, pronunciación y clasificación semanal) se guardan por usuario en tu cuenta. Después de una actualización, una reinstalación o en otro dispositivo vuelven automáticamente al iniciar sesión. Ahora también se recuerdan los grupos principales.
+
 ### v8.96
 Versión 8.96: en Configuración, el título Competición semanal muestra ahora si participas: (activada) o (desactivada), en lugar de (voluntaria). El estado cambia en cuanto marcas o desmarcas la casilla. Toda la sección Competición semanal está ahora también traducida al inglés y al español.
 

@@ -1,0 +1,20 @@
+Spaanse woordentrainer - versie 8.97
+=====================================
+
+Wat is er nieuw?
+- De laatste instellingen worden per gebruiker in Firestore bewaard (users/{uid}/prefs/app):
+  taal, thema, oefenmodus, leerniveau, hoofdgroepen, aantal vragen, automatisch doorgaan,
+  uitspraak automatisch afspelen en deelname weekranglijst.
+- Na een update, herinstallatie of op een ander apparaat komen ze na inloggen vanzelf terug
+  (de app herlaadt dan eenmalig als taal/thema/aantal vragen e.d. anders waren).
+- Hoofdgroepen (vinkjes) werden nooit onthouden; nu wel.
+- Bij de eerste keer inloggen met 8.97 worden je huidige instellingen als startpunt opgeslagen.
+
+Technisch: app.js (PREF_KEYS, loadUserPrefs, saveUserPrefs, restoreUserGroups),
+firestore.rules v8.97 (match /users/{uid}/prefs/{prefId}, prefsShape), versie 8.97 in
+index.html, competition.html, sw.js (CACHE spaans-v8-97).
+
+Wat moet je zelf doen?
+- firestore.rules is GEWIJZIGD (v8.97). De GitHub-actie publiceert de regels automatisch.
+  Gaat dat mis, plak dan firestore.rules in de Firebase-console (Firestore > Regels) en publiceer.
+- functions/index.js is NIET gewijzigd.
