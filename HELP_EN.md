@@ -1,3 +1,6 @@
+### v8.96
+Version 8.96: in Settings, the Weekly competition heading now shows whether you take part: (on) or (off), instead of (voluntary). The status changes immediately when you tick or untick the box. The whole Weekly competition section is now also translated into English and Spanish.
+
 ### v8.95
 Version 8.95: fewer clock times, dates and numbers. In Multiple choice (both directions), the Daily challenge, Listening, Pronunciation and Typing, at most 1 question in every 10 is about clock times, at most 1 about dates and at most 1 about numbers. If only such questions are available (for example through a filter), you still get them. Practise my mistakes, the A1 exam and level tests are unchanged.
 

@@ -1,0 +1,14 @@
+Spaanse woordentrainer - versie 8.96
+=====================================
+
+Wat is er nieuw?
+- In Instellingen staat achter "Weekcompetitie" nu de deelnamestatus: (aan) of (uit), in plaats van (vrijwillig).
+- De status wisselt direct mee met het vinkje "Meedoen en mijn naam en XP delen".
+- Meertalig: Engels "Weekly competition (on/off)", Spaans "Competición semanal (activada/desactivada)".
+- Het hele blok Weekcompetitie (vinkje, uitleg, knop, meldingen) is nu ook vertaald.
+
+Technisch: index.html (span weeklyCompetitionState), app.js (updateWeeklyState), i18n.js (vertalingen); versie 8.96 in index.html, competition.html, sw.js (CACHE spaans-v8-96).
+
+Wat moet je zelf doen?
+- Niets. GitHub Pages zet de nieuwe versie automatisch live; de app toont "Nieuwe versie beschikbaar".
+- firestore.rules en functions/index.js zijn NIET gewijzigd.

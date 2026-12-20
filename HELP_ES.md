@@ -1,3 +1,6 @@
+### v8.96
+Versión 8.96: en Configuración, el título Competición semanal muestra ahora si participas: (activada) o (desactivada), en lugar de (voluntaria). El estado cambia en cuanto marcas o desmarcas la casilla. Toda la sección Competición semanal está ahora también traducida al inglés y al español.
+
 ### v8.95
 Versión 8.95: menos horas, fechas y números. En Opción múltiple (ambas direcciones), el Reto diario, Escuchar, Pronunciación y Escribir, como máximo 1 de cada 10 preguntas trata de horas, como máximo 1 de fechas y como máximo 1 de números. Si solo hay preguntas de ese tipo (por ejemplo, por un filtro), aparecen igualmente. Practicar mis errores, el examen A1 y las pruebas de nivel no cambian.
 

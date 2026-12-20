@@ -1,3 +1,7 @@
+## v8.96 - Deelnamestatus in kop Weekcompetitie
+Versie 8.96: in Instellingen staat achter Weekcompetitie nu of je meedoet: (aan) of (uit), in plaats van (vrijwillig). De status wisselt direct mee als je het vinkje aan- of uitzet. Het hele blok Weekcompetitie is nu ook in het Engels en Spaans vertaald.
+Technisch: index.html (weekly-settings-placement-v870) maakt <span id="weeklyCompetitionState">; app.js updateWeeklyState() zet (aan)/(uit) bij init en bij wijzigen vinkje; i18n.js vertaalt (aan)/(uit) en alle teksten van het blok. firestore.rules en functions/index.js niet gewijzigd.
+
 ## v8.95 - Max 1 kloktijd, jaardag en getal per 10 vragen
 Versie 8.95: minder kloktijden, jaardagen en getallen. Bij Meerkeuze (beide richtingen), de Dagelijkse uitdaging, Luisteren, Uitspraak en Zelf typen gaat per 10 vragen maximaal 1 vraag over kloktijden, maximaal 1 over jaardagen en maximaal 1 over getallen. Zijn er alleen zulke vragen beschikbaar (bijvoorbeeld via een filter), dan krijg je ze toch. Oefen mijn fouten, het A1-examen en de niveautoetsen zijn niet gewijzigd.
 Technisch: app.js takeCappedQuestion() kiest uit session.questionQueue de eerste vraag die past; per blok van 10 (session.done/10) mag elk van Kloktijden, Jaardagen en Getallen 1 keer. Niet bij variant 'mistakes' en examen. Zinnen bouwen gebruikt vaste zinnen zonder kloktijden/getallen. firestore.rules en functions/index.js niet gewijzigd.

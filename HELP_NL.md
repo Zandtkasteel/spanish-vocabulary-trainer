@@ -1,3 +1,6 @@
+### v8.96
+Versie 8.96: in Instellingen staat achter Weekcompetitie nu of je meedoet: (aan) of (uit), in plaats van (vrijwillig). De status wisselt direct mee als je het vinkje aan- of uitzet. Het hele blok Weekcompetitie is nu ook in het Engels en Spaans vertaald.
+
 ### v8.95
 Versie 8.95: minder kloktijden, jaardagen en getallen. Bij Meerkeuze (beide richtingen), de Dagelijkse uitdaging, Luisteren, Uitspraak en Zelf typen gaat per 10 vragen maximaal 1 vraag over kloktijden, maximaal 1 over jaardagen en maximaal 1 over getallen. Zijn er alleen zulke vragen beschikbaar (bijvoorbeeld via een filter), dan krijg je ze toch. Oefen mijn fouten, het A1-examen en de niveautoetsen zijn niet gewijzigd.
 
