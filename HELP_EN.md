@@ -1,3 +1,6 @@
+### v9.13
+Version 9.13: if you open the app in the browser and are not signed in yet, a tip at the top tells you that you can install the Spanish vocabulary trainer as an app, with an 📲 Install app button right there. Not now hides the tip. The tip does not appear in the installed app or for anyone who has signed in on this device before. After signing in, the Install app button is at the top of the home screen.
+
 ### v9.12
 Version 9.12: you can now also sign in with email and password. Google sign-in keeps working. Click 🔑 Sign in and choose Sign in with Google, or enter your email address and password. New? Choose Create account and click the link in the confirmation email; you can practise once the administrator has invited you. Forgot your password? Enter your email address and click Forgot password? to receive an email to set a new one. Under Users the administrator sees each account's username, sign-in method (Google or email + password), last sign-in and creation date. Nobody can see passwords, not even the administrator.
 

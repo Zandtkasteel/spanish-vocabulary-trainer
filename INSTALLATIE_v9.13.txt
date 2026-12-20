@@ -1,0 +1,17 @@
+Spaanse woordentrainer – versie 9.13
+====================================
+
+Installatietip voor nieuwe bezoekers
+- Wie de app opent via https://zandtkasteel.github.io/spanish-vocabulary-trainer/ in de browser
+  en nog niet is ingelogd, ziet onder de knop "🔑 Inloggen" een tip: de app kan geïnstalleerd worden.
+- In de tip zit direct een knop "📲 App installeren" (zelfde werking als de knop op het hoofdscherm:
+  installatieprompt van de browser, of anders het venster met uitleg voor Android/iPhone/computer).
+- "Niet nu" verbergt de tip voor de rest van de sessie.
+- De tip verschijnt niet in de geïnstalleerde app en niet op een apparaat waar al eens succesvol
+  is ingelogd (dan is er immers al een account).
+- Tekst is vertaald in NL/EN/ES. "Over de app" bijgewerkt.
+
+firestore.rules: NIET gewijzigd.
+
+Wat moet je zelf doen?
+- Niets. Open de app eventueel in een privévenster om de tip te zien.

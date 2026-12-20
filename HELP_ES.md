@@ -1,3 +1,6 @@
+### v9.13
+Versión 9.13: si abres la app en el navegador y aún no has iniciado sesión, arriba aparece un consejo de que puedes instalar el entrenador de vocabulario español como app, con un botón 📲 Instalar app. Con Ahora no ocultas el consejo. El consejo no aparece en la app instalada ni para quien ya inició sesión en este dispositivo. Después de iniciar sesión, el botón Instalar app está arriba en la pantalla principal.
+
 ### v9.12
 Versión 9.12: ahora también puedes iniciar sesión con correo y contraseña. Google sigue funcionando. Pulsa 🔑 Iniciar sesión y elige Iniciar sesión con Google, o escribe tu correo y contraseña. ¿Eres nuevo? Elige Crear cuenta y pulsa el enlace del correo de confirmación; podrás practicar cuando el administrador te haya invitado. ¿Olvidaste tu contraseña? Escribe tu correo y pulsa ¿Olvidaste tu contraseña? para recibir un correo y crear una nueva. En Usuarios el administrador ve de cada cuenta el nombre de usuario, el método de inicio de sesión (Google o correo + contraseña), el último inicio de sesión y la fecha de creación. Nadie puede ver las contraseñas, tampoco el administrador.
 

@@ -1,3 +1,6 @@
+### v9.13
+Versie 9.13: open je de app in de browser en ben je nog niet ingelogd, dan zie je bovenaan een tip dat je de Spaanse woordentrainer als app kunt installeren, met direct een knop 📲 App installeren. Met Niet nu verberg je de tip. In de geïnstalleerde app en voor wie op dit apparaat al eens heeft ingelogd verschijnt de tip niet. Na het inloggen staat de knop App installeren bovenaan het hoofdscherm.
+
 ### v9.12
 Versie 9.12: je kunt nu ook inloggen met e-mail en wachtwoord. Google-inloggen blijft gewoon werken. Klik op 🔑 Inloggen en kies Inloggen met Google, of vul je e-mailadres en wachtwoord in. Nieuw? Kies Account aanmaken en klik op de link in de bevestigingsmail; je kunt oefenen zodra de beheerder je heeft uitgenodigd. Wachtwoord vergeten? Vul je e-mailadres in en klik op Wachtwoord vergeten?, dan krijg je een mail om een nieuw wachtwoord in te stellen. De beheerder ziet bij Gebruikers per account de gebruikersnaam, de inlogmethode (Google of e-mail + wachtwoord), wanneer iemand voor het laatst inlogde en sinds wanneer het account bestaat. Wachtwoorden zelf kan niemand zien, ook de beheerder niet.
 
