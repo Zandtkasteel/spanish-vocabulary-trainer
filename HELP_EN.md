@@ -1,3 +1,6 @@
+### v9.08
+Version 9.08: every exercise header (e.g. Multiple choice) now shows a gear ⚙️ at the top right that opens Settings directly.
+
 ### v9.07
 Version 9.07: the welcome screen now stays for 10 seconds (tap to continue sooner) and follows the time of year: falling snowflakes, blossom, sunshine or autumn leaves, the season with its Spanish word (e.g. el invierno) and a greeting on holidays such as Christmas (¡Feliz Navidad!), New Year, Epiphany, Valentine's Day and King's Day.
 

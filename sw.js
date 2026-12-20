@@ -1,7 +1,7 @@
-const CACHE='spaans-v9-07';
-const CORE=['./','./index.html','./admin-presence.js?v=9.07','./admin-messages.js?v=9.07','./admin-diagnostics.js?v=9.07',
-  './settings-menu-layout.js?v=9.07',
-  './verb-help.js?v=9.07','./help.html','./app.js?v=9.07','./welcome-splash.js?v=9.07','./session-result.js?v=9.07','./conversations.js?v=9.07','./update.js?v=9.07','./translator.js?v=9.07','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./logo-app.png','./flag-nl.svg','./flag-es.svg','./flag-en.svg','./i18n.js?v=9.07','./username-settings.js?v=9.07','./apple-touch-icon.png','./favicon-64.png','./challenge-notifications.js?v=9.07','./competition.html?v=9.07','./competition.js?v=9.07','./pwa-actions.js?v=9.07','./tests.html?v=9.07','./tests.js?v=9.07','./tests-data.json?v=9.07','./help.html'];
+const CACHE='spaans-v9-08';
+const CORE=['./','./index.html','./admin-presence.js?v=9.08','./admin-messages.js?v=9.08','./admin-diagnostics.js?v=9.08',
+  './settings-menu-layout.js?v=9.08',
+  './verb-help.js?v=9.08','./help.html','./app.js?v=9.08','./welcome-splash.js?v=9.08','./session-result.js?v=9.08','./conversations.js?v=9.08','./update.js?v=9.08','./translator.js?v=9.08','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./logo-app.png','./flag-nl.svg','./flag-es.svg','./flag-en.svg','./i18n.js?v=9.08','./username-settings.js?v=9.08','./apple-touch-icon.png','./favicon-64.png','./challenge-notifications.js?v=9.08','./competition.html?v=9.08','./competition.js?v=9.08','./pwa-actions.js?v=9.08','./tests.html?v=9.08','./tests.js?v=9.08','./tests-data.json?v=9.08','./help.html'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(async cache=>{
   await Promise.all(CORE.map(async url=>{try{await cache.add(url);}catch(err){console.warn('Niet gecachet:',url,err);}}));

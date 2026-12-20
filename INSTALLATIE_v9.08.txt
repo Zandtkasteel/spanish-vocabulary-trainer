@@ -1,0 +1,12 @@
+Spaanse woordentrainer – versie 9.08
+====================================
+
+Tandwiel in de kop van oefeningen
+- Tijdens een oefening (Meerkeuze, Typen, Spreken, Dagelijkse uitdaging, Oefen mijn fouten)
+  staat nu rechtsboven in de kop een tandwiel ⚙️, tegenover "← Vorig scherm".
+- Klikken opent direct Instellingen.
+- "Over de app" bijgewerkt (NL/EN/ES).
+
+Technisch: index.html (knop #exerciseSettingsBtn, stijl exercise-header-gear-v908). firestore.rules niet gewijzigd.
+
+Wat moet je zelf doen? Niets. Ververs de app (of sluit en open hem) om versie 9.08 te laden.

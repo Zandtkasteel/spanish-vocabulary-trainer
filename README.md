@@ -1,3 +1,7 @@
+## v9.08 - Tandwiel in kop van oefeningen
+Versie 9.08: in de kop van elke oefening (bijv. Meerkeuze) staat nu rechtsboven een tandwiel ⚙️, waarmee je direct naar Instellingen gaat.
+Technisch: index.html knop #exerciseSettingsBtn (alleen zichtbaar bij header.daily-header-active, <style id="exercise-header-gear-v908">), klik opent #settingsOpen. "Over de app" bijgewerkt. firestore.rules niet gewijzigd.
+
 ## v9.07 - Welkomstscherm 10 seconden en seizoensgebonden
 Versie 9.07: het welkomstscherm blijft nu 10 seconden staan (tik om eerder door te gaan) en past zich aan de tijd van het jaar aan: vallende sneeuwvlokjes, bloesem, zon of herfstblaadjes, het seizoen met het Spaanse woord erbij (bijv. el invierno) en een wens bij feestdagen zoals Kerst (¡Feliz Navidad!), Oud en Nieuw, Driekoningen, Valentijn en Koningsdag.
 Technisch: welcome-splash.js DURATION=10000, functie season() (seizoen + feestdagen, vallende emoji .ws-fx). firestore.rules niet gewijzigd.

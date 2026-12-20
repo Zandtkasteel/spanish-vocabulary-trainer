@@ -1,3 +1,6 @@
+### v9.08
+Versión 9.08: la cabecera de cada ejercicio (p. ej. Opción múltiple) muestra ahora una rueda dentada ⚙️ arriba a la derecha que abre directamente la Configuración.
+
 ### v9.07
 Versión 9.07: la pantalla de bienvenida dura ahora 10 segundos (toca para continuar antes) y se adapta a la época del año: copos de nieve, flores, sol u hojas de otoño, la estación del año y una felicitación en días festivos como Navidad, Año Nuevo, Reyes, San Valentín y el Día del Rey.
 
