@@ -1,3 +1,6 @@
+### v9.17
+Version 9.17: admin saves the maximum number of open challenges correctly again.
+
 ### v9.16
 Version 9.16: the administrator no longer appears in the list of users you can challenge.
 

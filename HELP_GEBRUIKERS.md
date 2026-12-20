@@ -1,3 +1,6 @@
+### v9.17
+Versie 9.17: beheer slaat het maximum aantal openstaande uitdagingen weer goed op.
+
 ### v9.16
 Versie 9.16: de beheerder staat niet meer in de lijst van gebruikers die je kunt uitdagen.
 

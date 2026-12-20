@@ -1,7 +1,7 @@
-const CACHE='spaans-v9-16';
-const CORE=['./','./index.html','./admin-presence.js?v=9.16','./admin-messages.js?v=9.16','./admin-diagnostics.js?v=9.16',
-  './settings-menu-layout.js?v=9.16',
-  './verb-help.js?v=9.16','./help.html','./app.js?v=9.16','./welcome-splash.js?v=9.16','./install-tip.js?v=9.16','./session-result.js?v=9.16','./conversations.js?v=9.16','./update.js?v=9.16','./translator.js?v=9.16','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./logo-app.png','./flag-nl.svg','./flag-es.svg','./flag-en.svg','./i18n.js?v=9.16','./username-settings.js?v=9.16','./apple-touch-icon.png','./favicon-64.png','./challenge-notifications.js?v=9.16','./competition.html?v=9.16','./competition.js?v=9.16','./pwa-actions.js?v=9.16','./tests.html?v=9.16','./tests.js?v=9.16','./tests-data.json?v=9.16','./help.html'];
+const CACHE='spaans-v9-17';
+const CORE=['./','./index.html','./admin-presence.js?v=9.17','./admin-messages.js?v=9.17','./admin-diagnostics.js?v=9.17',
+  './settings-menu-layout.js?v=9.17',
+  './verb-help.js?v=9.17','./help.html','./app.js?v=9.17','./welcome-splash.js?v=9.17','./install-tip.js?v=9.17','./session-result.js?v=9.17','./conversations.js?v=9.17','./update.js?v=9.17','./translator.js?v=9.17','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./logo-app.png','./flag-nl.svg','./flag-es.svg','./flag-en.svg','./i18n.js?v=9.17','./username-settings.js?v=9.17','./apple-touch-icon.png','./favicon-64.png','./challenge-notifications.js?v=9.17','./competition.html?v=9.17','./competition.js?v=9.17','./pwa-actions.js?v=9.17','./tests.html?v=9.17','./tests.js?v=9.17','./tests-data.json?v=9.17','./help.html'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(async cache=>{
   await Promise.all(CORE.map(async url=>{try{await cache.add(url);}catch(err){console.warn('Niet gecachet:',url,err);}}));

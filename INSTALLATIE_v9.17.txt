@@ -1,0 +1,11 @@
+Spaanse woordentrainer – versie 9.17
+====================================
+
+- Beheer: "Maximaal aantal openstaande uitdagingen per gebruiker" wordt weer goed opgeslagen.
+  De app stuurde een extra veld (updatedAt) mee dat de Firestore-regels weigerden.
+- Help (NL/EN/ES), README en "Over de app" bijgewerkt.
+
+firestore.rules niet gewijzigd.
+
+Wat moet je zelf doen? Na de update het maximum in Instellingen > Admin > Uitdagingen
+opnieuw invullen en op Opslaan klikken.

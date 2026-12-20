@@ -1,3 +1,6 @@
+### v9.17
+Versión 9.17: la administración vuelve a guardar correctamente el número máximo de desafíos abiertos.
+
 ### v9.16
 Versión 9.16: el administrador ya no aparece en la lista de usuarios a los que puedes desafiar.
 

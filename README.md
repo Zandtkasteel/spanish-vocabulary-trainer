@@ -1,3 +1,7 @@
+## v9.17 - Maximum open uitdagingen opslaan hersteld
+Versie 9.17: beheer slaat het maximum aantal openstaande uitdagingen weer goed op.
+Technisch: app.js schreef settings/challenges met updatedAt, maar firestore.rules staat alleen maxChallenges toe. updatedAt weggelaten; firestore.rules niet gewijzigd.
+
 ## v9.16 - Beheerder niet in lijst van uitdagers
 Versie 9.16: de beheerder staat niet meer in de lijst van gebruikers die je kunt uitdagen.
 Technisch: als de beheerder inlogt, schrijft app.js zijn uid naar settings/admin; competition.js laat die uid weg uit de tegenstanderlijst. firestore.rules v9.16: owner mag settings/admin {uid} schrijven (alleen eigen uid).
