@@ -1,3 +1,7 @@
+## v9.10 - Adminvragen en Gebruikers online alleen op hoofdscherm
+Versie 9.10: de knoppen Adminvragen en Gebruikers online staan alleen nog op het hoofdscherm. In de kop van oefeningen zijn ze weg.
+Technisch: index.html <style id="header-badges-home-only-v910"> verbergt #headerBadges (Adminvragen #messageHeaderNotice, Gebruikers online #adminPresenceButton) bij header.daily-header-active en zolang #activeExercise of #sentenceBuilder zichtbaar is. "Over de app" bijgewerkt. firestore.rules niet gewijzigd.
+
 ## v9.09 - Welkomstscherm met knop Doorgaan
 Versie 9.09: het welkomstscherm sluit niet meer vanzelf. Onderaan staat nu een knop Doorgaan waarmee je naar het hoofdscherm gaat (in het Engels Continue, in het Spaans Continuar).
 Technisch: welcome-splash.js zonder timer/voortgangsbalk; knop #welcomeContinue (ook Escape sluit), vallende emoji in .ws-fxlayer, scherm scrollt op kleine schermen. firestore.rules niet gewijzigd.

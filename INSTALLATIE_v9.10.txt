@@ -1,0 +1,11 @@
+Spaanse woordentrainer – versie 9.10
+====================================
+
+Kopbalk
+- De knoppen "Adminvragen" en "Gebruikers online" staan alleen nog op het hoofdscherm.
+- In de kop van oefeningen (Meerkeuze, Dagelijkse uitdagingen, Oefen mijn fouten enz.) zijn ze verborgen.
+- Help (NL/EN/ES), README en "Over de app" bijgewerkt.
+
+firestore.rules niet gewijzigd.
+
+Wat moet je zelf doen? Niets. Eventueel de app één keer herladen.

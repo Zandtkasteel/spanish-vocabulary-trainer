@@ -1,3 +1,6 @@
+### v9.10
+Version 9.10: the Admin questions and Users online buttons now only appear on the home screen. They are no longer shown in exercise headers.
+
 ### v9.09
 Version 9.09: the welcome screen no longer closes by itself. At the bottom there is now a Continue button that takes you to the main screen (Doorgaan in Dutch, Continuar in Spanish).
 

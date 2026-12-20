@@ -1,3 +1,6 @@
+### v9.10
+Versie 9.10: de knoppen Adminvragen en Gebruikers online staan alleen nog op het hoofdscherm. In de kop van oefeningen zijn ze weg.
+
 ### v9.09
 Versie 9.09: het welkomstscherm sluit niet meer vanzelf. Onderaan staat nu een knop Doorgaan waarmee je naar het hoofdscherm gaat (in het Engels Continue, in het Spaans Continuar).
 

@@ -1,3 +1,6 @@
+### v9.10
+Versión 9.10: los botones Preguntas de administración y Usuarios en línea solo aparecen en la pantalla principal. Ya no se muestran en la cabecera de los ejercicios.
+
 ### v9.09
 Versión 9.09: la pantalla de bienvenida ya no se cierra sola. Abajo hay ahora un botón Continuar que te lleva a la pantalla principal (Doorgaan en neerlandés, Continue en inglés).
 
