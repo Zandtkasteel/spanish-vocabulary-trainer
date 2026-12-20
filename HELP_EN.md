@@ -1,3 +1,6 @@
+### v9.16
+Version 9.16: the administrator no longer appears in the list of users you can challenge.
+
 ### v9.15
 Version 9.15: the welcome screen (logo, greeting with your name, date and time, season and weather, Continue button) now also appears right after you sign in, with Google as well as with email and password.
 

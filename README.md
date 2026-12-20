@@ -1,3 +1,7 @@
+## v9.16 - Beheerder niet in lijst van uitdagers
+Versie 9.16: de beheerder staat niet meer in de lijst van gebruikers die je kunt uitdagen.
+Technisch: als de beheerder inlogt, schrijft app.js zijn uid naar settings/admin; competition.js laat die uid weg uit de tegenstanderlijst. firestore.rules v9.16: owner mag settings/admin {uid} schrijven (alleen eigen uid).
+
 ## v9.15 - Welkomstscherm ook na inloggen
 Versie 9.15: het welkomstscherm (logo, begroeting met je naam, datum en tijd, seizoen en weer, knop Doorgaan) verschijnt nu ook direct na het inloggen, zowel met Google als met e-mail en wachtwoord.
 Technisch: welcome-splash.js exporteert window.showWelcomeSplash(); app.js roept die aan na geslaagde Google-login en na e-maillogin met bevestigd adres. firestore.rules niet gewijzigd.

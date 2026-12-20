@@ -1,3 +1,6 @@
+### v9.16
+Versión 9.16: el administrador ya no aparece en la lista de usuarios a los que puedes desafiar.
+
 ### v9.15
 Versión 9.15: la pantalla de bienvenida (logo, saludo con tu nombre, fecha y hora, estación y tiempo, botón Continuar) aparece ahora también justo después de iniciar sesión, tanto con Google como con correo y contraseña.
 

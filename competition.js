@@ -56,8 +56,9 @@ const shuffle=a=>a.map(x=>({x,k:Math.random()})).sort((a,b)=>a.k-b.k).map(x=>x.x
 async function loadDirectory(){
  const select=$('opponent');select.replaceChildren(new Option('Kies een gebruiker',''));
  if(!user)return;
- try{const snap=await getDocs(collection(db,'usernames'));directory=new Map();
- for(const item of snap.docs){const uid=item.data().uid;if(!uid||uid===user.uid)continue;
+ try{let adminUid='';try{const a=await getDoc(doc(db,'settings','admin'));adminUid=a.exists()?a.data().uid||'':'';}catch(e){console.warn('settings/admin niet leesbaar:',e.message);}
+ const snap=await getDocs(collection(db,'usernames'));directory=new Map();
+ for(const item of snap.docs){const uid=item.data().uid;if(!uid||uid===user.uid||uid===adminUid)continue;
  const name=item.id;directory.set(uid,name);select.add(new Option(name,uid));}
  if(!directory.size)msg('Er zijn nog geen andere geregistreerde gebruikers.');
  }catch(e){msg('Gebruikers ophalen mislukt: '+e.message);}

@@ -1,0 +1,13 @@
+Spaanse woordentrainer – versie 9.16
+====================================
+
+- De beheerder (zandtkasteel@gmail.com) staat niet meer in de lijst "Wie wil je uitdagen?".
+- Werking: zodra de beheerder in de app inlogt, wordt zijn gebruikers-id opgeslagen in
+  Firestore settings/admin. De uitdagingenpagina laat dat id weg uit de lijst.
+- Help (NL/EN/ES), README en "Over de app" bijgewerkt.
+
+firestore.rules gewijzigd (v9.16): de beheerder mag settings/admin {uid} schrijven.
+De GitHub-actie publiceert de regels automatisch.
+
+Wat moet je zelf doen? Eén keer als beheerder (zandtkasteel@gmail.com) de app openen en
+inloggen, zodat settings/admin gevuld wordt. Daarna is de beheerder voor iedereen uit de lijst.

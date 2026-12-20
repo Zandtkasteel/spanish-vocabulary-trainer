@@ -1,3 +1,6 @@
+### v9.16
+Versie 9.16: de beheerder staat niet meer in de lijst van gebruikers die je kunt uitdagen.
+
 ### v9.15
 Versie 9.15: het welkomstscherm (logo, begroeting met je naam, datum en tijd, seizoen en weer, knop Doorgaan) verschijnt nu ook direct na het inloggen, zowel met Google als met e-mail en wachtwoord.
 

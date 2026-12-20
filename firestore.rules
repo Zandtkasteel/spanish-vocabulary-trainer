@@ -1,4 +1,4 @@
-// Versie v9.12 – 20 december 2026 (inlogmethode + laatste login per gebruiker; v9.11: eigen berichten; werk ook rulesVersion() bij)
+// Versie v9.16 – 20 december 2026 (beheerder niet in lijst van uitdagers via settings/admin; v9.12: inlogmethode + laatste login per gebruiker; v9.11: eigen berichten; werk ook rulesVersion() bij)
 rules_version = '2';
 
 service cloud.firestore {
@@ -378,6 +378,13 @@ service cloud.firestore {
 
       allow list: if owner();
 
+      // v9.16: settings/admin bevat alleen de uid van de beheerder,
+      // zodat de app de beheerder uit de lijst van uitdagers kan laten.
+      allow create, update: if owner()
+        && settingId == 'admin'
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid;
+
       allow create, update: if owner()
         && settingId == 'challenges'
         && request.resource.data.keys().hasOnly(['maxChallenges'])
@@ -714,7 +721,7 @@ service cloud.firestore {
     // rulesVersion() moet gelijk zijn aan de versieregel bovenaan.
     // De testpagina leest diagnostics/rules-<versie>: alleen de live
     // versie is toegestaan, zo blijkt of de console-regels actueel zijn.
-    function rulesVersion() { return 'v9.12'; }
+    function rulesVersion() { return 'v9.16'; }
 
     match /diagnostics/{docId} {
       allow get: if owner()
