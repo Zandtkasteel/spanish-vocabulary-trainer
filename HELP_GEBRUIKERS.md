@@ -1,3 +1,6 @@
+### v9.15
+Versie 9.15: het welkomstscherm (logo, begroeting met je naam, datum en tijd, seizoen en weer, knop Doorgaan) verschijnt nu ook direct na het inloggen, zowel met Google als met e-mail en wachtwoord.
+
 ### v9.14
 Versie 9.14: het inlogvenster heeft bovenaan twee tabs, Bestaand account en Nieuw account. Bij Bestaand account vul je alleen e-mailadres en wachtwoord in; Herhaal wachtwoord staat alleen nog bij Nieuw account.
 

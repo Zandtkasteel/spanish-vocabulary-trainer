@@ -1,0 +1,11 @@
+Spaanse woordentrainer – versie 9.15
+====================================
+
+- Het welkomstscherm (logo-animatie, begroeting met naam, datum en tijd, seizoen, weer en knop Doorgaan)
+  verschijnt nu ook direct na het inloggen: met Google én met e-mail en wachtwoord.
+- Bij het openen van de app blijft het zoals het was (één keer per keer openen).
+- Help (NL/EN/ES), README en "Over de app" bijgewerkt.
+
+firestore.rules niet gewijzigd.
+
+Wat moet je zelf doen? Niets. Na de update: app sluiten en opnieuw openen (of kies Bijwerken in de updatemelding).

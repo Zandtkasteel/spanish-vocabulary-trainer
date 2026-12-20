@@ -1,3 +1,6 @@
+### v9.15
+Version 9.15: the welcome screen (logo, greeting with your name, date and time, season and weather, Continue button) now also appears right after you sign in, with Google as well as with email and password.
+
 ### v9.14
 Version 9.14: the sign-in window now has two tabs at the top, Existing account and New account. For an existing account you only enter email and password; Repeat password only appears for a new account.
 

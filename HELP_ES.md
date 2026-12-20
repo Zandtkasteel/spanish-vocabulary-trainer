@@ -1,3 +1,6 @@
+### v9.15
+Versión 9.15: la pantalla de bienvenida (logo, saludo con tu nombre, fecha y hora, estación y tiempo, botón Continuar) aparece ahora también justo después de iniciar sesión, tanto con Google como con correo y contraseña.
+
 ### v9.14
 Versión 9.14: la ventana de inicio de sesión tiene dos pestañas arriba, Cuenta existente y Cuenta nueva. Con una cuenta existente solo escribes correo y contraseña; Repite la contraseña solo aparece en Cuenta nueva.
 

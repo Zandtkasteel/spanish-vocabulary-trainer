@@ -1,3 +1,7 @@
+## v9.15 - Welkomstscherm ook na inloggen
+Versie 9.15: het welkomstscherm (logo, begroeting met je naam, datum en tijd, seizoen en weer, knop Doorgaan) verschijnt nu ook direct na het inloggen, zowel met Google als met e-mail en wachtwoord.
+Technisch: welcome-splash.js exporteert window.showWelcomeSplash(); app.js roept die aan na geslaagde Google-login en na e-maillogin met bevestigd adres. firestore.rules niet gewijzigd.
+
 ## v9.14 - Inlogvenster duidelijker
 Versie 9.14: het inlogvenster heeft bovenaan twee tabs, Bestaand account en Nieuw account. Bij Bestaand account vul je alleen e-mailadres en wachtwoord in; Herhaal wachtwoord staat alleen nog bij Nieuw account.
 Technisch: index.html #loginDialog tabs #loginTabLogin/#loginTabRegister + #loginHint; CSS #loginForm [hidden]{display:none!important} (label display:flex overschreef hidden). firestore.rules niet gewijzigd.

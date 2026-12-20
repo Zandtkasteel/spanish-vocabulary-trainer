@@ -1,4 +1,4 @@
-/* v9.05/v9.07/v9.09: welkomstscherm bij openen van de app.
+/* v9.05/v9.07/v9.09/v9.15: welkomstscherm bij openen van de app.
    Logo-animatie, begroeting met naam, live datum en tijd, lokaal weer (Open-Meteo,
    alleen met toestemming voor locatie) en een knop Doorgaan naar het hoofdscherm (v9.09: niet meer automatisch).
    Eén keer per browsersessie (terugkomen van de uitdagingspagina toont het niet opnieuw). */
@@ -8,7 +8,7 @@ const SEEN_KEY='spaans-welcome-seen-v909';
 const NAME_KEY='spaans-welcome-name';
 const WEATHER_KEY='spaans-welcome-weather';
 const WEATHER_MAX_AGE=30*60*1000;
-try{if(sessionStorage.getItem(SEEN_KEY))return;sessionStorage.setItem(SEEN_KEY,'1');}catch(e){}
+let seenThisSession=false;try{seenThisSession=!!sessionStorage.getItem(SEEN_KEY);sessionStorage.setItem(SEEN_KEY,'1');}catch(e){}
 
 let lang='nl';try{lang=localStorage.getItem('spaans-a1-ui-language')||'nl';}catch(e){}
 if(!['nl','en','es'].includes(lang))lang='nl';
@@ -128,7 +128,10 @@ function close(){if(closed)return;closed=true;clearInterval(clock);splash.classL
 
 function build(){
  document.getElementById('logoStartup')?.remove();
- const style=el('style');style.id='welcome-splash-v909';style.textContent=css;document.head.appendChild(style);
+ if(splash&&!closed&&splash.isConnected)return; // staat al open
+ closed=false;
+ if(!document.getElementById('welcome-splash-v909')){const style=el('style');style.id='welcome-splash-v909';style.textContent=css;document.head.appendChild(style);
+  document.addEventListener('keydown',e=>{if(!closed&&e.key==='Escape')close();});}
  splash=el('div');splash.id='welcomeSplash';splash.setAttribute('role','dialog');splash.setAttribute('aria-live','polite');splash.setAttribute('aria-label',T.welcome);
  const inner=el('div','ws-inner');
  const wrap=el('div','ws-logo-wrap');wrap.appendChild(el('div','ws-ring'));
@@ -151,12 +154,13 @@ function build(){
  splash.appendChild(fxLayer);
  splash.append(inner);
  splash.setAttribute('aria-modal','true');
- document.addEventListener('keydown',e=>{if(!closed&&e.key==='Escape')close();});
  document.body.appendChild(splash);
  tick();clock=setInterval(tick,1000);
  setTimeout(()=>{try{btn.focus({preventScroll:true});}catch(e){}},1400);
  loadWeather();}
 
 window.addEventListener('spanishWelcomeName',e=>{const n=String(e.detail?.name||'').trim();if(titleEl&&!closed&&n)setTitle(n);});
-if(document.body)build();else document.addEventListener('DOMContentLoaded',build,{once:true});
+// v9.15: ook na elke login (Google of e-mail) tonen; app.js roept dit aan.
+window.showWelcomeSplash=()=>{if(document.body)build();else document.addEventListener('DOMContentLoaded',build,{once:true});};
+if(!seenThisSession)window.showWelcomeSplash();
 })();
