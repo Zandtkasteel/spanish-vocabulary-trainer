@@ -1,3 +1,6 @@
+### v9.00
+Version 9.00: in User messages the buttons Reply to user, Save reply and Archive have been replaced by one Reply+Save button. It saves the reply (visible to the user) and archives the message. The status dropdown now applies immediately.
+
 ### v8.99
 Version 8.99: the Weekly competition heading now shows (Participation: On) or (Participation: Off) instead of (on)/(off).
 

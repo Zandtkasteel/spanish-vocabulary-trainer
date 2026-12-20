@@ -1,3 +1,6 @@
+### v9.00
+Versión 9.00: en Mensajes de usuarios los botones Responder al usuario, Guardar respuesta y Archivar se han sustituido por un único botón Responder+Guardar. Guarda la respuesta (visible para el usuario) y archiva el mensaje. El estado se aplica ahora directamente desde la lista.
+
 ### v8.99
 Versión 8.99: el título Competición semanal muestra ahora (Participación: Activada) o (Participación: Desactivada) en lugar de (activada)/(desactivada).
 

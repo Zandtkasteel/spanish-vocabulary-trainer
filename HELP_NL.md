@@ -1,3 +1,6 @@
+### v9.00
+Versie 9.00: in Berichten van gebruikers zijn de knoppen Beantwoord gebruiker, Antwoord opslaan en Archiveren vervangen door één knop Beantwoord+Opslaan. Die slaat het antwoord op (zichtbaar voor de gebruiker) en archiveert het bericht. De status kies je nu direct in de keuzelijst.
+
 ### v8.99
 Versie 8.99: achter Weekcompetitie staat nu (Deelname: Aan) of (Deelname: Uit) in plaats van (aan)/(uit).
 
@@ -107,7 +110,7 @@ De knop Statistieken resetten is een ingesprongen suboptie. Over de app staat af
 Nieuwe vragen en onbeantwoorde berichten verschijnen bij de beheerder bovenaan. Gebruikers zien daar ontvangen antwoorden. Na verzenden verschijnt een bevestiging.
 
 ### v8.78
-Admin kan via Beantwoord gebruiker rechtstreeks reageren. Het antwoord is zichtbaar in Mijn berichten.
+Admin kan via Beantwoord+Opslaan rechtstreeks reageren; het bericht wordt dan ook gearchiveerd. Het antwoord is zichtbaar in Mijn berichten.
 
 ### v8.78
 Kies onder de groene startknop je woorden en oefenmodus; de twee lichtgroene balken hebben een consistente hoogte.

@@ -1,0 +1,15 @@
+Spaanse woordentrainer - versie 9.00
+=====================================
+
+Wat is er nieuw?
+- Admin > Berichten van gebruikers: de knoppen "Beantwoord gebruiker", "Antwoord opslaan" en "Archiveren" zijn vervangen door één knop "Beantwoord+Opslaan".
+- Beantwoord+Opslaan slaat het antwoord op (de gebruiker ziet het in Mijn berichten), archiveert het bericht en gaat terug naar de lijst.
+- De keuzelijst Status slaat een wijziging nu direct op (de aparte opslaanknop is weg).
+- Gearchiveerde berichten met antwoord staan groen ("Beantwoord") in de lijst; ze verdwijnen als "Verwijderde berichten verbergen" aan staat, net als eerder bij Archiveren.
+- Meertalig: Engels "Reply+Save", Spaans "Responder+Guardar".
+
+Technisch: admin-messages.js; versie 9.00 in index.html, competition.html, sw.js (CACHE spaans-v9-00).
+
+Wat moet je zelf doen?
+- Niets. GitHub Pages zet de nieuwe versie automatisch live.
+- firestore.rules en functions/index.js zijn NIET gewijzigd.

@@ -1,3 +1,6 @@
+### v9.00
+Versie 9.00: in Berichten van gebruikers zijn de knoppen Beantwoord gebruiker, Antwoord opslaan en Archiveren vervangen door één knop Beantwoord+Opslaan. Die slaat het antwoord op (zichtbaar voor de gebruiker) en archiveert het bericht. De status kies je nu direct in de keuzelijst.
+
 ### v8.99
 Versie 8.99: achter Weekcompetitie staat nu (Deelname: Aan) of (Deelname: Uit) in plaats van (aan)/(uit).
 

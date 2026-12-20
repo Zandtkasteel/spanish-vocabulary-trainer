@@ -1,3 +1,7 @@
+## v9.00 - Beantwoord+Opslaan in adminberichten
+Versie 9.00: in Berichten van gebruikers zijn de knoppen Beantwoord gebruiker, Antwoord opslaan en Archiveren vervangen door één knop Beantwoord+Opslaan. Die slaat het antwoord op (zichtbaar voor de gebruiker) en archiveert het bericht. De status kies je nu direct in de keuzelijst.
+Technisch: admin-messages.js — knoppen save/archive verwijderd; answerUser heet nu Beantwoord+Opslaan / Reply+Save / Responder+Guardar en zet reply + status 'closed', daarna terug naar de lijst. Statuskeuzelijst slaat direct op bij wijzigen. Gearchiveerd met antwoord toont groen 'Beantwoord' in de lijst. firestore.rules niet gewijzigd.
+
 ## v8.99 - Kop Weekcompetitie: (Deelname: Aan/Uit)
 Versie 8.99: achter Weekcompetitie staat nu (Deelname: Aan) of (Deelname: Uit) in plaats van (aan)/(uit).
 Technisch: index.html (weekly-settings-placement-v870), app.js updateWeeklyState(), i18n.js (EN Participation: On/Off, ES Participación: Activada/Desactivada). firestore.rules niet gewijzigd.
@@ -127,7 +131,7 @@ Mijn statistieken resetten is links uitgelijnd en lichtblauw ingesprongen onder 
 Admin ziet bovenaan het scherm het aantal nieuwe en onbeantwoorde berichten; gebruikers zien of er antwoorden van beheerder zijn. Beide meldingen openen de relevante inbox. Verzenden en antwoorden geven een duidelijke bevestiging. De bestaande Firestore-regels beperken lezen tot de bericht-eigenaar of admin en wijzigen tot admin. Zie BEVEILIGING_BERICHTEN_v8.78.md.
 
 ## v8.78 - Gebruiker beantwoorden
-In Admin > Berichten van gebruikers staat bij elk bericht de knop Beantwoord gebruiker. De beheerder schrijft een antwoord en verstuurt dit via Firestore; de gebruiker ziet het in Mijn berichten. De knop en bevestiging zijn vertaald naar Nederlands, Engels en Spaans.
+In Admin > Berichten van gebruikers staat bij elk bericht de knop Beantwoord+Opslaan (sinds v9.00: antwoord opslaan en archiveren). De beheerder schrijft een antwoord en verstuurt dit via Firestore; de gebruiker ziet het in Mijn berichten. De knop en bevestiging zijn vertaald naar Nederlands, Engels en Spaans.
 
 ## v8.78 - Oefenkeuzes verduidelijkt
 De twee lichtgroene keuzebalken zijn minimaal even hoog als de startknop. De startknop legt in kleine letters uit dat woorden en oefenmodus hieronder worden gekozen. De toelichting is beschikbaar in Nederlands, Engels en Spaans.
