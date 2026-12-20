@@ -1,0 +1,14 @@
+Spaanse woordentrainer - versie 8.95
+=====================================
+
+Wat is er nieuw?
+- Per 10 vragen maximaal 1 kloktijd, 1 jaardag en 1 getal.
+- Geldt voor Meerkeuze NL->ES en ES->NL, Dagelijkse uitdaging, Luisteren, Uitspraak (beide) en Zelf typen.
+- Niet voor Oefen mijn fouten, A1-examen en niveautoetsen.
+- Zinnen bouwen gebruikt vaste zinnen zonder kloktijden, data of getallen; daar verandert niets.
+
+Technisch: app.js (takeCappedQuestion), versie 8.95 in index.html, competition.html, sw.js (CACHE spaans-v8-95).
+
+Wat moet je zelf doen?
+- Niets. GitHub Pages zet de nieuwe versie automatisch live; de app toont "Nieuwe versie beschikbaar".
+- firestore.rules en functions/index.js zijn NIET gewijzigd.

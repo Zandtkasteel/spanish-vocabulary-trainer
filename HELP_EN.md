@@ -1,3 +1,6 @@
+### v8.95
+Version 8.95: fewer clock times, dates and numbers. In Multiple choice (both directions), the Daily challenge, Listening, Pronunciation and Typing, at most 1 question in every 10 is about clock times, at most 1 about dates and at most 1 about numbers. If only such questions are available (for example through a filter), you still get them. Practise my mistakes, the A1 exam and level tests are unchanged.
+
 ### v8.94
 Version 8.94: switching Google accounts. When you log in, Google now always asks which account to use, also after logging out. This makes it easy to switch to another Google account on Android and in the browser.
 

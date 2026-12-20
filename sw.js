@@ -1,7 +1,7 @@
-const CACHE='spaans-v8-94';
-const CORE=['./','./index.html','./admin-presence.js?v=8.94','./admin-messages.js?v=8.94','./admin-diagnostics.js?v=8.94',
-  './settings-menu-layout.js?v=8.94',
-  './verb-help.js?v=8.94','./help.html','./app.js?v=8.94','./session-result.js?v=8.94','./conversations.js?v=8.94','./update.js?v=8.94','./translator.js?v=8.94','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./logo-app.png','./flag-nl.svg','./flag-es.svg','./flag-en.svg','./i18n.js?v=8.94','./username-settings.js?v=8.94','./apple-touch-icon.png','./favicon-64.png','./challenge-notifications.js?v=8.94','./competition.html?v=8.94','./competition.js?v=8.94','./pwa-actions.js?v=8.94','./tests.html?v=8.94','./tests.js?v=8.94','./tests-data.json?v=8.94','./help.html'];
+const CACHE='spaans-v8-95';
+const CORE=['./','./index.html','./admin-presence.js?v=8.95','./admin-messages.js?v=8.95','./admin-diagnostics.js?v=8.95',
+  './settings-menu-layout.js?v=8.95',
+  './verb-help.js?v=8.95','./help.html','./app.js?v=8.95','./session-result.js?v=8.95','./conversations.js?v=8.95','./update.js?v=8.95','./translator.js?v=8.95','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./logo-app.png','./flag-nl.svg','./flag-es.svg','./flag-en.svg','./i18n.js?v=8.95','./username-settings.js?v=8.95','./apple-touch-icon.png','./favicon-64.png','./challenge-notifications.js?v=8.95','./competition.html?v=8.95','./competition.js?v=8.95','./pwa-actions.js?v=8.95','./tests.html?v=8.95','./tests.js?v=8.95','./tests-data.json?v=8.95','./help.html'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(async cache=>{
   await Promise.all(CORE.map(async url=>{try{await cache.add(url);}catch(err){console.warn('Niet gecachet:',url,err);}}));

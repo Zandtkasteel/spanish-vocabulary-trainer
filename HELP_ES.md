@@ -1,3 +1,6 @@
+### v8.95
+Versión 8.95: menos horas, fechas y números. En Opción múltiple (ambas direcciones), el Reto diario, Escuchar, Pronunciación y Escribir, como máximo 1 de cada 10 preguntas trata de horas, como máximo 1 de fechas y como máximo 1 de números. Si solo hay preguntas de ese tipo (por ejemplo, por un filtro), aparecen igualmente. Practicar mis errores, el examen A1 y las pruebas de nivel no cambian.
+
 ### v8.94
 Versión 8.94: cambiar de cuenta de Google. Al iniciar sesión, Google pregunta ahora siempre qué cuenta usar, también después de cerrar sesión. Así puedes cambiar fácilmente a otra cuenta de Google en Android y en el navegador.
 

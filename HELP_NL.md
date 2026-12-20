@@ -1,3 +1,6 @@
+### v8.95
+Versie 8.95: minder kloktijden, jaardagen en getallen. Bij Meerkeuze (beide richtingen), de Dagelijkse uitdaging, Luisteren, Uitspraak en Zelf typen gaat per 10 vragen maximaal 1 vraag over kloktijden, maximaal 1 over jaardagen en maximaal 1 over getallen. Zijn er alleen zulke vragen beschikbaar (bijvoorbeeld via een filter), dan krijg je ze toch. Oefen mijn fouten, het A1-examen en de niveautoetsen zijn niet gewijzigd.
+
 ### v8.94
 Versie 8.94: van Google-account wisselen. Bij inloggen vraagt Google nu altijd welk account je wilt gebruiken, ook na uitloggen. Zo kun je op Android en in de browser makkelijk overstappen naar een ander Google-account.
 
