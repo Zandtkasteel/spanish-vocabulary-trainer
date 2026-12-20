@@ -1,3 +1,6 @@
+### v9.11
+Versión 9.11: en Mis mensajes ahora puedes responder a la respuesta de administración (se muestra toda la conversación), y archivar un mensaje o quitarlo de tu lista. Con Mostrar mensajes archivados los vuelves a ver, y con Restaurar los recuperas. Si respondes, administración vuelve a ver el mensaje como nuevo (rojo).
+
 ### v9.10
 Versión 9.10: los botones Preguntas de administración y Usuarios en línea solo aparecen en la pantalla principal. Ya no se muestran en la cabecera de los ejercicios.
 

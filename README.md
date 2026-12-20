@@ -1,3 +1,7 @@
+## v9.11 - Gebruikers reageren, archiveren en verwijderen berichten
+Versie 9.11: in Mijn berichten kun je nu reageren op het antwoord van de beheerder (het hele gesprek staat onder elkaar), en een bericht archiveren of uit je lijst verwijderen. Gearchiveerde berichten zie je terug met het vinkje Gearchiveerde berichten tonen, en met Terugzetten haal je ze terug. Reageer je, dan krijgt de beheerder het bericht weer als nieuw (rood) te zien.
+Technisch: admin-messages.js (renderMine, conversation(); velden thread [{by,text,at}] en userState ''/archived/deleted). Na het eerste antwoord voegt Beantwoord+Opslaan van de admin een reactie toe aan thread. firestore.rules v9.11: gebruiker mag eigen bericht bijwerken (precies één eigen reactie erbij, status new) of userState wijzigen.
+
 ## v9.10 - Adminvragen en Gebruikers online alleen op hoofdscherm
 Versie 9.10: de knoppen Adminvragen en Gebruikers online staan alleen nog op het hoofdscherm. In de kop van oefeningen zijn ze weg.
 Technisch: index.html <style id="header-badges-home-only-v910"> verbergt #headerBadges (Adminvragen #messageHeaderNotice, Gebruikers online #adminPresenceButton) bij header.daily-header-active en zolang #activeExercise of #sentenceBuilder zichtbaar is. "Over de app" bijgewerkt. firestore.rules niet gewijzigd.

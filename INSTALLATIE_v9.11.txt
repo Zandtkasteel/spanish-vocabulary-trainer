@@ -1,0 +1,17 @@
+Spaanse woordentrainer - versie 9.11
+=====================================
+
+Wat is er nieuw?
+- Mijn berichten (gewone gebruikers): onder een bericht staat het hele gesprek (Jij / Beheerder).
+- Reageer naar de beheerder + knop Reageren. Het bericht komt bij de admin weer als nieuw (rood).
+- Knoppen Archiveren (of Terugzetten) en Verwijderen (haalt het alleen uit de eigen lijst; de admin ziet erbij "gebruiker heeft verwijderd").
+- Vinkje Gearchiveerde berichten tonen. Meertalig (NL/EN/ES).
+- Admin: na het eerste antwoord is het antwoordvak leeg; Beantwoord+Opslaan voegt dan een nieuwe reactie aan het gesprek toe.
+
+Technisch: admin-messages.js; firestore.rules v9.11 (adminMessages: velden thread en userState). Versie 9.11 in index.html, competition.html, sw.js (CACHE spaans-v9-11).
+
+Wat moet je zelf doen?
+- firestore.rules is GEWIJZIGD. De GitHub-actie publiceert de regels automatisch.
+  Lukt dat niet: plak firestore.rules in de Firebase-console (Firestore > Regels) en publiceer.
+  Download: https://raw.githubusercontent.com/Zandtkasteel/spanish-vocabulary-trainer/main/firestore.rules
+- functions/index.js is NIET gewijzigd.

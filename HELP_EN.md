@@ -1,3 +1,6 @@
+### v9.11
+Version 9.11: in My messages you can now respond to the administrator's reply (the whole conversation is shown), and archive a message or remove it from your list. Show archived messages brings archived ones back into view, and Restore returns them. When you respond, the administrator sees the message as new (red) again.
+
 ### v9.10
 Version 9.10: the Admin questions and Users online buttons now only appear on the home screen. They are no longer shown in exercise headers.
 

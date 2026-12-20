@@ -1,4 +1,4 @@
-// Versie v8.97 – 20 december 2026 (instellingen per gebruiker; werk ook rulesVersion() bij)
+// Versie v9.11 – 20 december 2026 (gebruikers reageren, archiveren en verwijderen eigen berichten; werk ook rulesVersion() bij)
 rules_version = '2';
 
 service cloud.firestore {
@@ -621,13 +621,46 @@ service cloud.firestore {
         && request.resource.data.appVersion.size() <= 12
         && request.resource.data.createdAt == request.time
         && request.resource.data.updatedAt == request.time;
+      // v9.11: gesprek in 'thread' [{by,text,at}], gebruikersstatus in 'userState'.
+      function oldThread() { return resource.data.get('thread', []); }
+      function newThread() { return request.resource.data.get('thread', []); }
+      function threadOk() {
+        return newThread() is list && newThread().size() <= 60;
+      }
+      // Gebruiker voegt precies één eigen reactie toe; oude reacties blijven gelijk.
+      function userAddsReply() {
+        return newThread().size() == oldThread().size() + 1
+          && (oldThread().size() == 0
+            || newThread()[0:oldThread().size()] == oldThread())
+          && newThread()[oldThread().size()].keys().hasOnly(['by','text','at'])
+          && newThread()[oldThread().size()].keys().hasAll(['by','text','at'])
+          && newThread()[oldThread().size()].by == 'user'
+          && newThread()[oldThread().size()].text is string
+          && newThread()[oldThread().size()].text.size() >= 1
+          && newThread()[oldThread().size()].text.size() <= 1000
+          && newThread()[oldThread().size()].at is int
+          && request.resource.data.status == 'new'
+          && request.resource.data.get('userState', '') == '';
+      }
       allow update: if owner()
         && request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['status','reply','updatedAt'])
+          .hasOnly(['status','reply','thread','updatedAt'])
         && request.resource.data.status in ['new','progress','answered','closed','deleted']
         && request.resource.data.reply is string
         && request.resource.data.reply.size() <= 2000
+        && threadOk()
         && request.resource.data.updatedAt == request.time;
+      // v9.11: eigenaar van het bericht mag reageren, archiveren of uit eigen lijst verwijderen.
+      allow update: if active()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status','thread','userState','updatedAt'])
+        && request.resource.data.get('userState', '') in ['', 'archived', 'deleted']
+        && threadOk()
+        && request.resource.data.updatedAt == request.time
+        && (userAddsReply()
+          || (newThread() == oldThread()
+            && request.resource.data.status == resource.data.status));
       allow delete: if owner();
     }
 
@@ -666,7 +699,7 @@ service cloud.firestore {
     // rulesVersion() moet gelijk zijn aan de versieregel bovenaan.
     // De testpagina leest diagnostics/rules-<versie>: alleen de live
     // versie is toegestaan, zo blijkt of de console-regels actueel zijn.
-    function rulesVersion() { return 'v8.97'; }
+    function rulesVersion() { return 'v9.11'; }
 
     match /diagnostics/{docId} {
       allow get: if owner()

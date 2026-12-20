@@ -1,3 +1,6 @@
+### v9.11
+Versie 9.11: in Mijn berichten kun je nu reageren op het antwoord van de beheerder (het hele gesprek staat onder elkaar), en een bericht archiveren of uit je lijst verwijderen. Gearchiveerde berichten zie je terug met het vinkje Gearchiveerde berichten tonen, en met Terugzetten haal je ze terug. Reageer je, dan krijgt de beheerder het bericht weer als nieuw (rood) te zien.
+
 ### v9.10
 Versie 9.10: de knoppen Adminvragen en Gebruikers online staan alleen nog op het hoofdscherm. In de kop van oefeningen zijn ze weg.
 
