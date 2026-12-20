@@ -1,3 +1,7 @@
+## v8.98 - App installeren bovenaan hoofdscherm
+Versie 8.98: de knop App installeren staat nu bovenaan het hoofdscherm, groen zoals de knop Oefenen. Je ziet hem alleen in de webversie (browser); in de geïnstalleerde app is hij verborgen. In Instellingen > Onderhoud en informatie staat hij niet meer.
+Technisch: knop #settingsInstallBtn verplaatst naar begin van #specialPracticeActions (index.html), stijl <style id="home-install-v898"> gelijk aan #start; inline script verbergt de knop bij display-mode standalone/fullscreen/minimal-ui of navigator.standalone en na appinstalled. firestore.rules en functions/index.js niet gewijzigd.
+
 ## v8.97 - Instellingen per gebruiker bewaren
 Versie 8.97: je instellingen blijven bewaard. Je laatste keuzes (taal, thema, oefenmodus, leerniveau, hoofdgroepen, aantal vragen, automatisch doorgaan, uitspraak en weekranglijst) worden per gebruiker in je account opgeslagen. Na een update, herinstallatie of op een ander apparaat komen ze na inloggen vanzelf terug. Hoofdgroepen worden nu ook onthouden.
 Technisch: app.js bewaart de instellingen (localStorage-sleutels in PREF_KEYS) ook in Firestore users/{uid}/prefs/app {s:{lang,theme,speak,count,delay,never,mode,level,weekly,groups}, updatedAt}. Bij inloggen worden ze teruggezet (eenmalig herladen als taal/thema/aantal e.d. verschillen); elke wijziging wordt na 1,5 s opgeslagen. Hoofdgroepen per gebruiker in localStorage spaans-groups-v897:{uid}. firestore.rules v8.97: match /users/{uid}/prefs/{prefId} met prefsShape(). functions/index.js niet gewijzigd.

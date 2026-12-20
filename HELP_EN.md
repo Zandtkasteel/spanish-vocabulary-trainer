@@ -1,3 +1,6 @@
+### v8.98
+Version 8.98: the Install app button is now at the top of the main screen, green like the Practice button. It only shows in the web version (browser); in the installed app it is hidden. It is no longer under Settings > Maintenance and information.
+
 ### v8.97
 Version 8.97: your settings are kept. Your latest choices (language, theme, practice mode, learning level, main groups, number of questions, auto-advance, pronunciation and weekly ranking) are saved per user in your account. After an update, reinstall or on another device they come back automatically after logging in. Main groups are now remembered too.
 

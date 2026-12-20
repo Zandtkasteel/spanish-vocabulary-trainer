@@ -1,3 +1,6 @@
+### v8.98
+Versie 8.98: de knop App installeren staat nu bovenaan het hoofdscherm, groen zoals de knop Oefenen. Je ziet hem alleen in de webversie (browser); in de geïnstalleerde app is hij verborgen. In Instellingen > Onderhoud en informatie staat hij niet meer.
+
 ### v8.97
 Versie 8.97: je instellingen blijven bewaard. Je laatste keuzes (taal, thema, oefenmodus, leerniveau, hoofdgroepen, aantal vragen, automatisch doorgaan, uitspraak en weekranglijst) worden per gebruiker in je account opgeslagen. Na een update, herinstallatie of op een ander apparaat komen ze na inloggen vanzelf terug. Hoofdgroepen worden nu ook onthouden.
 

@@ -1,3 +1,6 @@
+### v8.98
+Versión 8.98: el botón Instalar app está ahora arriba en la pantalla principal, en verde como el botón Practicar. Solo aparece en la versión web (navegador); en la app instalada está oculto. Ya no está en Configuración > Mantenimiento e información.
+
 ### v8.97
 Versión 8.97: tu configuración se conserva. Tus últimas opciones (idioma, tema, modo de práctica, nivel, grupos principales, número de preguntas, avance automático, pronunciación y clasificación semanal) se guardan por usuario en tu cuenta. Después de una actualización, una reinstalación o en otro dispositivo vuelven automáticamente al iniciar sesión. Ahora también se recuerdan los grupos principales.
 

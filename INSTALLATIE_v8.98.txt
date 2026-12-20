@@ -1,0 +1,14 @@
+Spaanse woordentrainer - versie 8.98
+=====================================
+
+Wat is er nieuw?
+- De knop "App installeren" staat nu bovenaan het hoofdscherm (boven "Uitdaging met medegebruikers").
+- Zelfde look als de groene knop Oefenen.
+- Alleen zichtbaar in de webversie (browser). In de geinstalleerde app (PWA) is de knop verborgen.
+- De knop staat niet meer in Instellingen > Onderhoud en informatie.
+
+Technisch: index.html (knop verplaatst, CSS home-install-v898, script dat de knop verbergt in standalone-modus), versie 8.98 in index.html, competition.html, sw.js (CACHE spaans-v8-98).
+
+Wat moet je zelf doen?
+- Niets. GitHub Pages zet de nieuwe versie automatisch live; de app toont "Nieuwe versie beschikbaar".
+- firestore.rules en functions/index.js zijn in deze wijziging NIET aangepast.
