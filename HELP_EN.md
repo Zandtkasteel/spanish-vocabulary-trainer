@@ -1,3 +1,6 @@
+### v9.01
+Version 9.01: the Archive button is back next to Reply+Save (archive without replying).
+
 ### v9.00
 Version 9.00: in User messages the buttons Reply to user, Save reply and Archive have been replaced by one Reply+Save button. It saves the reply (visible to the user) and archives the message. The status dropdown now applies immediately.
 

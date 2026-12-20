@@ -1,3 +1,7 @@
+## v9.01 - Knop Archiveren terug
+Versie 9.01: de knop Archiveren is terug naast Beantwoord+Opslaan (archiveren zonder antwoord).
+Technisch: admin-messages.js (archive-knop zet status 'closed' en gaat terug naar de lijst). firestore.rules niet gewijzigd.
+
 ## v9.00 - Beantwoord+Opslaan in adminberichten
 Versie 9.00: in Berichten van gebruikers zijn de knoppen Beantwoord gebruiker, Antwoord opslaan en Archiveren vervangen door één knop Beantwoord+Opslaan. Die slaat het antwoord op (zichtbaar voor de gebruiker) en archiveert het bericht. De status kies je nu direct in de keuzelijst.
 Technisch: admin-messages.js — knoppen save/archive verwijderd; answerUser heet nu Beantwoord+Opslaan / Reply+Save / Responder+Guardar en zet reply + status 'closed', daarna terug naar de lijst. Statuskeuzelijst slaat direct op bij wijzigen. Gearchiveerd met antwoord toont groen 'Beantwoord' in de lijst. firestore.rules niet gewijzigd.

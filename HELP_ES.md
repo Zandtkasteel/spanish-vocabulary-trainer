@@ -1,3 +1,6 @@
+### v9.01
+Versión 9.01: el botón Archivar vuelve junto a Responder+Guardar (archivar sin responder).
+
 ### v9.00
 Versión 9.00: en Mensajes de usuarios los botones Responder al usuario, Guardar respuesta y Archivar se han sustituido por un único botón Responder+Guardar. Guarda la respuesta (visible para el usuario) y archiva el mensaje. El estado se aplica ahora directamente desde la lista.
 

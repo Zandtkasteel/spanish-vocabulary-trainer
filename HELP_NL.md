@@ -1,3 +1,6 @@
+### v9.01
+Versie 9.01: de knop Archiveren is terug naast Beantwoord+Opslaan (archiveren zonder antwoord).
+
 ### v9.00
 Versie 9.00: in Berichten van gebruikers zijn de knoppen Beantwoord gebruiker, Antwoord opslaan en Archiveren vervangen door één knop Beantwoord+Opslaan. Die slaat het antwoord op (zichtbaar voor de gebruiker) en archiveert het bericht. De status kies je nu direct in de keuzelijst.
 

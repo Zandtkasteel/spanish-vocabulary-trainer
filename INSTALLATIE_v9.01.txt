@@ -1,0 +1,14 @@
+Spaanse woordentrainer - versie 9.01
+=====================================
+
+Wat is er nieuw?
+- Admin > Berichten van gebruikers: knoppen nu Beantwoord+Opslaan, Archiveren en Verwijderen.
+- Beantwoord+Opslaan: antwoord opslaan (zichtbaar voor gebruiker) en archiveren.
+- Archiveren: alleen archiveren, zonder antwoord. Daarna terug naar de lijst.
+- Meertalig: EN Reply+Save / Archive, ES Responder+Guardar / Archivar.
+
+Technisch: admin-messages.js; versie 9.01 in index.html, competition.html, sw.js (CACHE spaans-v9-01).
+
+Wat moet je zelf doen?
+- Niets. GitHub Pages zet de nieuwe versie automatisch live.
+- firestore.rules en functions/index.js zijn NIET gewijzigd.
