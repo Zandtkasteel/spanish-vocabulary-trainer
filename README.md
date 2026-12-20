@@ -1,3 +1,7 @@
+## v9.04 - Uitloggen onderaan Instellingen
+Versie 9.04: Uitloggen staat nu los, helemaal onderaan het Instellingen-menu (niet meer in Onderhoud en informatie).
+Technisch: settings-menu-layout.js verplaatst #logout naar het einde van .modern-settings en houdt hem daar (MutationObserver). firestore.rules niet gewijzigd.
+
 ## v9.03 - Geen woordsplitsing in berichtknoppen
 Versie 9.03: knopteksten bij berichten worden niet meer midden in een woord afgebroken; Beantwoord+Opslaan breekt alleen na de +.
 Technisch: admin-messages.js (CSS word-break/overflow-wrap normal op .message-actions button; zero-width space na + in answerUser-label). firestore.rules niet gewijzigd.

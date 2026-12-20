@@ -1,0 +1,12 @@
+Spaanse woordentrainer - versie 9.04
+=====================================
+
+Wat is er nieuw?
+- De knop Uitloggen staat niet meer in "Onderhoud en informatie".
+- Uitloggen staat nu als losse groene knop helemaal onderaan het Instellingen-menu (onder Contact met beheerder en Admin).
+
+Technisch: settings-menu-layout.js; versie 9.04 in index.html, competition.html, sw.js (CACHE spaans-v9-04).
+
+Wat moet je zelf doen?
+- Niets. GitHub Pages zet de nieuwe versie automatisch live.
+- firestore.rules en functions/index.js zijn NIET gewijzigd.

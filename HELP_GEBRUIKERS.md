@@ -1,3 +1,6 @@
+### v9.04
+Versie 9.04: Uitloggen staat nu los, helemaal onderaan het Instellingen-menu (niet meer in Onderhoud en informatie).
+
 ### v9.03
 Versie 9.03: knopteksten bij berichten worden niet meer midden in een woord afgebroken; Beantwoord+Opslaan breekt alleen na de +.
 

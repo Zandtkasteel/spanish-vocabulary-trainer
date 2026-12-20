@@ -23,6 +23,11 @@ const summary=document.createElement('button');summary.type='button';summary.cla
 const adminBody=document.createElement('div');adminBody.className='settings-category-body';
 adminBody.append(admin);adminCategory.append(summary,adminBody);
 list.append(adminCategory);
+// v9.04: Uitloggen helemaal onderaan het Instellingen-menu (los van Onderhoud en informatie).
+const logoutBtn=document.getElementById('logout');
+function keepLogoutLast(){if(logoutBtn&&list.lastElementChild!==logoutBtn)list.append(logoutBtn);}
+keepLogoutLast();
+new MutationObserver(keepLogoutLast).observe(list,{childList:true});
 // Admin is visible only when the existing app has authorized and unhidden adminBtn.
 function updateAdmin(){adminCategory.hidden=admin.hidden;}
 new MutationObserver(updateAdmin).observe(admin,{attributes:true,attributeFilter:['hidden','style','class']});
@@ -70,5 +75,6 @@ style.textContent=`
 #settingsDialog .settings-contact-top-level,
 #settingsDialog #settingsAdminTopLevel .settings-admin-direct{padding:8px 16px!important;}
 #settingsDialog #settingsAdminTopLevel{margin-top:10px!important;margin-bottom:10px!important;}
+#settingsDialog .modern-settings>#logout{margin-top:14px!important}
 `;document.head.append(style);
 })();

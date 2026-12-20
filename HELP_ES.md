@@ -1,3 +1,6 @@
+### v9.04
+Versión 9.04: Cerrar sesión es ahora un botón aparte, al final del menú de Configuración (ya no en Mantenimiento e información).
+
 ### v9.03
 Versión 9.03: las etiquetas de los botones de mensajes ya no se cortan a mitad de palabra; Responder+Guardar solo salta de línea tras el +.
 

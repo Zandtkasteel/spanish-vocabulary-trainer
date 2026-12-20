@@ -1,3 +1,6 @@
+### v9.04
+Version 9.04: Log out is now a separate button at the very bottom of the Settings menu (no longer under Maintenance and information).
+
 ### v9.03
 Version 9.03: button labels in messages no longer break in the middle of a word; Reply+Save only wraps after the +.
 
