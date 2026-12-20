@@ -1,3 +1,6 @@
+### v9.06
+Versión 9.06: Acerca de la app vuelve a mostrar los últimos cambios (9.06 a 8.94) y la fecha correcta, en neerlandés, inglés y español.
+
 ### v9.05
 Versión 9.05: nueva pantalla de bienvenida al abrir la app. El logo aparece con una animación, te saluda por tu nombre, muestra la fecha y la hora en directo y (si permites el acceso a tu ubicación) el tiempo local. Tras 3 segundos pasas automáticamente a la pantalla principal; toca para continuar enseguida. La pantalla aparece una vez cada vez que abres la app.
 

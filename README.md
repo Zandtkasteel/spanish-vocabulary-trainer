@@ -1,3 +1,7 @@
+## v9.06 - Over de app bijgewerkt
+Versie 9.06: Over de app toont weer de nieuwste wijzigingen (9.06 t/m 8.94) en de juiste datum, in het Nederlands, Engels en Spaans.
+Technisch: index.html (section.about-latest NL/EN/ES vervangen, datum 20 december 2026). firestore.rules niet gewijzigd.
+
 ## v9.05 - Welkomstscherm met logo-animatie en weer
 Versie 9.05: nieuw welkomstscherm bij het openen van de app. Het logo verschijnt met een animatie, je wordt met je naam begroet, de datum en tijd lopen live mee en (als je toestemming geeft voor je locatie) zie je het lokale weer. Na 3 seconden ga je automatisch naar het hoofdscherm; tik om direct door te gaan. Het scherm verschijnt één keer per keer dat je de app opent.
 Technisch: nieuw bestand welcome-splash.js (vervangt #logoStartup), naam via localStorage spaans-welcome-name (gezet in app.js showWelcome), weer via Open-Meteo + plaatsnaam via BigDataCloud (beide zonder sleutel, toegevoegd aan CSP connect-src), cache 30 min, één keer per sessie (sessionStorage). firestore.rules niet gewijzigd.

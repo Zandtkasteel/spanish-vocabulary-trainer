@@ -1,0 +1,13 @@
+Spaanse woordentrainer - versie 9.06
+=====================================
+
+Wat is er nieuw?
+- Over de app toont weer de nieuwste wijzigingen (9.06 t/m 8.94) in plaats van de oude 8.81/8.80/8.26.
+- De datum onder Over de app is bijgewerkt naar 20 december 2026.
+- In het Nederlands, Engels en Spaans.
+
+Technisch: index.html (section.about-latest NL/EN/ES); versie 9.06 in index.html, competition.html, sw.js (CACHE spaans-v9-06).
+
+Wat moet je zelf doen?
+- Niets. GitHub Pages zet de nieuwe versie automatisch live.
+- firestore.rules en functions/index.js zijn NIET gewijzigd.

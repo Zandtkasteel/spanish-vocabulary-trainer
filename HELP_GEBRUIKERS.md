@@ -1,3 +1,6 @@
+### v9.06
+Versie 9.06: Over de app toont weer de nieuwste wijzigingen (9.06 t/m 8.94) en de juiste datum, in het Nederlands, Engels en Spaans.
+
 ### v9.05
 Versie 9.05: nieuw welkomstscherm bij het openen van de app. Het logo verschijnt met een animatie, je wordt met je naam begroet, de datum en tijd lopen live mee en (als je toestemming geeft voor je locatie) zie je het lokale weer. Na 3 seconden ga je automatisch naar het hoofdscherm; tik om direct door te gaan. Het scherm verschijnt één keer per keer dat je de app opent.
 

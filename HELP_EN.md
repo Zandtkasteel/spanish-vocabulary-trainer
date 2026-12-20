@@ -1,3 +1,6 @@
+### v9.06
+Version 9.06: About the app shows the latest changes again (9.06 back to 8.94) and the correct date, in Dutch, English and Spanish.
+
 ### v9.05
 Version 9.05: new welcome screen when the app opens. The logo appears with an animation, you are greeted by name, the date and time are shown live and (if you allow location access) you see the local weather. After 3 seconds you go to the main screen automatically; tap to continue straight away. The screen appears once each time you open the app.
 
