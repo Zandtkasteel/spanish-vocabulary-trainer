@@ -1,0 +1,12 @@
+Spaanse woordentrainer – versie 9.14
+====================================
+
+Inlogvenster
+- Bovenaan twee tabs: Bestaand account / Nieuw account.
+- "Herhaal wachtwoord" staat alleen nog bij Nieuw account (stond ten onrechte ook bij inloggen).
+- Korte uitleg onder "of met e-mail" past zich aan de gekozen tab aan.
+- Help (NL/EN/ES), README en "Over de app" bijgewerkt.
+
+firestore.rules niet gewijzigd.
+
+Wat moet je zelf doen? Niets. Eventueel de app één keer herladen.

@@ -1,3 +1,6 @@
+### v9.14
+Versión 9.14: la ventana de inicio de sesión tiene dos pestañas arriba, Cuenta existente y Cuenta nueva. Con una cuenta existente solo escribes correo y contraseña; Repite la contraseña solo aparece en Cuenta nueva.
+
 ### v9.13
 Versión 9.13: si abres la app en el navegador y aún no has iniciado sesión, arriba aparece un consejo de que puedes instalar el entrenador de vocabulario español como app, con un botón 📲 Instalar app. Con Ahora no ocultas el consejo. El consejo no aparece en la app instalada ni para quien ya inició sesión en este dispositivo. Después de iniciar sesión, el botón Instalar app está arriba en la pantalla principal.
 

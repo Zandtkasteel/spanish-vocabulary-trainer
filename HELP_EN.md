@@ -1,3 +1,6 @@
+### v9.14
+Version 9.14: the sign-in window now has two tabs at the top, Existing account and New account. For an existing account you only enter email and password; Repeat password only appears for a new account.
+
 ### v9.13
 Version 9.13: if you open the app in the browser and are not signed in yet, a tip at the top tells you that you can install the Spanish vocabulary trainer as an app, with an 📲 Install app button right there. Not now hides the tip. The tip does not appear in the installed app or for anyone who has signed in on this device before. After signing in, the Install app button is at the top of the home screen.
 

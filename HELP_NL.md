@@ -1,3 +1,6 @@
+### v9.14
+Versie 9.14: het inlogvenster heeft bovenaan twee tabs, Bestaand account en Nieuw account. Bij Bestaand account vul je alleen e-mailadres en wachtwoord in; Herhaal wachtwoord staat alleen nog bij Nieuw account.
+
 ### v9.13
 Versie 9.13: open je de app in de browser en ben je nog niet ingelogd, dan zie je bovenaan een tip dat je de Spaanse woordentrainer als app kunt installeren, met direct een knop 📲 App installeren. Met Niet nu verberg je de tip. In de geïnstalleerde app en voor wie op dit apparaat al eens heeft ingelogd verschijnt de tip niet. Na het inloggen staat de knop App installeren bovenaan het hoofdscherm.
 
