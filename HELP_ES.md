@@ -1,3 +1,6 @@
+### v8.99
+Versión 8.99: el título Competición semanal muestra ahora (Participación: Activada) o (Participación: Desactivada) en lugar de (activada)/(desactivada).
+
 ### v8.98
 Versión 8.98: el botón Instalar app está ahora arriba en la pantalla principal, en verde como el botón Practicar. Solo aparece en la versión web (navegador); en la app instalada está oculto. Ya no está en Configuración > Mantenimiento e información.
 

@@ -1,3 +1,7 @@
+## v8.99 - Kop Weekcompetitie: (Deelname: Aan/Uit)
+Versie 8.99: achter Weekcompetitie staat nu (Deelname: Aan) of (Deelname: Uit) in plaats van (aan)/(uit).
+Technisch: index.html (weekly-settings-placement-v870), app.js updateWeeklyState(), i18n.js (EN Participation: On/Off, ES Participación: Activada/Desactivada). firestore.rules niet gewijzigd.
+
 ## v8.98 - App installeren bovenaan hoofdscherm
 Versie 8.98: de knop App installeren staat nu bovenaan het hoofdscherm, groen zoals de knop Oefenen. Je ziet hem alleen in de webversie (browser); in de geïnstalleerde app is hij verborgen. In Instellingen > Onderhoud en informatie staat hij niet meer.
 Technisch: knop #settingsInstallBtn verplaatst naar begin van #specialPracticeActions (index.html), stijl <style id="home-install-v898"> gelijk aan #start; inline script verbergt de knop bij display-mode standalone/fullscreen/minimal-ui of navigator.standalone en na appinstalled. firestore.rules en functions/index.js niet gewijzigd.

@@ -1,3 +1,6 @@
+### v8.99
+Versie 8.99: achter Weekcompetitie staat nu (Deelname: Aan) of (Deelname: Uit) in plaats van (aan)/(uit).
+
 ### v8.98
 Versie 8.98: de knop App installeren staat nu bovenaan het hoofdscherm, groen zoals de knop Oefenen. Je ziet hem alleen in de webversie (browser); in de geïnstalleerde app is hij verborgen. In Instellingen > Onderhoud en informatie staat hij niet meer.
 

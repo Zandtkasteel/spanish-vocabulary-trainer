@@ -1,3 +1,6 @@
+### v8.99
+Version 8.99: the Weekly competition heading now shows (Participation: On) or (Participation: Off) instead of (on)/(off).
+
 ### v8.98
 Version 8.98: the Install app button is now at the top of the main screen, green like the Practice button. It only shows in the web version (browser); in the installed app it is hidden. It is no longer under Settings > Maintenance and information.
 

@@ -1,0 +1,12 @@
+Spaanse woordentrainer - versie 8.99
+=====================================
+
+Wat is er nieuw?
+- In Instellingen staat achter "Weekcompetitie" nu (Deelname: Aan) of (Deelname: Uit).
+- Engels: (Participation: On) / (Participation: Off). Spaans: (Participación: Activada) / (Participación: Desactivada).
+
+Technisch: index.html, app.js (updateWeeklyState), i18n.js; versie 8.99 in index.html, competition.html, sw.js (CACHE spaans-v8-99).
+
+Wat moet je zelf doen?
+- Niets. GitHub Pages zet de nieuwe versie automatisch live.
+- firestore.rules en functions/index.js zijn NIET gewijzigd.
