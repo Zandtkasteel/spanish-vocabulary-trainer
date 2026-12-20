@@ -1,3 +1,7 @@
+## v9.03 - Geen woordsplitsing in berichtknoppen
+Versie 9.03: knopteksten bij berichten worden niet meer midden in een woord afgebroken; Beantwoord+Opslaan breekt alleen na de +.
+Technisch: admin-messages.js (CSS word-break/overflow-wrap normal op .message-actions button; zero-width space na + in answerUser-label). firestore.rules niet gewijzigd.
+
 ## v9.02 - Berichtenoverzicht voor gebruikers
 Versie 9.02: gewone gebruikers zien hun berichten nu net als de beheerder. Bovenaan staat een melding Mijn berichten met het aantal nieuwe antwoorden, beantwoorde en open berichten. Klik erop voor een gekleurde lijst (rood: nieuw antwoord, groen: beantwoord, blauw: verzonden of in behandeling). Klik op een bericht om je vraag en het antwoord van de beheerder te zien; met Terug ga je naar de lijst. Ook bij Contact met beheerder staat deze lijst onder het formulier.
 Technisch: admin-messages.js (renderMine, view 'mybox', gelezen antwoorden lokaal in localStorage messages-seen-replies-<uid>). firestore.rules niet gewijzigd.

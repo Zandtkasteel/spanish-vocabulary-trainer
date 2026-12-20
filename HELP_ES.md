@@ -1,3 +1,6 @@
+### v9.03
+Versión 9.03: las etiquetas de los botones de mensajes ya no se cortan a mitad de palabra; Responder+Guardar solo salta de línea tras el +.
+
 ### v9.02
 Versión 9.02: los usuarios ven ahora sus mensajes igual que el administrador. Arriba aparece el aviso Mis mensajes con respuestas nuevas, mensajes respondidos y abiertos. Haz clic para ver una lista de colores (rojo: respuesta nueva, verde: respondido, azul: enviado o en proceso). Haz clic en un mensaje para ver tu pregunta y la respuesta; Volver regresa a la lista. La misma lista aparece bajo el formulario de Contactar con administración.
 

@@ -1,0 +1,12 @@
+Spaanse woordentrainer - versie 9.03
+=====================================
+
+Wat is er nieuw?
+- Knoppen bij berichten breken niet meer midden in een woord af.
+- "Beantwoord+Opslaan" past op één regel, of breekt na de + (Opslaan op de volgende regel). Ook EN "Reply+Save" en ES "Responder+Guardar".
+
+Technisch: admin-messages.js; versie 9.03 in index.html, competition.html, sw.js (CACHE spaans-v9-03).
+
+Wat moet je zelf doen?
+- Niets. GitHub Pages zet de nieuwe versie automatisch live.
+- firestore.rules en functions/index.js zijn NIET gewijzigd.

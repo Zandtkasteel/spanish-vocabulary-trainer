@@ -1,3 +1,6 @@
+### v9.03
+Version 9.03: button labels in messages no longer break in the middle of a word; Reply+Save only wraps after the +.
+
 ### v9.02
 Version 9.02: regular users now see their messages just like the administrator. A My messages notice at the top shows new replies, answered and open messages. Click it for a coloured list (red: new reply, green: answered, blue: sent or in progress). Click a message to see your question and the administrator's reply; Back returns to the list. The same list appears below the form in Contact administrator.
 

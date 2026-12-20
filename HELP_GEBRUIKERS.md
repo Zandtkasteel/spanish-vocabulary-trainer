@@ -1,3 +1,6 @@
+### v9.03
+Versie 9.03: knopteksten bij berichten worden niet meer midden in een woord afgebroken; Beantwoord+Opslaan breekt alleen na de +.
+
 ### v9.02
 Versie 9.02: gewone gebruikers zien hun berichten nu net als de beheerder. Bovenaan staat een melding Mijn berichten met het aantal nieuwe antwoorden, beantwoorde en open berichten. Klik erop voor een gekleurde lijst (rood: nieuw antwoord, groen: beantwoord, blauw: verzonden of in behandeling). Klik op een bericht om je vraag en het antwoord van de beheerder te zien; met Terug ga je naar de lijst. Ook bij Contact met beheerder staat deze lijst onder het formulier.
 
