@@ -1,3 +1,6 @@
+### v9.07
+Version 9.07: the welcome screen now stays for 10 seconds (tap to continue sooner) and follows the time of year: falling snowflakes, blossom, sunshine or autumn leaves, the season with its Spanish word (e.g. el invierno) and a greeting on holidays such as Christmas (¡Feliz Navidad!), New Year, Epiphany, Valentine's Day and King's Day.
+
 ### v9.06
 Version 9.06: About the app shows the latest changes again (9.06 back to 8.94) and the correct date, in Dutch, English and Spanish.
 

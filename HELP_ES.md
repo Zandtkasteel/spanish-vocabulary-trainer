@@ -1,3 +1,6 @@
+### v9.07
+Versión 9.07: la pantalla de bienvenida dura ahora 10 segundos (toca para continuar antes) y se adapta a la época del año: copos de nieve, flores, sol u hojas de otoño, la estación del año y una felicitación en días festivos como Navidad, Año Nuevo, Reyes, San Valentín y el Día del Rey.
+
 ### v9.06
 Versión 9.06: Acerca de la app vuelve a mostrar los últimos cambios (9.06 a 8.94) y la fecha correcta, en neerlandés, inglés y español.
 

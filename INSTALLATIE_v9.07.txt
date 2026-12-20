@@ -1,0 +1,14 @@
+Spaanse woordentrainer – versie 9.07
+====================================
+
+Welkomstscherm aangepast
+- Blijft nu 10 seconden staan (was 3). Tikken = direct naar het hoofdscherm.
+- Seizoensgebonden: vallende sneeuwvlokjes (winter), bloesem (lente), zon (zomer) of herfstblaadjes (herfst),
+  met het seizoen en het Spaanse woord erbij (bijv. "Het is winter · el invierno").
+- Wens bij feestdagen: Sinterklaas (5 dec), Kerst (15–26 dec, ¡Feliz Navidad!), Oud en Nieuw (27 dec–5 jan),
+  Driekoningen (6 jan, ¡Feliz Día de Reyes!), Valentijn (14 feb) en Koningsdag (27 apr).
+- "Over de app" bijgewerkt (NL/EN/ES).
+
+Technisch: welcome-splash.js (DURATION 10000, functie season()). firestore.rules niet gewijzigd.
+
+Wat moet je zelf doen? Niets.

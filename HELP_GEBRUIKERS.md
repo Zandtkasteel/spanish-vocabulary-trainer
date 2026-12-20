@@ -1,3 +1,6 @@
+### v9.07
+Versie 9.07: het welkomstscherm blijft nu 10 seconden staan (tik om eerder door te gaan) en past zich aan de tijd van het jaar aan: vallende sneeuwvlokjes, bloesem, zon of herfstblaadjes, het seizoen met het Spaanse woord erbij (bijv. el invierno) en een wens bij feestdagen zoals Kerst (¡Feliz Navidad!), Oud en Nieuw, Driekoningen, Valentijn en Koningsdag.
+
 ### v9.06
 Versie 9.06: Over de app toont weer de nieuwste wijzigingen (9.06 t/m 8.94) en de juiste datum, in het Nederlands, Engels en Spaans.
 

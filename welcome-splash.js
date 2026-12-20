@@ -1,10 +1,10 @@
-/* v9.05: welkomstscherm bij openen van de app.
+/* v9.05/v9.07: welkomstscherm bij openen van de app.
    Logo-animatie, begroeting met naam, live datum en tijd, lokaal weer (Open-Meteo,
-   alleen met toestemming voor locatie) en na 3 seconden automatisch naar het hoofdscherm.
+   alleen met toestemming voor locatie) en na 10 seconden automatisch naar het hoofdscherm.
    Eén keer per browsersessie (terugkomen van de uitdagingspagina toont het niet opnieuw). */
 (()=>{'use strict';
-const DURATION=3000;
-const SEEN_KEY='spaans-welcome-seen-v905';
+const DURATION=10000; // v9.07: 10 seconden (was 3)
+const SEEN_KEY='spaans-welcome-seen-v907';
 const NAME_KEY='spaans-welcome-name';
 const WEATHER_KEY='spaans-welcome-weather';
 const WEATHER_MAX_AGE=30*60*1000;
@@ -32,6 +32,24 @@ const W=[
 ];
 const describe=code=>{const hit=W.find(w=>w[0].includes(Number(code)));return hit?{icon:hit[1],text:hit[2][lang]}:{icon:'🌡️',text:''};};
 const nightIcon=(icon,isDay)=>isDay===0&&icon==='☀️'?'🌙':isDay===0&&(icon==='🌤️'||icon==='⛅')?'☁️':icon;
+
+// v9.07: seizoen en feestdagen (met het Spaanse woord erbij)
+function season(d){const m=d.getMonth()+1,day=d.getDate(),md=m*100+day;
+ const S={
+  winter:{icon:'❄️',fx:['❄️','❅','❆'],nl:'Het is winter',en:"It's winter",es:'Es invierno',word:'el invierno'},
+  spring:{icon:'🌸',fx:['🌸','🌷','🌼'],nl:'Het is lente',en:"It's spring",es:'Es primavera',word:'la primavera'},
+  summer:{icon:'☀️',fx:['☀️','🌼','🏖️'],nl:'Het is zomer',en:"It's summer",es:'Es verano',word:'el verano'},
+  autumn:{icon:'🍂',fx:['🍂','🍁','🍃'],nl:'Het is herfst',en:"It's autumn",es:'Es otoño',word:'el otoño'}};
+ const base=m===12||m<=2?S.winter:m<=5?S.spring:m<=8?S.summer:S.autumn; // meteorologische seizoenen
+ let fx=base.fx,party=null;
+ if(md===1205)party={icon:'🎁',nl:'Fijne Sinterklaasavond!',en:'Happy Sinterklaas!',es:'¡Feliz San Nicolás!'};
+ else if(md>=1215&&md<=1226){party={icon:'🎄',nl:'Fijne kerstdagen! ¡Feliz Navidad!',en:'Merry Christmas! ¡Feliz Navidad!',es:'¡Feliz Navidad!'};fx=['❄️','🎄','⭐','❅'];}
+ else if(md>=1227||md<=105){party={icon:'🎆',nl:'Gelukkig nieuwjaar! ¡Feliz Año Nuevo!',en:'Happy New Year! ¡Feliz Año Nuevo!',es:'¡Feliz Año Nuevo!'};fx=['🎉','✨','🎆','❄️'];}
+ else if(md===106){party={icon:'👑',nl:'Driekoningen: ¡Feliz Día de Reyes!',en:'Epiphany: ¡Feliz Día de Reyes!',es:'¡Feliz Día de Reyes!'};fx=['👑','⭐','✨'];}
+ else if(md===214){party={icon:'❤️',nl:'Fijne Valentijnsdag! ¡Feliz San Valentín!',en:"Happy Valentine's Day! ¡Feliz San Valentín!",es:'¡Feliz San Valentín!'};fx=['❤️','💕','🌹'];}
+ else if(md===427){party={icon:'🧡',nl:'Fijne Koningsdag!',en:"Happy King's Day!",es:'¡Feliz Día del Rey!'};fx=['🧡','🎈','🇳🇱'];}
+ return {icon:base.icon,fx,text:base[lang]+' · '+base.word,party:party?party.icon+' '+party[lang]:''};}
+const SEASON=season(new Date());
 
 const css=`#welcomeSplash{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden;color:#fff;text-align:center;cursor:pointer;
  background:radial-gradient(circle at 50% 30%,#2a7bc0 0%,#174b79 55%,#0d2f50 100%);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;transition:opacity .6s ease,visibility .6s ease}
@@ -62,7 +80,13 @@ const css=`#welcomeSplash{position:fixed;inset:0;z-index:100000;display:flex;ali
 @keyframes wsUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes wsBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes wsSpark{0%{opacity:0;transform:translate(0,0) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1)}}
-@media(prefers-reduced-motion:reduce){#welcomeSplash *{animation:none!important}#welcomeSplash .ws-bar{display:none}}`;
+#welcomeSplash .ws-inner{position:relative;z-index:1}
+#welcomeSplash .ws-season{margin:2px 0 4px;display:inline-block;background:#ffffff1f;border:1px solid #ffffff38;border-radius:999px;padding:6px 14px;font-size:.92rem;animation:wsUp .6s ease 1.05s both}
+#welcomeSplash .ws-party{margin:2px 0;font-size:clamp(1.05rem,4vw,1.25rem);font-weight:800;color:#ffe9a8;animation:wsUp .6s ease 1s both,wsGlow 1.6s ease-in-out 1.6s infinite alternate}
+#welcomeSplash .ws-fx{position:absolute;top:-8vh;pointer-events:none;z-index:0;opacity:.6;animation:wsFall linear infinite;will-change:transform}
+@keyframes wsFall{to{transform:translate(var(--sway),112vh) rotate(var(--rot))}}
+@keyframes wsGlow{to{text-shadow:0 0 14px #ffd84d}}
+@media(prefers-reduced-motion:reduce){#welcomeSplash *{animation:none!important}#welcomeSplash .ws-bar,#welcomeSplash .ws-fx{display:none}}`;
 
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
 let splash,timeEl,dateEl,titleEl,weatherBox,weatherMain,weatherSub,clock=0,closed=false;
@@ -102,11 +126,11 @@ function close(){if(closed)return;closed=true;clearInterval(clock);splash.classL
 
 function build(){
  document.getElementById('logoStartup')?.remove();
- const style=el('style');style.id='welcome-splash-v905';style.textContent=css;document.head.appendChild(style);
+ const style=el('style');style.id='welcome-splash-v907';style.textContent=css;document.head.appendChild(style);
  splash=el('div');splash.id='welcomeSplash';splash.setAttribute('role','dialog');splash.setAttribute('aria-live','polite');splash.setAttribute('aria-label',T.welcome);
  const inner=el('div','ws-inner');
  const wrap=el('div','ws-logo-wrap');wrap.appendChild(el('div','ws-ring'));
- const logo=el('div','ws-logo');const img=el('img');img.src='logo-app.png?v=9.05';img.alt='';logo.appendChild(img);wrap.appendChild(logo);
+ const logo=el('div','ws-logo');const img=el('img');img.src='logo-app.png?v=9.07';img.alt='';logo.appendChild(img);wrap.appendChild(logo);
  for(let i=0;i<10;i++){const s=el('span','ws-spark');const a=i/10*Math.PI*2;s.style.left=s.style.top='calc(50% - 5px)';
   s.style.setProperty('--dx',Math.round(Math.cos(a)*140)+'px');s.style.setProperty('--dy',Math.round(Math.sin(a)*140)+'px');s.style.animationDelay=(0.7+i*0.03)+'s';wrap.appendChild(s);}
  titleEl=el('h1');setTitle(cachedName());
@@ -114,7 +138,12 @@ function build(){
  const timeCard=el('div','ws-card');dateEl=el('div','ws-date');timeEl=el('div','ws-time');timeCard.append(dateEl,timeEl);
  weatherBox=el('div','ws-card ws-weather');weatherBox.hidden=true;weatherMain=el('div','ws-weather-main');weatherSub=el('div','ws-weather-sub');weatherBox.append(weatherMain,weatherSub);
  info.append(timeCard,weatherBox);
- inner.append(wrap,titleEl,el('p','ws-sub',T.welcome),el('p','ws-fun',T.fun),info);
+ const extra=[];if(SEASON.party)extra.push(el('p','ws-party',SEASON.party));extra.push(el('div','ws-season',SEASON.icon+' '+SEASON.text));
+ inner.append(wrap,titleEl,el('p','ws-sub',T.welcome),...extra,el('p','ws-fun',T.fun),info);
+ for(let i=0;i<22;i++){const f=el('span','ws-fx',SEASON.fx[i%SEASON.fx.length]);f.setAttribute('aria-hidden','true');
+  f.style.left=(Math.random()*100)+'%';f.style.fontSize=(14+Math.random()*18)+'px';
+  f.style.animationDuration=(5+Math.random()*5)+'s';f.style.animationDelay=(-Math.random()*8)+'s';
+  f.style.setProperty('--sway',Math.round(Math.random()*80-40)+'px');f.style.setProperty('--rot',Math.round(Math.random()*540-270)+'deg');splash.appendChild(f);}
  splash.append(inner,el('div','ws-skip',T.skip),el('div','ws-bar'));
  splash.addEventListener('click',close);
  document.body.appendChild(splash);
