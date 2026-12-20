@@ -1,10 +1,10 @@
-/* v9.05/v9.07: welkomstscherm bij openen van de app.
+/* v9.05/v9.07/v9.09: welkomstscherm bij openen van de app.
    Logo-animatie, begroeting met naam, live datum en tijd, lokaal weer (Open-Meteo,
-   alleen met toestemming voor locatie) en na 10 seconden automatisch naar het hoofdscherm.
+   alleen met toestemming voor locatie) en een knop Doorgaan naar het hoofdscherm (v9.09: niet meer automatisch).
    Eén keer per browsersessie (terugkomen van de uitdagingspagina toont het niet opnieuw). */
 (()=>{'use strict';
-const DURATION=10000; // v9.07: 10 seconden (was 3)
-const SEEN_KEY='spaans-welcome-seen-v907';
+// v9.09: niet meer automatisch sluiten; de gebruiker gaat verder met de knop Doorgaan.
+const SEEN_KEY='spaans-welcome-seen-v909';
 const NAME_KEY='spaans-welcome-name';
 const WEATHER_KEY='spaans-welcome-weather';
 const WEATHER_MAX_AGE=30*60*1000;
@@ -14,9 +14,9 @@ let lang='nl';try{lang=localStorage.getItem('spaans-a1-ui-language')||'nl';}catc
 if(!['nl','en','es'].includes(lang))lang='nl';
 const locale={nl:'nl-NL',en:'en-GB',es:'es-ES'}[lang];
 const T={
- nl:{morning:'Goedemorgen',afternoon:'Goedemiddag',evening:'Goedenavond',night:'Goedenacht',welcome:'Welkom bij de Spaanse woordentrainer',fun:'Veel plezier met het spelen van deze app! 🎉',weatherLoading:'Weer ophalen…',weatherNone:'',skip:'Tik om verder te gaan',wind:'wind'},
- en:{morning:'Good morning',afternoon:'Good afternoon',evening:'Good evening',night:'Good night',welcome:'Welcome to the Spanish Vocabulary Trainer',fun:'Have fun playing this app! 🎉',weatherLoading:'Fetching weather…',weatherNone:'',skip:'Tap to continue',wind:'wind'},
- es:{morning:'Buenos días',afternoon:'Buenas tardes',evening:'Buenas noches',night:'Buenas noches',welcome:'Bienvenido al Entrenador de vocabulario español',fun:'¡Que disfrutes jugando con esta app! 🎉',weatherLoading:'Consultando el tiempo…',weatherNone:'',skip:'Toca para continuar',wind:'viento'}
+ nl:{morning:'Goedemorgen',afternoon:'Goedemiddag',evening:'Goedenavond',night:'Goedenacht',welcome:'Welkom bij de Spaanse woordentrainer',fun:'Veel plezier met het spelen van deze app! 🎉',weatherLoading:'Weer ophalen…',weatherNone:'',cont:'Doorgaan',wind:'wind'},
+ en:{morning:'Good morning',afternoon:'Good afternoon',evening:'Good evening',night:'Good night',welcome:'Welcome to the Spanish Vocabulary Trainer',fun:'Have fun playing this app! 🎉',weatherLoading:'Fetching weather…',weatherNone:'',cont:'Continue',wind:'wind'},
+ es:{morning:'Buenos días',afternoon:'Buenas tardes',evening:'Buenas noches',night:'Buenas noches',welcome:'Bienvenido al Entrenador de vocabulario español',fun:'¡Que disfrutes jugando con esta app! 🎉',weatherLoading:'Consultando el tiempo…',weatherNone:'',cont:'Continuar',wind:'viento'}
 }[lang];
 // WMO-weercodes (Open-Meteo) -> emoji + omschrijving
 const W=[
@@ -48,10 +48,10 @@ function season(d){const m=d.getMonth()+1,day=d.getDate(),md=m*100+day;
  else if(md===106){party={icon:'👑',nl:'Driekoningen: ¡Feliz Día de Reyes!',en:'Epiphany: ¡Feliz Día de Reyes!',es:'¡Feliz Día de Reyes!'};fx=['👑','⭐','✨'];}
  else if(md===214){party={icon:'❤️',nl:'Fijne Valentijnsdag! ¡Feliz San Valentín!',en:"Happy Valentine's Day! ¡Feliz San Valentín!",es:'¡Feliz San Valentín!'};fx=['❤️','💕','🌹'];}
  else if(md===427){party={icon:'🧡',nl:'Fijne Koningsdag!',en:"Happy King's Day!",es:'¡Feliz Día del Rey!'};fx=['🧡','🎈','🇳🇱'];}
- return {icon:base.icon,fx,text:base[lang]+' · '+base.word,party:party?party.icon+' '+party[lang]:''};}
+ return {icon:base.icon,fx,text:lang==='es'?base.es:base[lang]+' · '+base.word,party:party?party.icon+' '+party[lang]:''};}
 const SEASON=season(new Date());
 
-const css=`#welcomeSplash{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden;color:#fff;text-align:center;cursor:pointer;
+const css=`#welcomeSplash{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px;overflow-x:hidden;overflow-y:auto;align-items:safe center;color:#fff;text-align:center;
  background:radial-gradient(circle at 50% 30%,#2a7bc0 0%,#174b79 55%,#0d2f50 100%);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;transition:opacity .6s ease,visibility .6s ease}
 #welcomeSplash.ws-leave{opacity:0;visibility:hidden;pointer-events:none}
 #welcomeSplash .ws-inner{max-width:520px;width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -72,13 +72,15 @@ const css=`#welcomeSplash{position:fixed;inset:0;z-index:100000;display:flex;ali
 #welcomeSplash .ws-weather-main{font-size:1.35rem;font-weight:800}
 #welcomeSplash .ws-weather-sub{font-size:.85rem;opacity:.9}
 #welcomeSplash .ws-weather[hidden]{display:none}
-#welcomeSplash .ws-bar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:linear-gradient(90deg,#c60b1e,#ffc400);transform-origin:left;animation:wsBar ${DURATION}ms linear both}
-#welcomeSplash .ws-skip{position:absolute;bottom:16px;left:0;right:0;font-size:.78rem;opacity:.65}
+@media(max-height:720px){#welcomeSplash .ws-logo-wrap{width:min(34vw,120px);margin-bottom:8px}#welcomeSplash .ws-info{gap:6px}#welcomeSplash .ws-card{padding:6px 12px}#welcomeSplash .ws-time{font-size:1.3rem}#welcomeSplash .ws-continue{margin-top:12px}}
+#welcomeSplash .ws-fxlayer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#welcomeSplash .ws-continue{margin:22px 0 4px;min-width:220px;min-height:52px;padding:12px 32px;border:0;border-radius:14px;cursor:pointer;font:inherit;font-size:1.15rem;font-weight:800;color:#5a1a00;background:linear-gradient(135deg,#ffd84d,#ffb300);box-shadow:0 8px 22px #0006;animation:wsUp .6s ease 1.3s both}
+#welcomeSplash .ws-continue:hover{filter:brightness(1.07)}
+#welcomeSplash .ws-continue:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @keyframes wsSpin{to{transform:rotate(360deg)}}
 @keyframes wsRingIn{from{opacity:0;transform:scale(.4)}to{opacity:1}}
 @keyframes wsDrop{0%{opacity:0;transform:translateY(-60vh) rotate(-25deg) scale(.6)}60%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes wsUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes wsBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes wsSpark{0%{opacity:0;transform:translate(0,0) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1)}}
 #welcomeSplash .ws-inner{position:relative;z-index:1}
 #welcomeSplash .ws-season{margin:2px 0 4px;display:inline-block;background:#ffffff1f;border:1px solid #ffffff38;border-radius:999px;padding:6px 14px;font-size:.92rem;animation:wsUp .6s ease 1.05s both}
@@ -86,14 +88,14 @@ const css=`#welcomeSplash{position:fixed;inset:0;z-index:100000;display:flex;ali
 #welcomeSplash .ws-fx{position:absolute;top:-8vh;pointer-events:none;z-index:0;opacity:.6;animation:wsFall linear infinite;will-change:transform}
 @keyframes wsFall{to{transform:translate(var(--sway),112vh) rotate(var(--rot))}}
 @keyframes wsGlow{to{text-shadow:0 0 14px #ffd84d}}
-@media(prefers-reduced-motion:reduce){#welcomeSplash *{animation:none!important}#welcomeSplash .ws-bar,#welcomeSplash .ws-fx{display:none}}`;
+@media(prefers-reduced-motion:reduce){#welcomeSplash *{animation:none!important}#welcomeSplash .ws-fx{display:none}}`;
 
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
 let splash,timeEl,dateEl,titleEl,weatherBox,weatherMain,weatherSub,clock=0,closed=false;
 
 function greeting(){const h=new Date().getHours();return h<6?T.night:h<12?T.morning:h<18?T.afternoon:T.evening;}
 function cachedName(){try{return (localStorage.getItem(NAME_KEY)||'').trim();}catch(e){return '';}}
-function setTitle(name){titleEl.textContent=greeting()+(name?', '+name:'')+'!';}
+function setTitle(name){titleEl.textContent=(lang==='es'?'¡':'')+greeting()+(name?', '+name:'')+'!';}
 function tick(){const now=new Date();
  dateEl.textContent=now.toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  timeEl.textContent=now.toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit',second:'2-digit'});}
@@ -126,11 +128,11 @@ function close(){if(closed)return;closed=true;clearInterval(clock);splash.classL
 
 function build(){
  document.getElementById('logoStartup')?.remove();
- const style=el('style');style.id='welcome-splash-v907';style.textContent=css;document.head.appendChild(style);
+ const style=el('style');style.id='welcome-splash-v909';style.textContent=css;document.head.appendChild(style);
  splash=el('div');splash.id='welcomeSplash';splash.setAttribute('role','dialog');splash.setAttribute('aria-live','polite');splash.setAttribute('aria-label',T.welcome);
  const inner=el('div','ws-inner');
  const wrap=el('div','ws-logo-wrap');wrap.appendChild(el('div','ws-ring'));
- const logo=el('div','ws-logo');const img=el('img');img.src='logo-app.png?v=9.07';img.alt='';logo.appendChild(img);wrap.appendChild(logo);
+ const logo=el('div','ws-logo');const img=el('img');img.src='logo-app.png?v=9.09';img.alt='';logo.appendChild(img);wrap.appendChild(logo);
  for(let i=0;i<10;i++){const s=el('span','ws-spark');const a=i/10*Math.PI*2;s.style.left=s.style.top='calc(50% - 5px)';
   s.style.setProperty('--dx',Math.round(Math.cos(a)*140)+'px');s.style.setProperty('--dy',Math.round(Math.sin(a)*140)+'px');s.style.animationDelay=(0.7+i*0.03)+'s';wrap.appendChild(s);}
  titleEl=el('h1');setTitle(cachedName());
@@ -139,16 +141,20 @@ function build(){
  weatherBox=el('div','ws-card ws-weather');weatherBox.hidden=true;weatherMain=el('div','ws-weather-main');weatherSub=el('div','ws-weather-sub');weatherBox.append(weatherMain,weatherSub);
  info.append(timeCard,weatherBox);
  const extra=[];if(SEASON.party)extra.push(el('p','ws-party',SEASON.party));extra.push(el('div','ws-season',SEASON.icon+' '+SEASON.text));
- inner.append(wrap,titleEl,el('p','ws-sub',T.welcome),...extra,el('p','ws-fun',T.fun),info);
+ const btn=el('button','ws-continue','✓ '+T.cont);btn.type='button';btn.id='welcomeContinue';btn.addEventListener('click',close);
+ inner.append(wrap,titleEl,el('p','ws-sub',T.welcome),...extra,el('p','ws-fun',T.fun),info,btn);
+ const fxLayer=el('div','ws-fxlayer');fxLayer.setAttribute('aria-hidden','true');
  for(let i=0;i<22;i++){const f=el('span','ws-fx',SEASON.fx[i%SEASON.fx.length]);f.setAttribute('aria-hidden','true');
   f.style.left=(Math.random()*100)+'%';f.style.fontSize=(14+Math.random()*18)+'px';
   f.style.animationDuration=(5+Math.random()*5)+'s';f.style.animationDelay=(-Math.random()*8)+'s';
-  f.style.setProperty('--sway',Math.round(Math.random()*80-40)+'px');f.style.setProperty('--rot',Math.round(Math.random()*540-270)+'deg');splash.appendChild(f);}
- splash.append(inner,el('div','ws-skip',T.skip),el('div','ws-bar'));
- splash.addEventListener('click',close);
+  f.style.setProperty('--sway',Math.round(Math.random()*80-40)+'px');f.style.setProperty('--rot',Math.round(Math.random()*540-270)+'deg');fxLayer.appendChild(f);}
+ splash.appendChild(fxLayer);
+ splash.append(inner);
+ splash.setAttribute('aria-modal','true');
+ document.addEventListener('keydown',e=>{if(!closed&&e.key==='Escape')close();});
  document.body.appendChild(splash);
  tick();clock=setInterval(tick,1000);
- setTimeout(close,DURATION);
+ setTimeout(()=>{try{btn.focus({preventScroll:true});}catch(e){}},1400);
  loadWeather();}
 
 window.addEventListener('spanishWelcomeName',e=>{const n=String(e.detail?.name||'').trim();if(titleEl&&!closed&&n)setTitle(n);});

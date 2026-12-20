@@ -1,3 +1,6 @@
+### v9.09
+Versie 9.09: het welkomstscherm sluit niet meer vanzelf. Onderaan staat nu een knop Doorgaan waarmee je naar het hoofdscherm gaat (in het Engels Continue, in het Spaans Continuar).
+
 ### v9.08
 Versie 9.08: in de kop van elke oefening (bijv. Meerkeuze) staat nu rechtsboven een tandwiel ⚙️, waarmee je direct naar Instellingen gaat.
 

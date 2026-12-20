@@ -1,3 +1,6 @@
+### v9.09
+Version 9.09: the welcome screen no longer closes by itself. At the bottom there is now a Continue button that takes you to the main screen (Doorgaan in Dutch, Continuar in Spanish).
+
 ### v9.08
 Version 9.08: every exercise header (e.g. Multiple choice) now shows a gear ⚙️ at the top right that opens Settings directly.
 

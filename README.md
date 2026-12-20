@@ -1,3 +1,7 @@
+## v9.09 - Welkomstscherm met knop Doorgaan
+Versie 9.09: het welkomstscherm sluit niet meer vanzelf. Onderaan staat nu een knop Doorgaan waarmee je naar het hoofdscherm gaat (in het Engels Continue, in het Spaans Continuar).
+Technisch: welcome-splash.js zonder timer/voortgangsbalk; knop #welcomeContinue (ook Escape sluit), vallende emoji in .ws-fxlayer, scherm scrollt op kleine schermen. firestore.rules niet gewijzigd.
+
 ## v9.08 - Tandwiel in kop van oefeningen
 Versie 9.08: in de kop van elke oefening (bijv. Meerkeuze) staat nu rechtsboven een tandwiel ⚙️, waarmee je direct naar Instellingen gaat.
 Technisch: index.html knop #exerciseSettingsBtn (alleen zichtbaar bij header.daily-header-active, <style id="exercise-header-gear-v908">), klik opent #settingsOpen. "Over de app" bijgewerkt. firestore.rules niet gewijzigd.

@@ -1,0 +1,13 @@
+Spaanse woordentrainer – versie 9.09
+====================================
+
+Welkomstscherm
+- Sluit niet meer automatisch (geen 10-secondentimer en voortgangsbalk meer).
+- Onderaan staat een knop "✓ Doorgaan" (EN: Continue, ES: Continuar) die naar het hoofdscherm gaat.
+  Op een computer werkt ook de Esc-toets.
+- Op kleine schermen kun je scrollen, zodat de knop altijd bereikbaar is.
+- Help (NL/EN/ES), README en "Over de app" bijgewerkt.
+
+firestore.rules niet gewijzigd.
+
+Wat moet je zelf doen? Niets.

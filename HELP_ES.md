@@ -1,3 +1,6 @@
+### v9.09
+Versión 9.09: la pantalla de bienvenida ya no se cierra sola. Abajo hay ahora un botón Continuar que te lleva a la pantalla principal (Doorgaan en neerlandés, Continue en inglés).
+
 ### v9.08
 Versión 9.08: la cabecera de cada ejercicio (p. ej. Opción múltiple) muestra ahora una rueda dentada ⚙️ arriba a la derecha que abre directamente la Configuración.
 
