@@ -1,3 +1,6 @@
+### v9.23
+Versie 9.23: wie een nieuw account maakt (of voor het eerst inlogt zonder uitnodiging), stuurt bij de eerste login automatisch een toegangsaanvraag naar de beheerder; een knop indrukken is niet meer nodig. De melding na het aanmaken van een account zegt dit ook. Lukt automatisch versturen niet, dan blijft de knop Toegang aanvragen beschikbaar.
+
 ### v9.22
 Versie 9.22: toegang aanvragen. Wie inlogt zonder uitnodiging, ziet de kaart 🙋 Toegang aanvragen en kan met naam en optioneel bericht toegang vragen. De beheerder ziet openstaande aanvragen als melding bovenaan, als tegel 🙋 Aanvragen en in Beheer > Gebruikers en kan goedkeuren (maakt meteen de uitnodiging aan) of afwijzen. Na goedkeuring start de app voor de gebruiker vanzelf; na afwijzing kan na één dag opnieuw worden aangevraagd.
 
