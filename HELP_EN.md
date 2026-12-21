@@ -1,3 +1,6 @@
+### v9.18
+Version 9.18: consistency check. The version number in About the app is now also correct in English and Spanish, the line below the title (A1 • eight categories • version) is translated, the A1/A2 level tests use the current version instead of 8.56 and the help texts per category also work offline. Also cleaned up: the unused help.html page and the old admin page with Cloud Functions (admin.html, admin.js, functions folder) were removed, README.txt was updated and the app is now called Spanish Vocabulary Trainer A1/A2 (also when installing: Spaans A1-A2).
+
 ### v9.17
 Version 9.17: admin saves the maximum number of open challenges correctly again.
 

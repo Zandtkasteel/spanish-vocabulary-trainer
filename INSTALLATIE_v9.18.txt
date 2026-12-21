@@ -1,0 +1,19 @@
+Spaanse woordentrainer – versie 9.18
+====================================
+
+Consistentiecontrole:
+- "Over de app" toont in het Engels en Spaans weer het juiste versienummer (stond op 9.15).
+- De regel onder de titel ("A1 • acht categorieën • versie") wordt nu ook vertaald naar Engels en Spaans.
+- Niveautoetsen A1/A2 laden de actuele versie (stonden nog op 8.56, waardoor de serviceworker-cache niet aansloot).
+- Helpteksten per categorie (?-knop) worden nu ook in de offline-cache opgenomen; dubbele help.html uit de cachelijst gehaald.
+- Opgeruimd: ongebruikte help.html en oude beheerpagina met Cloud Functions (admin.html, admin.js, map functions) verwijderd.
+- README.txt bijgewerkt.
+- Naam van de app is nu "Spaanse woordentrainer A1/A2" (bij installeren: "Spaans A1-A2").
+  A1-examen, Zinnen bouwen (A1) en Spaanse gesprekjes (A1) houden hun naam, want die inhoud is A1.
+- Help (NL/EN/ES), README en "Over de app" bijgewerkt.
+
+firestore.rules niet gewijzigd.
+
+Wat moet je zelf doen? Niets. Een al geïnstalleerde app kan de oude naam "Spaans A1" houden
+tot je hem opnieuw installeert (Android werkt dit meestal vanzelf bij, iPhone niet). Na de update eventueel controleren:
+Over de app in EN en ES (versie 9.18) en de toetsen via Niveautoetsen (kop "versie 9.18").

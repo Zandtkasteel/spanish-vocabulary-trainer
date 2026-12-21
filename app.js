@@ -303,7 +303,7 @@ $('listenQuestion').onclick=()=>{if(session?.mode==='listening'&&current)speak(c
 $('exerciseMode').onchange=()=>{stop();syncModeChoices();};
 $('start').onclick=()=>{const mode=$('exerciseMode').value;
  // Oefenmodi die een eigen scherm of start hebben: niveautoetsen, dagelijkse uitdaging, fouten oefenen.
- if(mode==='levelTests'){if(session)stop();location.href='./tests.html?v=8.56';return;}
+ if(mode==='levelTests'){if(session)stop();location.href='./tests.html?v=9.18';return;}
  if(mode==='daily'){$('dailyChallenge').click();return;}
  if(mode==='mistakes'){$('practiceMistakes').click();return;}
  if(mode==='conversation'){if(session)stop();window.dispatchEvent(new Event('startSpanishConversation'));return;}start(mode==='exam');};$('stop').onclick=stop;$('filter').onchange=stop;
@@ -429,14 +429,14 @@ $('maxChallengesSave')?.addEventListener('click',async()=>{if(!adminOnly())retur
  catch(e){out.textContent='Opslaan mislukt: '+e.message;}});
 $('adminClose').onclick=()=>$('adminDialog').close();$('refreshAdmin').onclick=refreshAdmin;
 async function refreshAdmin(){if(!adminOnly())return;try{let us=await getDocs(collection(db,'users')),inv=await getDocs(collection(db,'invites'));$('userList').replaceChildren();$('inviteList').replaceChildren();for(let d of us.docs){let u=d.data(),row=document.createElement('div');row.className='user';let text=document.createElement('div');text.className='user-details';let em=document.createElement('strong');em.textContent=u.email;let info=document.createElement('small');info.textContent=adminUserInfo(u);text.append(em,document.createElement('br'),info);row.append(text);if(d.id!==me.uid)for(let [label,value] of [['Ban','banned'],['Deblokkeer','active'],['Verwijder toegang','removed']]){let b=document.createElement('button');b.textContent=label;b.onclick=async()=>{if(!confirm(label+' voor '+u.email+'?'))return;try{await updateDoc(d.ref,{status:value});if(value==='removed')await setDoc(doc(db,'invites',u.email),{status:'removed'});await refreshAdmin();}catch(e){adminStatus(e.message);}};row.append(b);}$('userList').append(row);}for(let d of inv.docs){let p=document.createElement('p');p.textContent=d.id+' | '+d.data().status;$('inviteList').append(p);}adminStatus('Gebruikers bijgewerkt.');}catch(e){adminStatus('Fout: '+e.message);}}
-$('inviteForm').onsubmit=async e=>{e.preventDefault();if(!adminOnly())return;let email=$('inviteEmail').value.trim().toLowerCase();try{await setDoc(doc(db,'invites',email),{status:'invited',invitedAt:serverTimestamp()});$('mailInvite').dataset.recipient=email;$('mailInvite').disabled=false;$('inviteText').value=`Hola! Je bent uitgenodigd voor de Spaanse Woordentrainer A1 van Frank van der Zandt.\nOpen https://fvdzandt.github.io/spanish-vocabulary-trainer/ en log in met ${email}. Kies categorieën en het aantal vragen. Oefen met vier Spaanse antwoorden, uitspraak en persoonlijke statistieken. Op Android kun je de app toevoegen aan je startscherm.\n¡Mucho éxito aprendiendo español!\nVragen: zandtkasteel@gmail.com`;await refreshAdmin();}catch(err){adminStatus(err.message);}};
+$('inviteForm').onsubmit=async e=>{e.preventDefault();if(!adminOnly())return;let email=$('inviteEmail').value.trim().toLowerCase();try{await setDoc(doc(db,'invites',email),{status:'invited',invitedAt:serverTimestamp()});$('mailInvite').dataset.recipient=email;$('mailInvite').disabled=false;$('inviteText').value=`Hola! Je bent uitgenodigd voor de Spaanse Woordentrainer A1/A2 van Frank van der Zandt.\nOpen https://fvdzandt.github.io/spanish-vocabulary-trainer/ en log in met ${email}. Kies categorieën en het aantal vragen. Oefen met vier Spaanse antwoorden, uitspraak en persoonlijke statistieken. Op Android kun je de app toevoegen aan je startscherm.\n¡Mucho éxito aprendiendo español!\nVragen: zandtkasteel@gmail.com`;await refreshAdmin();}catch(err){adminStatus(err.message);}};
 
 $('inviteEmail').addEventListener('input',()=>{$('mailInvite').disabled=true;delete $('mailInvite').dataset.recipient;});
 $('mailInvite').addEventListener('click',()=>{
  const recipient=$('mailInvite').dataset.recipient;
  const body=$('inviteText').value.trim();
  if(!recipient||!body||!recipient.includes('@')){adminStatus('Maak eerst een uitnodiging aan met Uitnodigen.');return;}
- const subject='Uitnodiging Spaanse Woordentrainer A1';
+ const subject='Uitnodiging Spaanse Woordentrainer A1/A2';
  const link='mailto:'+encodeURIComponent(recipient)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
  window.location.href=link;
  adminStatus('Je e-mailprogramma wordt geopend. Controleer het bericht en klik daar op Verzenden.');

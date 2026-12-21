@@ -1,3 +1,6 @@
+### v9.18
+Versie 9.18: consistentiecontrole. Het versienummer in Over de app klopt nu ook in het Engels en Spaans, de regel onder de titel (A1 • acht categorieën • versie) wordt vertaald, de niveautoetsen A1/A2 gebruiken de actuele versie in plaats van 8.56 en de helpteksten per categorie werken ook offline. Daarnaast opgeruimd: de ongebruikte pagina help.html en de oude beheerpagina met Cloud Functions (admin.html, admin.js, map functions) zijn verwijderd, README.txt is bijgewerkt en de app heet nu Spaanse woordentrainer A1/A2 (ook bij installeren: Spaans A1-A2).
+
 ### v9.17
 Versie 9.17: beheer slaat het maximum aantal openstaande uitdagingen weer goed op.
 
