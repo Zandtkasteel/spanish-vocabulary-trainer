@@ -1,3 +1,6 @@
+### v9.18
+Version 9.18: consistency check. The version number in About the app is now also correct in English and Spanish, the line below the title (A1 • eight categories • version) is translated, the A1/A2 level tests use the current version instead of 8.56 and the help texts per category also work offline.
+
 ### v9.17
 Version 9.17: admin saves the maximum number of open challenges correctly again.
 

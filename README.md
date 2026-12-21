@@ -1,3 +1,7 @@
+## v9.18 - Consistentiecontrole
+Versie 9.18: versienummers, vertalingen en offline-cache gelijkgetrokken na een consistentiecontrole.
+Technisch: Over de app EN/ES stond nog op 9.15 (script about-version-single-source-v754 verving alleen 7.x; nu elke versie, alleen in de voettekst-<p>, niet in de versiegeschiedenis). Kop "A1 • acht categorieën • versie" vertaald via patroon in i18n.js. Niveautoetsen: app.js-link en tests.html laadden tests.js?v=8.56 terwijl sw.js ?v=9.17 precachete; nu overal ?v=9.18. sw.js: dubbele help.html weg, de acht help-*.js-bestanden toegevoegd (help per categorie offline). Statische tekst Over de app-knop v9.09 bijgewerkt. firestore.rules niet gewijzigd.
+
 ## v9.17 - Maximum open uitdagingen opslaan hersteld
 Versie 9.17: beheer slaat het maximum aantal openstaande uitdagingen weer goed op.
 Technisch: app.js schreef settings/challenges met updatedAt, maar firestore.rules staat alleen maxChallenges toe. updatedAt weggelaten; firestore.rules niet gewijzigd.

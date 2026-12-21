@@ -39,6 +39,7 @@ for(const lang of ['en','es']){const w=W[lang],en=lang==='en',nm=x=>x==='geen'?w
   [/^(\d+) actieve uitdaging(?:en)?$/,(m,n)=>`${n} ${pl(n,w.activeN)}`],
   [/^Uitdaging met medegebruikers: (\d+) ontvangen en (\d+) verzonden openstaande uitdagingen$/,(m,a,b)=>en?`Challenge with other learners: ${a} received and ${b} sent open challenges`:`Desafío con otros estudiantes: ${a} recibidos y ${b} enviados pendientes`],
   [/^Spaans A1 · versie (.+)$/,(m,v)=>en?`Spanish A1 · version ${v}`:`Español A1 · versión ${v}`],
+  [/^A1 • acht categorieën • versie (.+)$/,(m,v)=>en?`A1 • eight categories • version ${v}`:`A1 • ocho categorías • versión ${v}`],
   [/^Spaanse woordentrainer A1 • versie (.+)$/,(m,v)=>en?`Spanish Vocabulary Trainer A1 • version ${v}`:`Entrenador de vocabulario español A1 • versión ${v}`],
   [/^Reactie mislukt: (.+)$/,(m,x)=>(en?'Response failed: ':'Respuesta fallida: ')+x],
   [/^Uitdagingen ophalen mislukt: (.+)$/,(m,x)=>(en?'Loading challenges failed: ':'Error al cargar los desafíos: ')+x]
