@@ -76,7 +76,7 @@ function refreshHeaderNotice(){if(!me){headerNotice.hidden=true;admin.dataset.un
 const report=document.createElement('button');report.type='button';report.id='messageReportQuestion';report.hidden=true;
 // Keep all new controls within existing dialogs/sections, without moving original nodes.
 const settings=$('settingsDialog');const adminDialog=$('adminDialog');
-if(settings){const host=settings.querySelector('#settingsCategory2 .settings-category-body')||settings;host.append(contact);}
+if(settings){const host=settings.querySelector('#settingsCardHelp')||settings;host.append(contact);}
 if(adminDialog){const host=document.getElementById('adminMessagesMenuBody')||adminDialog;host.append(admin);}
 const exercise=$('activeExercise');if(exercise)exercise.append(report);
 function refreshLabels(){contact.textContent='✉ '+t('contact');admin.textContent='✉ '+t('inbox')+(Number(admin.dataset.unread||0)?' ('+admin.dataset.unread+')':'');report.textContent='✉ '+t('report');$('messageKindLabel').textContent=t('kind');$('messageSubjectLabel').textContent=t('subject');$('messageBodyLabel').textContent=t('message');$('messageSend').textContent=t('send');$('messageListTitle').textContent=isAdmin&&view==='admin'?t('inbox'):t('mine');const selected=$('messageKind').value;$('messageKind').replaceChildren();for(const key of types){const opt=new Option(t(key),key);$('messageKind').append(opt);}$('messageKind').value=selected||'other';if(dialog.open)render();}

@@ -1,3 +1,6 @@
+### v9.20
+Version 9.20: Settings is clearer. Everything is on one page in five groups: My account, Practice, Appearance, Help and contact and Other, followed by Sign out and (administrator only) Administration. Choose the number of questions, auto-advance and colour theme with one tap; changes are saved straight away without a Confirm button. New: Share the app. Users who sign in with email now also see the Sign out button.
+
 ### v9.19
 Version 9.19: the in-app user guide has been fully updated in Dutch, English and Spanish. Newly described: email and password sign-in, welcome screen, home screen, sentence building, learning levels and statistics, weekly competition, messages with the administrator, settings stored in your account, installing and updating. The outdated chapters about versions 8.29 and 8.78 were removed. The guide header is aligned like About the app (also on phones).
 

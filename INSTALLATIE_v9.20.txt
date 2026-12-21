@@ -1,0 +1,19 @@
+Spaanse woordentrainer – versie 9.20
+====================================
+
+- Instellingen (gebruikers) opnieuw ingedeeld op één pagina in vijf groepen:
+  Mijn account, Oefenen, Weergave, Hulp en contact, Overig; daaronder Uitloggen en (alleen beheerder) Beheer.
+- Aantal vragen (5/10/20/30/50 of eigen getal), Automatisch doorgaan (Nooit/1/2/3/5 s) en Kleurthema met één tik.
+- Wijzigingen worden direct opgeslagen, met korte melding "✓ Opgeslagen". Geen Bevestigen-knoppen meer.
+- Nieuw: Deel de app (ook voor gewone gebruikers).
+- Beheer-knop toont het aantal open adminberichten.
+- Herstel: wie met e-mail + wachtwoord inlogt, ziet nu ook Uitloggen.
+- Herstel: samenvatting Leerniveau toont de gekozen waarde.
+- Gebruikershandleiding (hoofdstuk 6 en 12), Help, README en "Over de app" bijgewerkt (NL/EN/ES).
+
+firestore.rules niet gewijzigd.
+
+Wat moet je zelf doen? Na de update: Instellingen openen en controleren
+- in NL, EN en ES;
+- op telefoon en computer, licht en donker thema;
+- dat aantal vragen, automatisch doorgaan, leerniveau en thema na opnieuw openen bewaard zijn.
