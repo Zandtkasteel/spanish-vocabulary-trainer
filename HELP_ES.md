@@ -1,3 +1,6 @@
+### v9.20
+Versión 9.20: la configuración es más clara. Todo está en una sola página en cinco grupos: Mi cuenta, Practicar, Apariencia, Ayuda y contacto y Otros, y debajo Cerrar sesión y (solo el administrador) Administración. Eliges el número de preguntas, el avance automático y el tema de color con un toque; los cambios se guardan al instante sin botón Confirmar. Nuevo: Compartir la app. Quien inicia sesión con correo ahora también ve el botón Cerrar sesión.
+
 ### v9.19
 Versión 9.19: la guía del usuario de la app se ha actualizado por completo en neerlandés, inglés y español. Se describen: inicio de sesión con correo y contraseña, pantalla de bienvenida, pantalla principal, construir frases, niveles y estadísticas, competición semanal, mensajes con el administrador, configuración guardada en tu cuenta, instalación y actualización. Se han quitado los capítulos antiguos sobre las versiones 8.29 y 8.78. La cabecera de la guía está alineada como Acerca de la app (también en el móvil).
 
