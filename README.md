@@ -1,3 +1,7 @@
+## v9.27 - Leerniveaus elk op eigen regel
+Versie 9.27: in Mijn statistieken staat elk leerniveau (Nieuw, Beginner, Op weg, Gevorderd, Bijna beheerst, Beheerst) op een eigen regel, met gekleurde stip en het aantal goede antwoorden op rij. De uitleg is nu ook vertaald in het Engels en Spaans.
+Technisch: index.html #learningDashboard .progress-level-explanation is nu een div met <ol class="level-steps"> (stijl <style id="level-steps-v927">); vertalingen toegevoegd in i18n.js (ook de niveaunamen en omschrijvingen uit LEVELS in app.js). firestore.rules ongewijzigd.
+
 ## v9.26 - Na goedkeuring de app installeren
 Versie 9.26: na goedkeuring ziet een nieuwe gebruiker op een telefoon of tablet bij de eerste keer openen (in de browser) de kaart "🎉 Welkom! Je hebt nu toegang" met de knop App installeren; niet op een computer en niet als de app al geïnstalleerd is. De goedkeuringsmail van het Apps Script legt uit hoe je de app installeert op Android en iPhone/iPad.
 Technisch: app.js zet bij registratie (niet-beheerder) localStorage spaans-install-after-approval=1; access-requests.js toont bij spaans-access 'ok' kaart #installAfterApproval (alleen touch-apparaat via userAgent/iPadOS, niet standalone); knop klikt #settingsInstallBtn (bestaande installatiehulp), Niet nu/installeren/appinstalled wist de vlag. apps-script/Code.gs: installatie-uitleg in goedkeuringsmail. firestore.rules ongewijzigd (v9.22).

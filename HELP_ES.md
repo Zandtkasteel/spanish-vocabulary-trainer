@@ -1,3 +1,6 @@
+### v9.27
+Versión 9.27: en Mis estadísticas cada nivel de aprendizaje (Nuevo, Principiante, En camino, Avanzado, Casi dominado, Dominado) aparece en su propia línea, con un punto de color y el número de respuestas correctas seguidas. La explicación también está traducida al inglés y al español.
+
 ### v9.26
 Versión 9.26: tras la aprobación, un usuario nuevo en un móvil o una tableta ve la tarjeta "🎉 ¡Bienvenido! Ya tienes acceso" con el botón Instalar app la primera vez que abre la app (en el navegador); no en un ordenador ni si la app ya está instalada. El correo de aprobación del Apps Script explica cómo instalar la app en Android y iPhone/iPad.
 
