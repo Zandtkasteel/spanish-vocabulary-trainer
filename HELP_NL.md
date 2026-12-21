@@ -1,3 +1,6 @@
+### v9.27
+Versie 9.27: in Mijn statistieken staat elk leerniveau (Nieuw, Beginner, Op weg, Gevorderd, Bijna beheerst, Beheerst) op een eigen regel, met gekleurde stip en het aantal goede antwoorden op rij. De uitleg is nu ook vertaald in het Engels en Spaans.
+
 ### v9.26
 Versie 9.26: na goedkeuring ziet een nieuwe gebruiker op een telefoon of tablet bij de eerste keer openen (in de browser) de kaart "🎉 Welkom! Je hebt nu toegang" met de knop App installeren; niet op een computer en niet als de app al geïnstalleerd is. De goedkeuringsmail van het Apps Script legt uit hoe je de app installeert op Android en iPhone/iPad.
 

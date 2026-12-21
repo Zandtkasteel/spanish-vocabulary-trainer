@@ -1,3 +1,6 @@
+### v9.27
+Version 9.27: in My statistics each learning level (New, Beginner, Getting there, Advanced, Almost mastered, Mastered) is on its own line, with a coloured dot and the number of correct answers in a row. The explanation is now also translated into English and Spanish.
+
 ### v9.26
 Version 9.26: after approval, a new user on a phone or tablet sees the card "🎉 Welcome! You now have access" with the Install app button the first time they open the app (in the browser); not on a computer and not if the app is already installed. The Apps Script approval email explains how to install the app on Android and iPhone/iPad.
 
