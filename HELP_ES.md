@@ -1,5 +1,5 @@
 ### v9.18
-Versión 9.18: revisión de coherencia. El número de versión en Acerca de la app ahora también es correcto en inglés y español, la línea bajo el título (A1 • ocho categorías • versión) se traduce, las pruebas de nivel A1/A2 usan la versión actual en lugar de 8.56 y los textos de ayuda por categoría también funcionan sin conexión.
+Versión 9.18: revisión de coherencia. El número de versión en Acerca de la app ahora también es correcto en inglés y español, la línea bajo el título (A1 • ocho categorías • versión) se traduce, las pruebas de nivel A1/A2 usan la versión actual en lugar de 8.56 y los textos de ayuda por categoría también funcionan sin conexión. Además: se eliminaron la página help.html sin uso y la antigua página de administración con Cloud Functions (admin.html, admin.js, carpeta functions), se actualizó README.txt y la app se llama ahora Entrenador de vocabulario español A1/A2 (también al instalar: Spaans A1-A2).
 
 ### v9.17
 Versión 9.17: la administración vuelve a guardar correctamente el número máximo de desafíos abiertos.
