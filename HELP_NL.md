@@ -1,3 +1,6 @@
+### v9.24
+Versie 9.24: na het aanmaken van een account meldt de app dat de bevestigingsmail in de map Spam of Ongewenst kan staan, en dat je de app kunt gebruiken zodra de beheerder je toegang heeft gegeven. De mails van het Apps Script (ontvangstbevestiging en goedkeuring) zijn vriendelijker en worden verstuurd namens de makers van de Spaanse Woordentrainer (© 2026 Zandtkasteel).
+
 ### v9.23
 Versie 9.23: wie een nieuw account maakt (of voor het eerst inlogt zonder uitnodiging), stuurt bij de eerste login automatisch een toegangsaanvraag naar de beheerder; een knop indrukken is niet meer nodig. De melding na het aanmaken van een account zegt dit ook. Lukt automatisch versturen niet, dan blijft de knop Toegang aanvragen beschikbaar.
 

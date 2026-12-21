@@ -1,3 +1,6 @@
+### v9.24
+Version 9.24: after creating an account, the app says the confirmation email may be in the Spam or Junk folder, and that you can use the app once the administrator has given you access. The Apps Script emails (confirmation of receipt and approval) are friendlier and are sent on behalf of the makers of the Spanish Vocabulary Trainer (© 2026 Zandtkasteel).
+
 ### v9.23
 Version 9.23: anyone who creates a new account (or signs in for the first time without an invitation) automatically sends an access request to the administrator on first sign-in; pressing a button is no longer needed. The message after creating an account says so too. If sending automatically fails, the Request access button remains available.
 

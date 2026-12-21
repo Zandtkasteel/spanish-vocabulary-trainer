@@ -1,0 +1,39 @@
+Spaanse woordentrainer – versie 9.24
+====================================
+
+- Melding na het aanmaken van een account (NL/EN/ES): kijk ook in je map Spam of Ongewenst;
+  je kunt de app gebruiken zodra de beheerder je toegang heeft gegeven.
+- Handleiding hoofdstuk 1, Over de app, Help en README bijgewerkt.
+- Apps Script (apps-script/Code.gs): vriendelijkere mails aan aanvragers, namens
+  "De makers van de Spaanse Woordentrainer", met © 2026 Zandtkasteel · zandtkasteel@gmail.com.
+firestore.rules NIET gewijzigd (blijft v9.22).
+
+Wat moet je zelf doen?
+
+A. Apps Script bijwerken (2 minuten)
+   script.google.com > je project > Code.gs: vervang alles door de nieuwe Code.gs > Opslaan.
+   (setup niet opnieuw nodig; de trigger blijft staan.)
+
+B. Firebase-verificatiemail aanpassen (Firebase-console, 3 minuten)
+   Let op: de TEKST van de verificatiemail kan Firebase niet laten wijzigen (tegen spam).
+   Wel aanpasbaar: projectnaam onderaan, afzendernaam, antwoordadres en onderwerp.
+
+   1. Ondertekening "Team project-279078447095" wijzigen:
+      console.firebase.google.com > project spanish-vocabulary-trainer > tandwiel > Projectinstellingen
+      > tabblad Algemeen > "Openbare naam" (Public-facing name) > potlood:
+          Spaanse Woordentrainer (Zandtkasteel)
+      Opslaan. Onderaan de mail staat dan "Team Spaanse Woordentrainer (Zandtkasteel)".
+      Als "Ondersteunend e-mailadres" kies je zandtkasteel@gmail.com.
+
+   2. Authentication > Templates > "E-mailadresverificatie" > potlood:
+      Naam afzender:  Spaanse Woordentrainer – Zandtkasteel
+      Antwoord aan:   zandtkasteel@gmail.com
+      Onderwerp:      Bevestig je e-mailadres voor de Spaanse Woordentrainer
+      Opslaan.
+      Het afzenderadres blijft noreply@spanish-vocabulary-trainer.firebaseapp.com
+      (een eigen adres kan alleen met een eigen domeinnaam).
+
+   3. Optioneel, zelfde scherm, "Wachtwoord opnieuw instellen": zelfde afzendernaam en antwoordadres,
+      onderwerp: Nieuw wachtwoord voor de Spaanse Woordentrainer
+
+C. Testen: nieuw account aanmaken met een ander e-mailadres.
