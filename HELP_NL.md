@@ -1,3 +1,6 @@
+### v9.19
+Versie 9.19: de gebruikershandleiding in de app is helemaal bijgewerkt in het Nederlands, Engels en Spaans. Nieuw beschreven: inloggen met e-mail en wachtwoord, welkomstscherm, hoofdscherm, Zinnen bouwen, leerniveaus en statistieken, weekcompetitie, berichten met de beheerder, instellingen die in je account bewaard blijven, installeren en bijwerken. De verouderde hoofdstukken over versie 8.29 en 8.78 zijn verwijderd. De kop van de handleiding is uitgelijnd zoals Over de app (ook op de telefoon).
+
 ### v9.18
 Versie 9.18: consistentiecontrole. Het versienummer in Over de app klopt nu ook in het Engels en Spaans, de regel onder de titel (A1 • acht categorieën • versie) wordt vertaald, de niveautoetsen A1/A2 gebruiken de actuele versie in plaats van 8.56 en de helpteksten per categorie werken ook offline. Daarnaast opgeruimd: de ongebruikte pagina help.html en de oude beheerpagina met Cloud Functions (admin.html, admin.js, map functions) zijn verwijderd, README.txt is bijgewerkt en de app heet nu Spaanse woordentrainer A1/A2 (ook bij installeren: Spaans A1-A2).
 

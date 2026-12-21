@@ -1,0 +1,11 @@
+Spaanse woordentrainer – versie 9.19
+====================================
+
+- Gebruikershandleiding in de app volledig bijgewerkt (NL/EN/ES), zonder oude versie-informatie.
+- Kop van de gebruikershandleiding netjes uitgelijnd (logo, titel en sluitknop op één lijn, ook op de telefoon).
+- Help (NL/EN/ES), README en "Over de app" bijgewerkt.
+
+firestore.rules niet gewijzigd.
+
+Wat moet je zelf doen? Niets. Controleer na de update: Instellingen > Gebruikershandleiding
+in het Nederlands, Engels en Spaans.
