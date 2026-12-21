@@ -1,4 +1,5 @@
 /* Spaanse A1/A2 v9.22: toegang aanvragen en goedkeuren.
+   v9.25: leest ook window.spaansAccessState (event gemist bij trage module-lading).
    v9.23: bij de eerste login zonder uitnodiging (nieuw account) wordt de aanvraag automatisch verstuurd.
    - Gebruiker zonder uitnodiging (app.js stuurt event spaans-access {state:'not-invited'}) ziet een kaart
      onder de inlogregel en kan toegang aanvragen. De aanvraag staat in accessRequests/{e-mail (kleine letters)}.
@@ -106,12 +107,14 @@ async function sendRequest(name,note,auto=false){
  }catch(e){msg={k:'failed',x:e.message};}
  sending=false;renderBox();
 }
-document.addEventListener('spaans-access',e=>{
- const d=e.detail||{};
+function onAccess(d){
  if(d.state==='reset'){access={state:'reset'};msg=null;stopReq();box.hidden=true;return;}
  if(d.state==='not-invited'){const same=access.state==='not-invited'&&access.email===d.email;access=d;if(!same)watchMyRequest();else renderBox();return;}
  access=d;stopReq();renderBox();
-});
+}
+document.addEventListener('spaans-access',e=>onAccess(e.detail||{}));
+// v9.25: event kan al geweest zijn voordat deze module laadde.
+if(window.spaansAccessState&&window.spaansAccessState.state!=='reset')onAccess(window.spaansAccessState);
 
 /* ---------- Beheerder: openstaande aanvragen ---------- */
 let pending=[],adminUnsub=null;

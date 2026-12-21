@@ -1,3 +1,6 @@
+### v9.25
+Version 9.25: after clicking the confirmation link, the registration goes to the administrator right away, without signing in again. The app checks every 5 seconds and when you return to the app whether the email address has been confirmed (for 30 minutes), and also immediately when opened via the link. If the link is opened on another device or in another browser, signing in once is needed there.
+
 ### v9.24
 Version 9.24: after creating an account, the app says the confirmation email may be in the Spam or Junk folder, and that you can use the app once the administrator has given you access. The Apps Script emails (confirmation of receipt and approval) are friendlier and are sent on behalf of the makers of the Spanish Vocabulary Trainer (© 2026 Zandtkasteel).
 
