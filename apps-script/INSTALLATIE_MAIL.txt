@@ -1,0 +1,50 @@
+Mail bij toegangsaanvragen – Google Apps Script (eenmalig instellen, ±10 minuten)
+=================================================================================
+
+Wat doet het?
+- Elke 5 minuten kijkt het script in Firestore (collectie accessRequests).
+- Nieuwe aanvraag  -> mail aan zandtkasteel@gmail.com (met naam, e-mail en bericht)
+                    + ontvangstbevestiging aan de aanvrager (NL/EN/ES).
+- Goedgekeurd      -> mail "Je hebt toegang" aan de aanvrager.
+- Afgewezen        -> standaard geen mail (aan te zetten met MAIL_ON_REJECT: true).
+- Mails gaan vanuit het Gmail-account waarmee je het script maakt (max. 100 per dag, gratis).
+- Geen Cloud Functions, Firebase blijft op Spark. Er komt geen sleutel in de app.
+
+Stap 1 – Juiste account
+  Log in op script.google.com met het Google-account dat EIGENAAR is van het Firebase-project
+  "spanish-vocabulary-trainer" (waarschijnlijk zandtkasteel@gmail.com).
+  Controle: console.firebase.google.com > projectinstellingen > Gebruikers en rechten.
+
+Stap 2 – Project maken
+  script.google.com > Nieuw project. Geef het de naam "Spaanse woordentrainer – mail".
+
+Stap 3 – appsscript.json zichtbaar maken en plakken
+  Links op het tandwiel (Projectinstellingen) > vink aan
+  "Manifestbestand appsscript.json weergeven in editor".
+  Terug naar de Editor (<>), open appsscript.json, vervang de inhoud door het bestand appsscript.json.
+
+Stap 4 – Code plakken
+  Open Code.gs, vervang alles door de inhoud van Code.gs. Klik op Opslaan (schijfje).
+
+Stap 5 – Testmail
+  Kies bovenaan in de lijst de functie "testMail" en klik Uitvoeren.
+  De eerste keer vraagt Google om toestemming:
+    Rechten controleren > kies je account > "Google heeft deze app niet geverifieerd"
+    > Geavanceerd > "Ga naar Spaanse woordentrainer – mail (onveilig)" > Toestaan.
+  (Dit is normaal voor je eigen script.) Je krijgt een testmail.
+
+Stap 6 – Aanzetten
+  Kies de functie "setup" en klik Uitvoeren.
+  Onderaan in het Uitvoeringslogboek moet staan: "Klaar: trigger elke 5 minuten actief."
+  Staat er al een openstaande aanvraag, dan krijg je daar meteen een mail van.
+
+Controle
+  - Links op de klok (Triggers): één trigger "checkAccessRequests", tijdgestuurd, elke 5 minuten.
+  - Test: maak met een ander account een aanvraag; binnen ±5 minuten heb jij een mail.
+
+Problemen?
+  - "Firestore gaf 403 ... PERMISSION_DENIED" -> het script draait onder een account zonder rechten
+    op het Firebase-project. Gebruik het eigenaar-account (stap 1).
+  - "Firestore gaf 403 ... has not been used / is disabled" of "USER_PROJECT_DENIED" -> stuur mij de
+    foutmelding; dan stel ik een variant met een eigen Google Cloud-project in.
+  - Uitzetten: functie "stop" uitvoeren.

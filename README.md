@@ -1,3 +1,10 @@
+## v9.24 - Spam-melding bij nieuw account en vriendelijkere mails
+Versie 9.24: na het aanmaken van een account meldt de app dat de bevestigingsmail in de map Spam of Ongewenst kan staan, en dat je de app kunt gebruiken zodra de beheerder je toegang heeft gegeven. De mails van het Apps Script (ontvangstbevestiging en goedkeuring) zijn vriendelijker en worden verstuurd namens de makers van de Spaanse Woordentrainer (© 2026 Zandtkasteel).
+Technisch: app.js melding na registratie, i18n.js patroon EN/ES, handleiding hoofdstuk 1. apps-script/Code.gs: SENDER_NAME/SIGNATURE/COPYRIGHT en nieuwe teksten. De Firebase-verificatiemail zelf: tekst is niet aanpasbaar (Firebase, tegen spam); afzendernaam, onderwerp en antwoordadres wel via de console, zie INSTALLATIE_v9.24.txt. firestore.rules ongewijzigd (v9.22).
+
+## Mail bij toegangsaanvragen (Google Apps Script, los van de app)
+Map apps-script/: Code.gs + appsscript.json + INSTALLATIE_MAIL.txt. Draait in Google Apps Script onder het eigenaar-account van het Firebase-project, leest elke 5 minuten accessRequests via de Firestore REST API en mailt de beheerder bij een nieuwe aanvraag en de aanvrager bij ontvangst en goedkeuring. Gratis (MailApp, max. 100/dag), Spark blijft, geen sleutels in de app. Wordt niet door de app geladen.
+
 ## v9.23 - Toegangsaanvraag automatisch bij nieuw account
 Versie 9.23: wie een nieuw account maakt (of voor het eerst inlogt zonder uitnodiging), stuurt bij de eerste login automatisch een toegangsaanvraag naar de beheerder; een knop indrukken is niet meer nodig. De melding na het aanmaken van een account zegt dit ook. Lukt automatisch versturen niet, dan blijft de knop Toegang aanvragen beschikbaar.
 Technisch: access-requests.js verstuurt bij state 'not-invited' zonder bestaand accessRequests-document automatisch de aanvraag (naam = displayName, 1x per sessie); afgewezen aanvragen worden niet automatisch opnieuw verstuurd. app.js: melding na registratie aangepast, i18n.js: EN/ES-patroon voor die melding. firestore.rules niet gewijzigd (blijft v9.22).

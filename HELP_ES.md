@@ -1,3 +1,6 @@
+### v9.24
+Versión 9.24: después de crear una cuenta, la app indica que el correo de confirmación puede estar en la carpeta de spam o correo no deseado, y que podrás usar la app cuando el administrador te dé acceso. Los correos del Apps Script (acuse de recibo y aprobación) son más amables y se envían en nombre de los creadores del Entrenador de vocabulario español (© 2026 Zandtkasteel).
+
 ### v9.23
 Versión 9.23: quien crea una cuenta nueva (o inicia sesión por primera vez sin invitación) envía automáticamente una solicitud de acceso al administrador al iniciar sesión por primera vez; ya no hace falta pulsar un botón. El mensaje tras crear la cuenta también lo indica. Si el envío automático falla, el botón Solicitar acceso sigue disponible.
 
