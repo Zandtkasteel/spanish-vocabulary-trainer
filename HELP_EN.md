@@ -1,3 +1,6 @@
+### v9.21
+Version 9.21: the administration screen has been redesigned. Tiles at the top show new messages, online now, number of users and the date of the last word import; tap a tile to open that section. Below are five groups: Users, Messages, Content, Challenges and competition, and System. "Install app" is no longer in Administration (it is on the home screen); sharing is available via Settings > Share the app.
+
 ### v9.20
 Version 9.20: Settings is clearer. Everything is on one page in five groups: My account, Practice, Appearance, Help and contact and Other, followed by Sign out and (administrator only) Administration. Choose the number of questions, auto-advance and colour theme with one tap; changes are saved straight away without a Confirm button. New: Share the app. Users who sign in with email now also see the Sign out button.
 

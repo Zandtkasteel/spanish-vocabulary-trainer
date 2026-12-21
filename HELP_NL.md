@@ -1,3 +1,6 @@
+### v9.21
+Versie 9.21: het beheerscherm is vernieuwd. Bovenaan staan tegels met nieuwe berichten, nu online, aantal gebruikers en de datum van de laatste woordenimport; tik op een tegel om dat onderdeel te openen. Daaronder vijf groepen: Gebruikers, Berichten, Inhoud, Uitdagingen en competitie, en Systeem. "Installeer app" staat niet meer in Beheer (staat op het hoofdscherm), delen kan via Instellingen > Deel de app.
+
 ### v9.20
 Versie 9.20: Instellingen is overzichtelijker. Alles staat op één pagina in vijf groepen: Mijn account, Oefenen, Weergave, Hulp en contact en Overig, met daaronder Uitloggen en (alleen beheerder) Beheer. Aantal vragen, automatisch doorgaan en kleurthema kies je met één tik; wijzigingen worden direct opgeslagen zonder Bevestigen-knop. Nieuw: Deel de app. Wie met e-mail inlogt, ziet nu ook de knop Uitloggen.
 
