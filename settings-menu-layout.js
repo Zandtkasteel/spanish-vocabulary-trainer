@@ -104,7 +104,9 @@ $('settingsShareBtn')?.addEventListener('click',()=>{if(typeof window.spaansShar
 
 // ---------- Taal van eigen labels ----------
 // Aantal openstaande adminberichten (admin-messages.js zet data-unread op #messageAdminOpen) als badge op Beheer.
-function updateAdminBadge(){const n=Number($('messageAdminOpen')?.dataset.unread||0);summary.replaceChildren(document.createTextNode(T[lang()].admin));if(n>0){const b=document.createElement('span');b.className='settings-admin-badge';b.textContent=n+' '+({nl:'nieuw',en:'new',es:'nuevo'}[lang()]);summary.append(b);}}
+let accessRequestCount=0;/* v9.22: openstaande toegangsaanvragen (access-requests.js, event spaans-access-requests) als tweede badge. */
+document.addEventListener('spaans-access-requests',e=>{accessRequestCount=Number(e.detail?.count||0);updateAdminBadge();});
+function updateAdminBadge(){const n=Number($('messageAdminOpen')?.dataset.unread||0);summary.replaceChildren(document.createTextNode(T[lang()].admin));if(n>0){const b=document.createElement('span');b.className='settings-admin-badge';b.textContent=n+' '+({nl:'nieuw',en:'new',es:'nuevo'}[lang()]);summary.append(b);}if(accessRequestCount>0){const b=document.createElement('span');b.className='settings-admin-badge';b.textContent='🙋 '+accessRequestCount;b.title={nl:'Toegangsaanvragen',en:'Access requests',es:'Solicitudes de acceso'}[lang()];summary.append(b);}}
 function watchAdminInbox(){const box=$('messageAdminOpen');if(!box)return false;new MutationObserver(updateAdminBadge).observe(box,{attributes:true,attributeFilter:['data-unread']});updateAdminBadge();return true;}
 if(!watchAdminInbox()){const o=new MutationObserver(()=>{if(watchAdminInbox())o.disconnect();});o.observe(document.body,{childList:true,subtree:true});}
 function updateLanguage(){const t=T[lang()];updateAdminBadge();const contact=$('messageContactOpen');if(contact)contact.textContent=t.contact;updateAccount();}
