@@ -1,0 +1,20 @@
+Spaanse woordentrainer – versie 9.23
+====================================
+
+- Toegangsaanvraag automatisch:
+  * Wie een nieuw account maakt (e-mail + wachtwoord) krijgt de melding dat bij de eerste login
+    automatisch een aanvraag naar de beheerder wordt gestuurd.
+  * Bij de eerste login zonder uitnodiging (e-mail bevestigd, of Google) wordt de aanvraag direct
+    verstuurd; de gebruiker ziet "wacht op goedkeuring". Geen knop meer nodig.
+  * Lukt automatisch versturen niet, dan blijft het formulier met de knop Toegang aanvragen staan.
+  * Afgewezen aanvragen worden niet automatisch opnieuw verstuurd (na 1 dag kan de gebruiker zelf opnieuw).
+- Gebruikershandleiding hoofdstuk 1, Help, README en "Over de app" bijgewerkt (NL/EN/ES).
+
+firestore.rules NIET gewijzigd (blijft v9.22).
+
+Waarom pas bij de eerste login en niet direct bij het aanmaken?
+  Firebase staat schrijven pas toe na bevestiging van het e-mailadres (beveiligingsregel). Zo kunnen
+  onbevestigde of nep-adressen geen aanvragen versturen.
+
+Wat moet je zelf doen?
+1. Testen: nieuw account aanmaken, bevestigingslink klikken, inloggen -> aanvraag verschijnt bij jou in Beheer.

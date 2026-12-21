@@ -1,3 +1,6 @@
+### v9.23
+Version 9.23: anyone who creates a new account (or signs in for the first time without an invitation) automatically sends an access request to the administrator on first sign-in; pressing a button is no longer needed. The message after creating an account says so too. If sending automatically fails, the Request access button remains available.
+
 ### v9.22
 Version 9.22: request access. Anyone who signs in without an invitation sees the 🙋 Request access card and can ask for access with their name and an optional message. The administrator sees pending requests as a notice at the top, as the 🙋 Requests tile and in Administration > Users, and can approve (this creates the invitation straight away) or decline. After approval the app starts automatically for the user; after a decline a new request is possible after one day.
 

@@ -1,3 +1,6 @@
+### v9.23
+Versión 9.23: quien crea una cuenta nueva (o inicia sesión por primera vez sin invitación) envía automáticamente una solicitud de acceso al administrador al iniciar sesión por primera vez; ya no hace falta pulsar un botón. El mensaje tras crear la cuenta también lo indica. Si el envío automático falla, el botón Solicitar acceso sigue disponible.
+
 ### v9.22
 Versión 9.22: solicitar acceso. Quien inicia sesión sin invitación ve la tarjeta 🙋 Solicitar acceso y puede pedir acceso con su nombre y un mensaje opcional. El administrador ve las solicitudes pendientes como aviso arriba, como recuadro 🙋 Solicitudes y en Administración > Usuarios, y puede aprobarlas (se crea la invitación al instante) o rechazarlas. Tras la aprobación la app se inicia sola para el usuario; tras un rechazo se puede volver a solicitar al cabo de un día.
 

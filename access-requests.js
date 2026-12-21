@@ -1,4 +1,5 @@
 /* Spaanse A1/A2 v9.22: toegang aanvragen en goedkeuren.
+   v9.23: bij de eerste login zonder uitnodiging (nieuw account) wordt de aanvraag automatisch verstuurd.
    - Gebruiker zonder uitnodiging (app.js stuurt event spaans-access {state:'not-invited'}) ziet een kaart
      onder de inlogregel en kan toegang aanvragen. De aanvraag staat in accessRequests/{e-mail (kleine letters)}.
    - Beheerder ziet openstaande aanvragen als melding in de kop, als tegel en in Beheer > Gebruikers,
@@ -15,11 +16,11 @@ const $=id=>document.getElementById(id);
 const lang=()=>{const l=localStorage.getItem('spaans-a1-ui-language');return ['nl','en','es'].includes(l)?l:'nl';};
 const LOCALE={nl:'nl-NL',en:'en-GB',es:'es-ES'};
 const L={
- nl:{title:'🙋 Toegang aanvragen',intro:'Deze app is alleen toegankelijk na goedkeuring door de beheerder. Stuur een aanvraag; je kunt de app gebruiken zodra de beheerder die heeft goedgekeurd.',name:'Je naam',note:'Bericht aan de beheerder (optioneel)',send:'Toegang aanvragen',pending:'Je aanvraag is verstuurd op {d} en wacht op goedkeuring door de beheerder. Zodra de aanvraag is goedgekeurd, start de app vanzelf (of log later opnieuw in).',rejected:'Je aanvraag van {d} is afgewezen. Neem bij vragen contact op met de beheerder.',retry:'Je kunt een nieuwe aanvraag doen.',retryLater:'Een nieuwe aanvraag kan vanaf {d}.',approved:'Je aanvraag is goedgekeurd. De app wordt gestart…',sent:'Aanvraag verstuurd.',failed:'Aanvraag mislukt: ',blocked:'Dit account is geblokkeerd of verwijderd. Neem contact op met de beheerder.',contact:'Contact: ',
+ nl:{title:'🙋 Toegang aanvragen',intro:'Deze app is alleen toegankelijk na goedkeuring door de beheerder. Stuur een aanvraag; je kunt de app gebruiken zodra de beheerder die heeft goedgekeurd.',name:'Je naam',note:'Bericht aan de beheerder (optioneel)',send:'Toegang aanvragen',pending:'Je aanvraag is verstuurd op {d} en wacht op goedkeuring door de beheerder. Zodra de aanvraag is goedgekeurd, start de app vanzelf (of log later opnieuw in).',rejected:'Je aanvraag van {d} is afgewezen. Neem bij vragen contact op met de beheerder.',retry:'Je kunt een nieuwe aanvraag doen.',retryLater:'Een nieuwe aanvraag kan vanaf {d}.',approved:'Je aanvraag is goedgekeurd. De app wordt gestart…',sent:'Aanvraag verstuurd.',autoSent:'Je aanvraag is automatisch naar de beheerder gestuurd.',failed:'Aanvraag mislukt: ',blocked:'Dit account is geblokkeerd of verwijderd. Neem contact op met de beheerder.',contact:'Contact: ',
   adminHeader:'🙋 Toegangsaanvragen',adminAlert:'🙋 Toegangsaanvragen: {n} wachtend',tile:'🙋 Aanvragen',none:'Geen openstaande aanvragen.',approve:'✔ Goedkeuren',reject:'✖ Afwijzen',confirmApprove:'Toegang geven aan {e}?',confirmReject:'Aanvraag van {e} afwijzen?',approvedMsg:'Goedgekeurd: {e}. Deze gebruiker kan nu inloggen.',rejectedMsg:'Afgewezen: {e}.',requested:'Aangevraagd',dateUnknown:'datum onbekend'},
- en:{title:'🙋 Request access',intro:'This app can only be used after approval by the administrator. Send a request; you can use the app as soon as the administrator has approved it.',name:'Your name',note:'Message to the administrator (optional)',send:'Request access',pending:'Your request was sent on {d} and is waiting for approval by the administrator. Once it is approved, the app starts automatically (or sign in again later).',rejected:'Your request of {d} was declined. Contact the administrator if you have questions.',retry:'You can send a new request.',retryLater:'You can send a new request from {d}.',approved:'Your request has been approved. Starting the app…',sent:'Request sent.',failed:'Request failed: ',blocked:'This account has been blocked or removed. Please contact the administrator.',contact:'Contact: ',
+ en:{title:'🙋 Request access',intro:'This app can only be used after approval by the administrator. Send a request; you can use the app as soon as the administrator has approved it.',name:'Your name',note:'Message to the administrator (optional)',send:'Request access',pending:'Your request was sent on {d} and is waiting for approval by the administrator. Once it is approved, the app starts automatically (or sign in again later).',rejected:'Your request of {d} was declined. Contact the administrator if you have questions.',retry:'You can send a new request.',retryLater:'You can send a new request from {d}.',approved:'Your request has been approved. Starting the app…',sent:'Request sent.',autoSent:'Your request has been sent to the administrator automatically.',failed:'Request failed: ',blocked:'This account has been blocked or removed. Please contact the administrator.',contact:'Contact: ',
   adminHeader:'🙋 Access requests',adminAlert:'🙋 Access requests: {n} waiting',tile:'🙋 Requests',none:'No pending requests.',approve:'✔ Approve',reject:'✖ Decline',confirmApprove:'Give access to {e}?',confirmReject:'Decline the request from {e}?',approvedMsg:'Approved: {e}. This user can now sign in.',rejectedMsg:'Declined: {e}.',requested:'Requested',dateUnknown:'date unknown'},
- es:{title:'🙋 Solicitar acceso',intro:'Esta app solo se puede usar con la aprobación del administrador. Envía una solicitud; podrás usar la app en cuanto el administrador la apruebe.',name:'Tu nombre',note:'Mensaje para el administrador (opcional)',send:'Solicitar acceso',pending:'Tu solicitud se envió el {d} y está pendiente de aprobación por el administrador. Cuando se apruebe, la app se iniciará sola (o vuelve a iniciar sesión más tarde).',rejected:'Tu solicitud del {d} ha sido rechazada. Si tienes preguntas, contacta con el administrador.',retry:'Puedes enviar una nueva solicitud.',retryLater:'Podrás enviar una nueva solicitud a partir del {d}.',approved:'Tu solicitud ha sido aprobada. Iniciando la app…',sent:'Solicitud enviada.',failed:'Error al enviar la solicitud: ',blocked:'Esta cuenta ha sido bloqueada o eliminada. Contacta con el administrador.',contact:'Contacto: ',
+ es:{title:'🙋 Solicitar acceso',intro:'Esta app solo se puede usar con la aprobación del administrador. Envía una solicitud; podrás usar la app en cuanto el administrador la apruebe.',name:'Tu nombre',note:'Mensaje para el administrador (opcional)',send:'Solicitar acceso',pending:'Tu solicitud se envió el {d} y está pendiente de aprobación por el administrador. Cuando se apruebe, la app se iniciará sola (o vuelve a iniciar sesión más tarde).',rejected:'Tu solicitud del {d} ha sido rechazada. Si tienes preguntas, contacta con el administrador.',retry:'Puedes enviar una nueva solicitud.',retryLater:'Podrás enviar una nueva solicitud a partir del {d}.',approved:'Tu solicitud ha sido aprobada. Iniciando la app…',sent:'Solicitud enviada.',autoSent:'Tu solicitud se ha enviado automáticamente al administrador.',failed:'Error al enviar la solicitud: ',blocked:'Esta cuenta ha sido bloqueada o eliminada. Contacta con el administrador.',contact:'Contacto: ',
   adminHeader:'🙋 Solicitudes de acceso',adminAlert:'🙋 Solicitudes de acceso: {n} pendientes',tile:'🙋 Solicitudes',none:'No hay solicitudes pendientes.',approve:'✔ Aprobar',reject:'✖ Rechazar',confirmApprove:'¿Dar acceso a {e}?',confirmReject:'¿Rechazar la solicitud de {e}?',approvedMsg:'Aprobada: {e}. Este usuario ya puede iniciar sesión.',rejectedMsg:'Rechazada: {e}.',requested:'Solicitado',dateUnknown:'fecha desconocida'}
 };
 const t=(k,v={})=>String(L[lang()][k]??L.nl[k]??k).replace(/\{(\w)\}/g,(_,x)=>v[x]??'');
@@ -58,7 +59,7 @@ document.head.append(style);
 const box=el('section',{id:'accessRequestBox',className:'access-request',hidden:true});
 box.setAttribute('aria-live','polite');
 function placeBox(){if(box.isConnected)return;const anchor=$('accountInfo');if(anchor)anchor.after(box);else (document.querySelector('main > header')||document.body).append(box);}
-let access={state:'reset'},myReq,reqUnsub=null,sending=false,msg=null; // msg = {k,x}: vertaalsleutel + extra tekst
+let access={state:'reset'},myReq,reqUnsub=null,sending=false,msg=null,autoSent=''; // msg = {k,x}: vertaalsleutel + extra tekst
 
 function stopReq(){if(reqUnsub)reqUnsub();reqUnsub=null;myReq=undefined;}
 function renderBox(){
@@ -90,16 +91,18 @@ function watchMyRequest(){
  stopReq();if(!access.email)return;
  reqUnsub=onSnapshot(doc(db,'accessRequests',access.email),snap=>{
   myReq=snap.exists()?snap.data():null;
+  // v9.23: nog geen aanvraag -> automatisch versturen (1x per e-mailadres per sessie; bij een fout blijft het formulier staan).
+  if(myReq===null&&autoSent!==access.email){autoSent=access.email;void sendRequest(access.name||'','',true);}
   if(myReq?.status==='approved'){renderBox();setTimeout(()=>location.reload(),1500);return;}
   renderBox();
  },e=>{console.warn('Toegangsaanvraag ophalen mislukt:',e.message);myReq=null;renderBox();});
 }
-async function sendRequest(name,note){
+async function sendRequest(name,note,auto=false){
  const u=auth.currentUser;if(!u||sending)return;
  sending=true;msg=null;renderBox();
  try{
   await setDoc(doc(db,'accessRequests',access.email),{email:access.email,uid:u.uid,name:String(name||'').trim().slice(0,60),note:String(note||'').trim().slice(0,300),status:'pending',requestedAt:serverTimestamp()});
-  msg={k:'sent'};
+  msg={k:auto?'autoSent':'sent'};
  }catch(e){msg={k:'failed',x:e.message};}
  sending=false;renderBox();
 }
