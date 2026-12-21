@@ -1,3 +1,6 @@
+### v9.28
+Versión 9.28: desafíos contrarreloj. Al crear un desafío puedes marcar ⏱️ Jugar contrarreloj (la explicación solo aparece si está marcado). Mientras juegas, el reloj corre de forma visible encima de la pregunta, desde la primera pregunta hasta la última respuesta. Gana quien acierte más preguntas; con la misma puntuación gana quien sea al menos 10 segundos más rápido; si no, es un empate. El tiempo aparece en la clasificación del desafío y en la ventana de resultados.
+
 ### v9.27
 Versión 9.27: en Mis estadísticas cada nivel de aprendizaje (Nuevo, Principiante, En camino, Avanzado, Casi dominado, Dominado) aparece en su propia línea, con un punto de color y el número de respuestas correctas seguidas. La explicación también está traducida al inglés y al español.
 

@@ -1,5 +1,6 @@
 // v8.87: resultaatoverzicht na de laatste vraag van een oefensessie, examen of uitdaging.
-// Gebruik: window.showSessionResult({title, good, bad, total, errors:[{q, a}], note})
+// Gebruik: window.showSessionResult({title, good, bad, total, errors:[{q, a}], note, extra})
+// v9.28: extra = optionele regel onder de score (bijv. tijd van een uitdaging op tijd).
 (()=>{
  const T={
   nl:{eyebrow:'Resultaat',questions:'vragen',good:'Goed',bad:'Fout',score:'Score',errors:'Deze antwoorden waren fout',more:'en nog',close:'Sluiten',g:['Uitstekend gedaan!','Goed gedaan!','Netjes, blijf oefenen!','Blijf oefenen, het komt goed!']},
@@ -55,6 +56,7 @@ html[data-theme=dark] #sessionResultDialog .sr-bad{background:#4a1d1d;border-col
   const tiles=el('div','sr-tiles');
   for(const [cls,val,label] of [['sr-good',good,t.good],['sr-bad',bad,t.bad],['',pct+'%',t.score]]){const tile=el('div','sr-tile '+cls);tile.append(el('strong',null,String(val)),el('span',null,label));tiles.append(tile);}
   inner.append(tiles);
+  if(r.extra){const x=el('p','sr-extra',r.extra);x.style.cssText='font-weight:800;font-size:1.1rem;margin:0 0 12px';inner.append(x);}
   const bar=el('div','sr-bar');const fill=el('i');fill.style.width=pct+'%';bar.append(fill);inner.append(bar);
   inner.append(el('p','sr-total',total+' '+t.questions));
   const errs=(r.errors||[]).filter(x=>x&&(x.q||x.a));

@@ -1,3 +1,6 @@
+### v9.28
+Versie 9.28: uitdagingen op tijd. Bij het maken van een uitdaging kun je ⏱️ Op tijd spelen aanvinken (de uitleg verschijnt alleen als het vinkje aan staat). Tijdens het spelen loopt de klok zichtbaar mee boven de vraag, van de eerste vraag tot het laatste antwoord. Wie de meeste vragen goed heeft, wint; bij een gelijke score wint wie minstens 10 seconden sneller is, anders is het gelijkspel. De tijd staat bij de ranglijst van de uitdaging en in het resultaatvenster.
+
 ### v9.27
 Versie 9.27: in Mijn statistieken staat elk leerniveau (Nieuw, Beginner, Op weg, Gevorderd, Bijna beheerst, Beheerst) op een eigen regel, met gekleurde stip en het aantal goede antwoorden op rij. De uitleg is nu ook vertaald in het Engels en Spaans.
 

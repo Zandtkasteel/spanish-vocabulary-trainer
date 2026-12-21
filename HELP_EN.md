@@ -1,3 +1,6 @@
+### v9.28
+Version 9.28: challenges against the clock. When creating a challenge you can tick ⏱️ Play against the clock (the explanation only appears when it is ticked). While playing, the clock runs visibly above the question, from the first question to the last answer. Whoever answers the most questions correctly wins; with an equal score, whoever is at least 10 seconds faster wins, otherwise it is a draw. The time is shown in the challenge ranking and in the result window.
+
 ### v9.27
 Version 9.27: in My statistics each learning level (New, Beginner, Getting there, Advanced, Almost mastered, Mastered) is on its own line, with a coloured dot and the number of correct answers in a row. The explanation is now also translated into English and Spanish.
 
