@@ -1,3 +1,6 @@
+### v9.21
+Versión 9.21: la pantalla de administración se ha renovado. Arriba hay recuadros con mensajes nuevos, en línea ahora, número de usuarios y la fecha de la última importación de palabras; toca un recuadro para abrir esa sección. Debajo hay cinco grupos: Usuarios, Mensajes, Contenido, Desafíos y competición, y Sistema. "Instalar app" ya no está en Administración (está en la pantalla principal); compartir se hace en Configuración > Compartir la app.
+
 ### v9.20
 Versión 9.20: la configuración es más clara. Todo está en una sola página en cinco grupos: Mi cuenta, Practicar, Apariencia, Ayuda y contacto y Otros, y debajo Cerrar sesión y (solo el administrador) Administración. Eliges el número de preguntas, el avance automático y el tema de color con un toque; los cambios se guardan al instante sin botón Confirmar. Nuevo: Compartir la app. Quien inicia sesión con correo ahora también ve el botón Cerrar sesión.
 

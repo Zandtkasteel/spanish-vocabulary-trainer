@@ -1,4 +1,4 @@
-// Versie v9.16 – 20 december 2026 (beheerder niet in lijst van uitdagers via settings/admin; v9.12: inlogmethode + laatste login per gebruiker; v9.11: eigen berichten; werk ook rulesVersion() bij)
+// Versie v9.21 – 21 december 2026 (datum laatste woordenimport in settings/import, alleen beheerder; v9.16: beheerder niet in lijst van uitdagers via settings/admin; v9.12: inlogmethode + laatste login per gebruiker; v9.11: eigen berichten; werk ook rulesVersion() bij)
 rules_version = '2';
 
 service cloud.firestore {
@@ -392,6 +392,16 @@ service cloud.firestore {
         && request.resource.data.maxChallenges >= 0
         && request.resource.data.maxChallenges <= 100;
 
+      // v9.21: settings/import bewaart alleen datum en aantallen van de laatste woordenimport (tegel in Beheer).
+      allow create, update: if owner()
+        && settingId == 'import'
+        && request.resource.data.keys().hasOnly(['at', 'total', 'removed'])
+        && request.resource.data.at == request.time
+        && request.resource.data.total is int
+        && request.resource.data.total >= 0
+        && request.resource.data.removed is int
+        && request.resource.data.removed >= 0;
+
       allow delete: if owner();
     }
 
@@ -721,7 +731,7 @@ service cloud.firestore {
     // rulesVersion() moet gelijk zijn aan de versieregel bovenaan.
     // De testpagina leest diagnostics/rules-<versie>: alleen de live
     // versie is toegestaan, zo blijkt of de console-regels actueel zijn.
-    function rulesVersion() { return 'v9.16'; }
+    function rulesVersion() { return 'v9.21'; }
 
     match /diagnostics/{docId} {
       allow get: if owner()

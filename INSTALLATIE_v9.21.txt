@@ -1,0 +1,17 @@
+Spaanse woordentrainer – versie 9.21
+====================================
+
+- Beheerscherm vernieuwd (alleen beheerder):
+  * Bovenaan vier tegels: nieuwe berichten, nu online, aantal gebruikers, laatste woordenimport.
+    Tik op een tegel om dat onderdeel te openen.
+  * Vijf groepen: Gebruikers (incl. Wie is online), Berichten, Inhoud (woorden importeren),
+    Uitdagingen en competitie (maximum + wedstrijdresultaten resetten), Systeem (versie, testpagina, adminhandleiding).
+  * "Installeer app" en "Deel via WhatsApp" staan niet meer in Beheer (installeren: hoofdscherm; delen: Instellingen > Deel de app).
+- Gebruikershandleiding hoofdstuk 12, Help, README en "Over de app" bijgewerkt (NL/EN/ES).
+
+firestore.rules GEWIJZIGD (v9.21): nieuw document settings/import (datum + aantallen laatste import),
+alleen de beheerder mag schrijven. De GitHub-actie publiceert de regels automatisch na de merge.
+
+Wat moet je zelf doen?
+1. Na de update: Instellingen > Beheer openen en controleren dat de tegels kloppen.
+2. De tegel "Laatste import" toont "nog niet" tot je één keer opnieuw woorden importeert.
