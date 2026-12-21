@@ -1,0 +1,11 @@
+Spaanse woordentrainer – versie 9.27
+====================================
+
+- Mijn statistieken: de uitleg over leerniveaus staat nu als lijst, elk niveau op een eigen regel
+  (Nieuw, Beginner, Op weg, Gevorderd, Bijna beheerst, Beheerst) met gekleurde stip en aantal goed op rij.
+- Uitleg en niveaunamen vertaald in Engels en Spaans (i18n.js).
+- Over de app, Help-versielog en README bijgewerkt.
+firestore.rules NIET gewijzigd (blijft v9.22).
+
+Wat moet je zelf doen?
+Niets. Na publicatie: open de app, Mijn statistieken, en controleer de lijst (ook in EN/ES en donkere modus).
