@@ -1,0 +1,14 @@
+Spaanse woordentrainer – versie 9.25
+====================================
+
+- Aanmelding gaat direct naar de beheerder na het klikken op de bevestigingslink:
+  * Staat de app nog open (zelfde browser): binnen ±5 seconden, of zodra je terugkeert naar de app.
+  * Opent de link de app opnieuw in dezelfde browser: meteen.
+  * Link geopend op een ander apparaat of in een andere browser: daar één keer inloggen
+    (technisch nodig: daar is nog niemand ingelogd). De aanvraag gaat dan direct mee.
+- Melding na het aanmaken van een account, handleiding hoofdstuk 1, Over de app, Help, README bijgewerkt (NL/EN/ES).
+
+firestore.rules NIET gewijzigd (blijft v9.22). Apps Script niet gewijzigd.
+
+Testen: nieuw account maken, app open laten, bevestigingslink klikken -> aanvraag verschijnt bij jou in Beheer
+(mail van het Apps Script binnen ±5 minuten).

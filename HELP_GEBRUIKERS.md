@@ -1,3 +1,6 @@
+### v9.25
+Versie 9.25: na het klikken op de bevestigingslink gaat de aanmelding meteen naar de beheerder, zonder opnieuw inloggen. De app controleert elke 5 seconden en bij terugkeer naar de app of het e-mailadres bevestigd is (30 minuten lang), en ook direct bij het openen via de link. Wordt de link op een ander apparaat of in een andere browser geopend, dan is daar één keer inloggen nodig.
+
 ### v9.24
 Versie 9.24: na het aanmaken van een account meldt de app dat de bevestigingsmail in de map Spam of Ongewenst kan staan, en dat je de app kunt gebruiken zodra de beheerder je toegang heeft gegeven. De mails van het Apps Script (ontvangstbevestiging en goedkeuring) zijn vriendelijker en worden verstuurd namens de makers van de Spaanse Woordentrainer (© 2026 Zandtkasteel).
 

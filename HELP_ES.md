@@ -1,3 +1,6 @@
+### v9.25
+Versión 9.25: después de pulsar el enlace de confirmación, el registro llega al administrador enseguida, sin volver a iniciar sesión. La app comprueba cada 5 segundos y al volver a la app si el correo está confirmado (durante 30 minutos), y también al abrirla desde el enlace. Si el enlace se abre en otro dispositivo u otro navegador, allí hay que iniciar sesión una vez.
+
 ### v9.24
 Versión 9.24: después de crear una cuenta, la app indica que el correo de confirmación puede estar en la carpeta de spam o correo no deseado, y que podrás usar la app cuando el administrador te dé acceso. Los correos del Apps Script (acuse de recibo y aprobación) son más amables y se envían en nombre de los creadores del Entrenador de vocabulario español (© 2026 Zandtkasteel).
 
