@@ -1,6 +1,6 @@
 // v8.87: resultaatoverzicht na de laatste vraag van een oefensessie, examen of uitdaging.
 // Gebruik: window.showSessionResult({title, good, bad, total, errors:[{q, a}], note, extra})
-// v9.27: extra = optionele regel onder de score (bijv. tijd van een uitdaging op tijd).
+// v9.28: extra = optionele regel onder de score (bijv. tijd van een uitdaging op tijd).
 (()=>{
  const T={
   nl:{eyebrow:'Resultaat',questions:'vragen',good:'Goed',bad:'Fout',score:'Score',errors:'Deze antwoorden waren fout',more:'en nog',close:'Sluiten',g:['Uitstekend gedaan!','Goed gedaan!','Netjes, blijf oefenen!','Blijf oefenen, het komt goed!']},

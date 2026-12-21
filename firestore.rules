@@ -1,4 +1,4 @@
-// Versie v9.27 – 21 december 2026 (uitdaging op tijd: competitions.timed en results.durationMs; v9.22: toegang aanvragen: accessRequests, beheerder keurt goed of wijst af; v9.21: settings/import; v9.16: beheerder niet in lijst van uitdagers via settings/admin; v9.12: inlogmethode + laatste login per gebruiker; v9.11: eigen berichten; werk ook rulesVersion() bij)
+// Versie v9.28 – 21 december 2026 (uitdaging op tijd: competitions.timed en results.durationMs; v9.22: toegang aanvragen: accessRequests, beheerder keurt goed of wijst af; v9.21: settings/import; v9.16: beheerder niet in lijst van uitdagers via settings/admin; v9.12: inlogmethode + laatste login per gebruiker; v9.11: eigen berichten; werk ook rulesVersion() bij)
 rules_version = '2';
 
 service cloud.firestore {
@@ -561,7 +561,7 @@ service cloud.firestore {
         && request.resource.data.title.size() <= 60
         && request.resource.data.questions is list
         && request.resource.data.questions.size() in [10,20,50]
-        // v9.27: optioneel 'op tijd spelen'.
+        // v9.28: optioneel 'op tijd spelen'.
         && (!('timed' in request.resource.data) || request.resource.data.timed is bool)
         && request.resource.data.createdAt is int
         && request.resource.data.createdAt >= request.time.toMillis()-300000
@@ -687,7 +687,7 @@ service cloud.firestore {
           && request.resource.data.completedAt
             <= request.time.toMillis() + 300000
 
-          // v9.27: speeltijd alleen bij een uitdaging op tijd; minimaal
+          // v9.28: speeltijd alleen bij een uitdaging op tijd; minimaal
           // 0,5 s per vraag en niet langer dan sinds het aanmaken.
           && (
             !('durationMs' in request.resource.data)
@@ -821,7 +821,7 @@ service cloud.firestore {
     // rulesVersion() moet gelijk zijn aan de versieregel bovenaan.
     // De testpagina leest diagnostics/rules-<versie>: alleen de live
     // versie is toegestaan, zo blijkt of de console-regels actueel zijn.
-    function rulesVersion() { return 'v9.27'; }
+    function rulesVersion() { return 'v9.28'; }
 
     match /diagnostics/{docId} {
       allow get: if owner()

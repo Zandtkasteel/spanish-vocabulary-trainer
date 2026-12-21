@@ -1,4 +1,4 @@
-Spaanse woordentrainer – versie 9.27
+Spaanse woordentrainer – versie 9.28
 ====================================
 
 - Uitdagingen op tijd:
@@ -8,10 +8,10 @@ Spaanse woordentrainer – versie 9.27
   * tijd zichtbaar in ranglijst van de uitdaging, resultaatvenster en beheeroverzicht; Mijn uitdagingen toont "⏱️ Op tijd".
   * uitdagingen zonder vinkje werken precies als voorheen.
 - Handleiding hoofdstuk 5, Over de app, Help, README bijgewerkt (NL/EN/ES).
-- firestore.rules GEWIJZIGD naar v9.27 (velden timed en durationMs). De GitHub-actie publiceert ze automatisch na de merge.
+- firestore.rules GEWIJZIGD naar v9.28 (velden timed en durationMs). De GitHub-actie publiceert ze automatisch na de merge.
 
 Wat moet je zelf doen?
-1. Na de merge: controleer of de actie "Deploy Firestore rules" groen is (of Beheer > 🩺 Testpagina beheer: regels v9.27).
+1. Na de merge: controleer of de actie "Deploy Firestore rules" groen is (of Beheer > 🩺 Testpagina beheer: regels v9.28).
 2. Testen: maak een uitdaging met "Op tijd spelen", speel hem met twee accounts en bekijk de ranglijst.
 
 Let op: de tijd wordt in de browser gemeten (Spark-abonnement, geen Cloud Functions). De regels controleren alleen of de tijd plausibel is; een handige gebruiker kan zijn tijd in theorie vervalsen, net als de score.

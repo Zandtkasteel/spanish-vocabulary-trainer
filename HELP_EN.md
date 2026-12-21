@@ -1,5 +1,5 @@
-### v9.27
-Version 9.27: challenges against the clock. When creating a challenge you can tick ⏱️ Play against the clock (the explanation only appears when it is ticked). While playing, the clock runs visibly above the question, from the first question to the last answer. Whoever answers the most questions correctly wins; with an equal score, whoever is at least 10 seconds faster wins, otherwise it is a draw. The time is shown in the challenge ranking and in the result window.
+### v9.28
+Version 9.28: challenges against the clock. When creating a challenge you can tick ⏱️ Play against the clock (the explanation only appears when it is ticked). While playing, the clock runs visibly above the question, from the first question to the last answer. Whoever answers the most questions correctly wins; with an equal score, whoever is at least 10 seconds faster wins, otherwise it is a draw. The time is shown in the challenge ranking and in the result window.
 
 ### v9.26
 Version 9.26: after approval, a new user on a phone or tablet sees the card "🎉 Welcome! You now have access" with the Install app button the first time they open the app (in the browser); not on a computer and not if the app is already installed. The Apps Script approval email explains how to install the app on Android and iPhone/iPad.

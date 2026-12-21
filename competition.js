@@ -37,7 +37,7 @@ const pad2=n=>String(n).padStart(2,'0');
 const defaultTitle=()=>{const d=new Date();return 'Uitdaging_'+pad2(d.getDate())+pad2(d.getMonth()+1)+d.getFullYear()+'_'+pad2(d.getHours())+pad2(d.getMinutes())+pad2(d.getSeconds());};
 const isAutoTitle=v=>!v||/^(Spaanse[_ ])?[Uu]itdaging([_ ]\d{8}([_ ]\d{4,6})?)?$/.test(v);
 if($('title'))$('title').value=defaultTitle();
-// v9.27: uitdaging op tijd. Score blijft leidend; bij gelijke score wint wie minstens 10 s sneller is, anders gelijkspel.
+// v9.28: uitdaging op tijd. Score blijft leidend; bij gelijke score wint wie minstens 10 s sneller is, anders gelijkspel.
 const TIME_MARGIN_MS=10000;
 const uiLang=()=>localStorage.getItem('spaans-a1-ui-language')||'nl';
 const fmtTime=ms=>{const s=Math.max(0,Math.floor(Number(ms)/1000));return Math.floor(s/60)+':'+pad2(s%60);};
