@@ -1,3 +1,6 @@
+### v9.26
+Version 9.26: after approval, a new user on a phone or tablet sees the card "🎉 Welcome! You now have access" with the Install app button the first time they open the app (in the browser); not on a computer and not if the app is already installed. The Apps Script approval email explains how to install the app on Android and iPhone/iPad.
+
 ### v9.25
 Version 9.25: after clicking the confirmation link, the registration goes to the administrator right away, without signing in again. The app checks every 5 seconds and when you return to the app whether the email address has been confirmed (for 30 minutes), and also immediately when opened via the link. If the link is opened on another device or in another browser, signing in once is needed there.
 

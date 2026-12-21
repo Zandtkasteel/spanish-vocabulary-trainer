@@ -1,5 +1,5 @@
 /**
- * Spaanse woordentrainer A1/A2 – mail bij toegangsaanvragen (v9.23)
+ * Spaanse woordentrainer A1/A2 – mail bij toegangsaanvragen (v9.26: installatietip in goedkeuringsmail)
  *
  * Draait in Google Apps Script onder het Google-account dat eigenaar is van het
  * Firebase-project "spanish-vocabulary-trainer". Gratis (Spark blijft), geen Cloud Functions,
@@ -192,9 +192,9 @@ const REQUESTER_TEXT = {
   },
   approved: {
     subject: '✅ Welkom! Je hebt toegang tot de Spaanse Woordentrainer / You have access / Ya tienes acceso',
-    nl: '¡Bienvenido! De beheerder heeft je toegang gegeven tot de Spaanse Woordentrainer.\n\nOpen de app en log in met hetzelfde account waarmee je je hebt aangemeld. Veel plezier en succes met Spaans leren!',
-    en: '¡Bienvenido! The administrator has given you access to the Spanish Vocabulary Trainer.\n\nOpen the app and sign in with the same account you registered with. Have fun learning Spanish!',
-    es: '¡Bienvenido! El administrador te ha dado acceso al Entrenador de vocabulario español.\n\nAbre la app e inicia sesión con la misma cuenta con la que te registraste. ¡Que disfrutes aprendiendo español!'
+    nl: '¡Bienvenido! De beheerder heeft je toegang gegeven tot de Spaanse Woordentrainer.\n\nOpen de app en log in met hetzelfde account waarmee je je hebt aangemeld.\n\n📲 Gebruik je een telefoon of tablet? Installeer de app dan op je beginscherm, dan open je hem voortaan met één tik:\n• Android (Chrome): tik in de app bovenaan op "App installeren", of in het Chrome-menu (⋮) op "App installeren".\n• iPhone/iPad (Safari): tik op de Deel-knop (vierkant met pijl) en kies "Zet op beginscherm".\n\nVeel plezier en succes met Spaans leren!',
+    en: '¡Bienvenido! The administrator has given you access to the Spanish Vocabulary Trainer.\n\nOpen the app and sign in with the same account you registered with.\n\n📲 Using a phone or tablet? Install the app on your home screen so you can open it with one tap:\n• Android (Chrome): tap "Install app" at the top of the app, or "Install app" in the Chrome menu (⋮).\n• iPhone/iPad (Safari): tap the Share button (square with arrow) and choose "Add to Home Screen".\n\nHave fun learning Spanish!',
+    es: '¡Bienvenido! El administrador te ha dado acceso al Entrenador de vocabulario español.\n\nAbre la app e inicia sesión con la misma cuenta con la que te registraste.\n\n📲 ¿Usas un móvil o una tableta? Instala la app en tu pantalla de inicio para abrirla con un solo toque:\n• Android (Chrome): pulsa "Instalar app" arriba en la app, o "Instalar app" en el menú de Chrome (⋮).\n• iPhone/iPad (Safari): pulsa el botón Compartir (cuadrado con flecha) y elige "Añadir a pantalla de inicio".\n\n¡Que disfrutes aprendiendo español!'
   },
   rejected: {
     subject: 'Je aanmelding voor de Spaanse Woordentrainer / Your registration / Tu registro',

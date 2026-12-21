@@ -1,0 +1,14 @@
+Spaanse woordentrainer – versie 9.26
+====================================
+
+- Na goedkeuring: kaart "🎉 Welkom! Je hebt nu toegang" met knop 📲 App installeren
+  * alleen op telefoon of tablet, alleen in de browser (niet als de app al geïnstalleerd is), niet op een computer;
+  * één keer: na installeren of "Niet nu" verschijnt hij niet meer;
+  * de knop opent de bestaande installatiehulp (Android: installatievenster; iPhone/iPad: uitleg "Zet op beginscherm").
+- Goedkeuringsmail (Apps Script): uitleg hoe je de app installeert op Android en iPhone/iPad (NL/EN/ES).
+- Handleiding hoofdstuk 1, Over de app, Help, README bijgewerkt.
+firestore.rules NIET gewijzigd (blijft v9.22).
+
+Wat moet je zelf doen?
+1. script.google.com > je project > Code.gs: vervang alles door de nieuwe Code.gs > Opslaan.
+2. Testen: keur een nieuwe aanvraag goed en open de app daarna op een telefoon.

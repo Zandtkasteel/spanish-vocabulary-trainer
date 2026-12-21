@@ -1,3 +1,6 @@
+### v9.26
+Versión 9.26: tras la aprobación, un usuario nuevo en un móvil o una tableta ve la tarjeta "🎉 ¡Bienvenido! Ya tienes acceso" con el botón Instalar app la primera vez que abre la app (en el navegador); no en un ordenador ni si la app ya está instalada. El correo de aprobación del Apps Script explica cómo instalar la app en Android y iPhone/iPad.
+
 ### v9.25
 Versión 9.25: después de pulsar el enlace de confirmación, el registro llega al administrador enseguida, sin volver a iniciar sesión. La app comprueba cada 5 segundos y al volver a la app si el correo está confirmado (durante 30 minutos), y también al abrirla desde el enlace. Si el enlace se abre en otro dispositivo u otro navegador, allí hay que iniciar sesión una vez.
 

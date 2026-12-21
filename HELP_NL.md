@@ -1,3 +1,6 @@
+### v9.26
+Versie 9.26: na goedkeuring ziet een nieuwe gebruiker op een telefoon of tablet bij de eerste keer openen (in de browser) de kaart "🎉 Welkom! Je hebt nu toegang" met de knop App installeren; niet op een computer en niet als de app al geïnstalleerd is. De goedkeuringsmail van het Apps Script legt uit hoe je de app installeert op Android en iPhone/iPad.
+
 ### v9.25
 Versie 9.25: na het klikken op de bevestigingslink gaat de aanmelding meteen naar de beheerder, zonder opnieuw inloggen. De app controleert elke 5 seconden en bij terugkeer naar de app of het e-mailadres bevestigd is (30 minuten lang), en ook direct bij het openen via de link. Wordt de link op een ander apparaat of in een andere browser geopend, dan is daar één keer inloggen nodig.
 
