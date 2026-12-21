@@ -1,4 +1,5 @@
 /* Spaanse A1/A2 v9.22: toegang aanvragen en goedkeuren.
+   v9.26: na de eerste toegang (registratie) op telefoon/tablet in de browser een kaart "installeer de app".
    v9.25: leest ook window.spaansAccessState (event gemist bij trage module-lading).
    v9.23: bij de eerste login zonder uitnodiging (nieuw account) wordt de aanvraag automatisch verstuurd.
    - Gebruiker zonder uitnodiging (app.js stuurt event spaans-access {state:'not-invited'}) ziet een kaart
@@ -18,11 +19,11 @@ const lang=()=>{const l=localStorage.getItem('spaans-a1-ui-language');return ['n
 const LOCALE={nl:'nl-NL',en:'en-GB',es:'es-ES'};
 const L={
  nl:{title:'🙋 Toegang aanvragen',intro:'Deze app is alleen toegankelijk na goedkeuring door de beheerder. Stuur een aanvraag; je kunt de app gebruiken zodra de beheerder die heeft goedgekeurd.',name:'Je naam',note:'Bericht aan de beheerder (optioneel)',send:'Toegang aanvragen',pending:'Je aanvraag is verstuurd op {d} en wacht op goedkeuring door de beheerder. Zodra de aanvraag is goedgekeurd, start de app vanzelf (of log later opnieuw in).',rejected:'Je aanvraag van {d} is afgewezen. Neem bij vragen contact op met de beheerder.',retry:'Je kunt een nieuwe aanvraag doen.',retryLater:'Een nieuwe aanvraag kan vanaf {d}.',approved:'Je aanvraag is goedgekeurd. De app wordt gestart…',sent:'Aanvraag verstuurd.',autoSent:'Je aanvraag is automatisch naar de beheerder gestuurd.',failed:'Aanvraag mislukt: ',blocked:'Dit account is geblokkeerd of verwijderd. Neem contact op met de beheerder.',contact:'Contact: ',
-  adminHeader:'🙋 Toegangsaanvragen',adminAlert:'🙋 Toegangsaanvragen: {n} wachtend',tile:'🙋 Aanvragen',none:'Geen openstaande aanvragen.',approve:'✔ Goedkeuren',reject:'✖ Afwijzen',confirmApprove:'Toegang geven aan {e}?',confirmReject:'Aanvraag van {e} afwijzen?',approvedMsg:'Goedgekeurd: {e}. Deze gebruiker kan nu inloggen.',rejectedMsg:'Afgewezen: {e}.',requested:'Aangevraagd',dateUnknown:'datum onbekend'},
+  adminHeader:'🙋 Toegangsaanvragen',installTitle:'🎉 Welkom! Je hebt nu toegang',installText:'Installeer de Spaanse Woordentrainer als app op je beginscherm. Dan open je hem voortaan met één tik, net als andere apps.',installBtn:'📲 App installeren',installLater:'Niet nu',adminAlert:'🙋 Toegangsaanvragen: {n} wachtend',tile:'🙋 Aanvragen',none:'Geen openstaande aanvragen.',approve:'✔ Goedkeuren',reject:'✖ Afwijzen',confirmApprove:'Toegang geven aan {e}?',confirmReject:'Aanvraag van {e} afwijzen?',approvedMsg:'Goedgekeurd: {e}. Deze gebruiker kan nu inloggen.',rejectedMsg:'Afgewezen: {e}.',requested:'Aangevraagd',dateUnknown:'datum onbekend'},
  en:{title:'🙋 Request access',intro:'This app can only be used after approval by the administrator. Send a request; you can use the app as soon as the administrator has approved it.',name:'Your name',note:'Message to the administrator (optional)',send:'Request access',pending:'Your request was sent on {d} and is waiting for approval by the administrator. Once it is approved, the app starts automatically (or sign in again later).',rejected:'Your request of {d} was declined. Contact the administrator if you have questions.',retry:'You can send a new request.',retryLater:'You can send a new request from {d}.',approved:'Your request has been approved. Starting the app…',sent:'Request sent.',autoSent:'Your request has been sent to the administrator automatically.',failed:'Request failed: ',blocked:'This account has been blocked or removed. Please contact the administrator.',contact:'Contact: ',
-  adminHeader:'🙋 Access requests',adminAlert:'🙋 Access requests: {n} waiting',tile:'🙋 Requests',none:'No pending requests.',approve:'✔ Approve',reject:'✖ Decline',confirmApprove:'Give access to {e}?',confirmReject:'Decline the request from {e}?',approvedMsg:'Approved: {e}. This user can now sign in.',rejectedMsg:'Declined: {e}.',requested:'Requested',dateUnknown:'date unknown'},
+  adminHeader:'🙋 Access requests',installTitle:'🎉 Welcome! You now have access',installText:'Install the Spanish Vocabulary Trainer as an app on your home screen. From now on you open it with one tap, just like other apps.',installBtn:'📲 Install app',installLater:'Not now',adminAlert:'🙋 Access requests: {n} waiting',tile:'🙋 Requests',none:'No pending requests.',approve:'✔ Approve',reject:'✖ Decline',confirmApprove:'Give access to {e}?',confirmReject:'Decline the request from {e}?',approvedMsg:'Approved: {e}. This user can now sign in.',rejectedMsg:'Declined: {e}.',requested:'Requested',dateUnknown:'date unknown'},
  es:{title:'🙋 Solicitar acceso',intro:'Esta app solo se puede usar con la aprobación del administrador. Envía una solicitud; podrás usar la app en cuanto el administrador la apruebe.',name:'Tu nombre',note:'Mensaje para el administrador (opcional)',send:'Solicitar acceso',pending:'Tu solicitud se envió el {d} y está pendiente de aprobación por el administrador. Cuando se apruebe, la app se iniciará sola (o vuelve a iniciar sesión más tarde).',rejected:'Tu solicitud del {d} ha sido rechazada. Si tienes preguntas, contacta con el administrador.',retry:'Puedes enviar una nueva solicitud.',retryLater:'Podrás enviar una nueva solicitud a partir del {d}.',approved:'Tu solicitud ha sido aprobada. Iniciando la app…',sent:'Solicitud enviada.',autoSent:'Tu solicitud se ha enviado automáticamente al administrador.',failed:'Error al enviar la solicitud: ',blocked:'Esta cuenta ha sido bloqueada o eliminada. Contacta con el administrador.',contact:'Contacto: ',
-  adminHeader:'🙋 Solicitudes de acceso',adminAlert:'🙋 Solicitudes de acceso: {n} pendientes',tile:'🙋 Solicitudes',none:'No hay solicitudes pendientes.',approve:'✔ Aprobar',reject:'✖ Rechazar',confirmApprove:'¿Dar acceso a {e}?',confirmReject:'¿Rechazar la solicitud de {e}?',approvedMsg:'Aprobada: {e}. Este usuario ya puede iniciar sesión.',rejectedMsg:'Rechazada: {e}.',requested:'Solicitado',dateUnknown:'fecha desconocida'}
+  adminHeader:'🙋 Solicitudes de acceso',installTitle:'🎉 ¡Bienvenido! Ya tienes acceso',installText:'Instala el Entrenador de vocabulario español como app en tu pantalla de inicio. Así lo abrirás con un solo toque, como otras apps.',installBtn:'📲 Instalar app',installLater:'Ahora no',adminAlert:'🙋 Solicitudes de acceso: {n} pendientes',tile:'🙋 Solicitudes',none:'No hay solicitudes pendientes.',approve:'✔ Aprobar',reject:'✖ Rechazar',confirmApprove:'¿Dar acceso a {e}?',confirmReject:'¿Rechazar la solicitud de {e}?',approvedMsg:'Aprobada: {e}. Este usuario ya puede iniciar sesión.',rejectedMsg:'Rechazada: {e}.',requested:'Solicitado',dateUnknown:'fecha desconocida'}
 };
 const t=(k,v={})=>String(L[lang()][k]??L.nl[k]??k).replace(/\{(\w)\}/g,(_,x)=>v[x]??'');
 const RETRY_MS=24*60*60*1000; // gelijk aan de regels: nieuwe aanvraag 1 dag na afwijzing
@@ -39,6 +40,9 @@ main>header .access-request input,main>header .access-request textarea{box-sizin
 main>header .access-request button{min-height:42px;margin-top:10px;padding:8px 16px;border-radius:10px;font-weight:700;cursor:pointer;word-break:keep-all;background:#16864d;color:#fff;border:0}
 main>header .access-request button:disabled{opacity:.6;cursor:default}
 main>header .access-request .access-request-msg{font-weight:700;margin:8px 0 0}
+main>header .access-install-actions{display:flex;flex-wrap:wrap;gap:8px}
+main>header .access-request button.access-later{background:#e8eef5;color:#17324d;border:1px solid #b9cde2}
+html body>main>header.daily-header-active #installAfterApproval,html body:has(#activeExercise:not([hidden])) #installAfterApproval{display:none!important}
 #accessRequestHeaderNotice{background:#e4f2ff;color:#163b5b;border:2px solid #1c68b5;border-radius:10px;padding:8px 12px;font-size:.83rem;font-weight:750;cursor:pointer;max-width:100%;white-space:normal}
 #accessRequestAdmin{margin:4px 0 16px;padding:10px 12px;border:1px solid var(--border,#d5e0ec);border-left:5px solid #1c68b5;border-radius:12px}
 #accessRequestAdmin h3{margin:0 0 8px}
@@ -114,7 +118,29 @@ function onAccess(d){
 }
 document.addEventListener('spaans-access',e=>onAccess(e.detail||{}));
 // v9.25: event kan al geweest zijn voordat deze module laadde.
-if(window.spaansAccessState&&window.spaansAccessState.state!=='reset')onAccess(window.spaansAccessState);
+if(window.spaansAccessState&&window.spaansAccessState.state!=='reset'){onAccess(window.spaansAccessState);}
+
+/* ---------- v9.26: na goedkeuring de app installeren (alleen telefoon/tablet, in de browser) ---------- */
+const INSTALL_KEY='spaans-install-after-approval';
+const installedApp=()=>window.navigator.standalone===true||['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(m=>window.matchMedia&&matchMedia('(display-mode: '+m+')').matches);
+const touchDevice=()=>/Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const installCard=el('section',{id:'installAfterApproval',className:'access-request',hidden:true});
+installCard.setAttribute('aria-live','polite');
+function installWanted(){try{return localStorage.getItem(INSTALL_KEY)==='1';}catch(e){return false;}}
+function dropInstall(){try{localStorage.removeItem(INSTALL_KEY);}catch(e){}installCard.hidden=true;}
+function renderInstall(){
+ if(!installCard.isConnected){const anchor=box.isConnected?box:$('accountInfo');if(anchor)anchor.after(installCard);}
+ if(access.state!=='ok'||!installWanted()){installCard.hidden=true;return;}
+ if(installedApp()||!touchDevice()){dropInstall();return;}
+ const go=el('button',{type:'button',textContent:t('installBtn')});
+ go.addEventListener('click',()=>{dropInstall();const b=$('settingsInstallBtn');if(b)b.click();});
+ const later=el('button',{type:'button',textContent:t('installLater'),className:'access-later'});
+ later.addEventListener('click',dropInstall);
+ installCard.replaceChildren(el('h2',{textContent:t('installTitle')}),el('p',{textContent:t('installText')}),el('div',{className:'access-install-actions'},go,later));
+ installCard.hidden=false;
+}
+window.addEventListener('appinstalled',dropInstall);
+document.addEventListener('spaans-access',()=>setTimeout(renderInstall,0));
 
 /* ---------- Beheerder: openstaande aanvragen ---------- */
 let pending=[],adminUnsub=null;
@@ -181,7 +207,8 @@ onAuthStateChanged(auth,u=>{
  renderAdmin();
 });
 
-function rerender(){renderBox();renderAdmin();}
+function rerender(){renderBox();renderAdmin();renderInstall();}
 window.addEventListener('spanishLanguageChanged',rerender);
 $('uiLanguageChoice')?.addEventListener('change',()=>setTimeout(rerender,0));
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{placeBox();placeAdmin();},{once:true});else{placeBox();placeAdmin();}
+if(window.spaansAccessState&&window.spaansAccessState.state==='ok')renderInstall();
