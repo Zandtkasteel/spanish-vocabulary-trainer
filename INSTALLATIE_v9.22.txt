@@ -1,0 +1,24 @@
+Spaanse woordentrainer – versie 9.22
+====================================
+
+- Toegang aanvragen (nieuw):
+  * Wie inlogt zonder uitnodiging, ziet de kaart "🙋 Toegang aanvragen" met naam en optioneel bericht.
+  * Na versturen ziet de gebruiker dat de aanvraag wacht op goedkeuring.
+  * Na goedkeuring start de app voor die gebruiker vanzelf (of bij de volgende login).
+  * Na afwijzing kan de gebruiker na één dag opnieuw aanvragen.
+- Beheerder:
+  * Melding "🙋 Toegangsaanvragen: X wachtend" bovenaan het hoofdscherm (klik = Beheer openen).
+  * Nieuwe tegel "🙋 Aanvragen" in Beheer (rood als er een aanvraag wacht) en 🙋-badge op de knop Beheer.
+  * Beheer > Gebruikers: lijst met aanvragen, knoppen Goedkeuren en Afwijzen.
+    Goedkeuren maakt meteen de uitnodiging aan; Uitnodigen per e-mail werkt zoals voorheen.
+- Gebruikershandleiding (hoofdstuk 1 en 12), Help, README en "Over de app" bijgewerkt (NL/EN/ES).
+
+firestore.rules GEWIJZIGD (v9.22): nieuwe collectie accessRequests.
+  * Een gebruiker mag alleen een aanvraag op het eigen (bevestigde) e-mailadres maken, zonder bestaand profiel.
+  * Alleen de beheerder ziet alle aanvragen en kan goedkeuren/afwijzen; goedkeuren alleen samen met de uitnodiging.
+  De GitHub-actie publiceert de regels automatisch na de merge.
+
+Wat moet je zelf doen?
+1. Na de merge: controleren dat de actie "Deploy Firestore rules" groen is.
+2. Testen met een tweede (niet-uitgenodigd) Google-account of e-mailaccount: inloggen, toegang aanvragen,
+   daarna als beheerder goedkeuren en controleren dat de app voor die gebruiker start.

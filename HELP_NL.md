@@ -1,3 +1,6 @@
+### v9.22
+Versie 9.22: toegang aanvragen. Wie inlogt zonder uitnodiging, ziet de kaart 🙋 Toegang aanvragen en kan met naam en optioneel bericht toegang vragen. De beheerder ziet openstaande aanvragen als melding bovenaan, als tegel 🙋 Aanvragen en in Beheer > Gebruikers en kan goedkeuren (maakt meteen de uitnodiging aan) of afwijzen. Na goedkeuring start de app voor de gebruiker vanzelf; na afwijzing kan na één dag opnieuw worden aangevraagd.
+
 ### v9.21
 Versie 9.21: het beheerscherm is vernieuwd. Bovenaan staan tegels met nieuwe berichten, nu online, aantal gebruikers en de datum van de laatste woordenimport; tik op een tegel om dat onderdeel te openen. Daaronder vijf groepen: Gebruikers, Berichten, Inhoud, Uitdagingen en competitie, en Systeem. "Installeer app" staat niet meer in Beheer (staat op het hoofdscherm), delen kan via Instellingen > Deel de app.
 

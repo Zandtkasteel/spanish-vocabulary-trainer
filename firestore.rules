@@ -1,4 +1,4 @@
-// Versie v9.21 – 21 december 2026 (datum laatste woordenimport in settings/import, alleen beheerder; v9.16: beheerder niet in lijst van uitdagers via settings/admin; v9.12: inlogmethode + laatste login per gebruiker; v9.11: eigen berichten; werk ook rulesVersion() bij)
+// Versie v9.22 – 21 december 2026 (toegang aanvragen: accessRequests, beheerder keurt goed of wijst af; v9.21: settings/import; v9.16: beheerder niet in lijst van uitdagers via settings/admin; v9.12: inlogmethode + laatste login per gebruiker; v9.11: eigen berichten; werk ook rulesVersion() bij)
 rules_version = '2';
 
 service cloud.firestore {
@@ -369,6 +369,79 @@ service cloud.firestore {
     }
 
     // ==========================================
+    // TOEGANG AANVRAGEN (v9.22)
+    // ==========================================
+    // Een ingelogde gebruiker zonder uitnodiging en zonder profiel vraagt
+    // toegang aan onder het eigen e-mailadres (kleine letters). Alleen de
+    // beheerder ziet de lijst en keurt goed (samen met invites/{email}) of
+    // wijst af. Na afwijzing kan pas na 1 dag opnieuw worden aangevraagd.
+
+    match /accessRequests/{email} {
+
+      function ownRequest() {
+        return signed()
+          && request.auth.token.email.lower() == email;
+      }
+
+      function requestShape() {
+        return request.resource.data.keys().hasOnly([
+            'email', 'uid', 'name', 'note', 'status', 'requestedAt'
+          ])
+          && request.resource.data.keys().hasAll([
+            'email', 'uid', 'status', 'requestedAt'
+          ])
+          && request.resource.data.email == email
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.status == 'pending'
+          && request.resource.data.requestedAt == request.time
+          && request.resource.data.get('name', '') is string
+          && request.resource.data.get('name', '').size() <= 60
+          && request.resource.data.get('note', '') is string
+          && request.resource.data.get('note', '').size() <= 300;
+      }
+
+      function noProfile() {
+        return !exists(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        );
+      }
+
+      allow get: if owner() || ownRequest();
+
+      allow list: if owner();
+
+      allow create: if ownRequest()
+        && !owner()
+        && noProfile()
+        && requestShape();
+
+      allow update: if (
+          ownRequest()
+          && !owner()
+          && noProfile()
+          && resource.data.status == 'rejected'
+          && request.time > resource.data.decidedAt + duration.value(1, 'd')
+          && requestShape()
+        )
+        || (
+          owner()
+          && resource.data.status == 'pending'
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status', 'decidedAt'])
+          && request.resource.data.status in ['approved', 'rejected']
+          && request.resource.data.decidedAt == request.time
+          && (
+            request.resource.data.status == 'rejected'
+            || getAfter(
+              /databases/$(database)/documents/invites/$(email)
+            ).data.status == 'invited'
+          )
+        );
+
+      allow delete: if owner() || ownRequest();
+    }
+
+    // ==========================================
     // INSTELLINGEN VAN DE BEHEERDER (v8.82)
     // ==========================================
 
@@ -731,7 +804,7 @@ service cloud.firestore {
     // rulesVersion() moet gelijk zijn aan de versieregel bovenaan.
     // De testpagina leest diagnostics/rules-<versie>: alleen de live
     // versie is toegestaan, zo blijkt of de console-regels actueel zijn.
-    function rulesVersion() { return 'v9.21'; }
+    function rulesVersion() { return 'v9.22'; }
 
     match /diagnostics/{docId} {
       allow get: if owner()

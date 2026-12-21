@@ -1,3 +1,6 @@
+### v9.22
+Version 9.22: request access. Anyone who signs in without an invitation sees the 🙋 Request access card and can ask for access with their name and an optional message. The administrator sees pending requests as a notice at the top, as the 🙋 Requests tile and in Administration > Users, and can approve (this creates the invitation straight away) or decline. After approval the app starts automatically for the user; after a decline a new request is possible after one day.
+
 ### v9.21
 Version 9.21: the administration screen has been redesigned. Tiles at the top show new messages, online now, number of users and the date of the last word import; tap a tile to open that section. Below are five groups: Users, Messages, Content, Challenges and competition, and System. "Install app" is no longer in Administration (it is on the home screen); sharing is available via Settings > Share the app.
 

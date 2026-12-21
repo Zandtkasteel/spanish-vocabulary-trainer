@@ -1,3 +1,6 @@
+### v9.22
+Versión 9.22: solicitar acceso. Quien inicia sesión sin invitación ve la tarjeta 🙋 Solicitar acceso y puede pedir acceso con su nombre y un mensaje opcional. El administrador ve las solicitudes pendientes como aviso arriba, como recuadro 🙋 Solicitudes y en Administración > Usuarios, y puede aprobarlas (se crea la invitación al instante) o rechazarlas. Tras la aprobación la app se inicia sola para el usuario; tras un rechazo se puede volver a solicitar al cabo de un día.
+
 ### v9.21
 Versión 9.21: la pantalla de administración se ha renovado. Arriba hay recuadros con mensajes nuevos, en línea ahora, número de usuarios y la fecha de la última importación de palabras; toca un recuadro para abrir esa sección. Debajo hay cinco grupos: Usuarios, Mensajes, Contenido, Desafíos y competición, y Sistema. "Instalar app" ya no está en Administración (está en la pantalla principal); compartir se hace en Configuración > Compartir la app.
 
