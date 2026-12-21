@@ -1,3 +1,6 @@
+## Mail bij toegangsaanvragen (Google Apps Script, los van de app)
+Map apps-script/: Code.gs + appsscript.json + INSTALLATIE_MAIL.txt. Draait in Google Apps Script onder het eigenaar-account van het Firebase-project, leest elke 5 minuten accessRequests via de Firestore REST API en mailt de beheerder bij een nieuwe aanvraag en de aanvrager bij ontvangst en goedkeuring. Gratis (MailApp, max. 100/dag), Spark blijft, geen sleutels in de app. Wordt niet door de app geladen.
+
 ## v9.23 - Toegangsaanvraag automatisch bij nieuw account
 Versie 9.23: wie een nieuw account maakt (of voor het eerst inlogt zonder uitnodiging), stuurt bij de eerste login automatisch een toegangsaanvraag naar de beheerder; een knop indrukken is niet meer nodig. De melding na het aanmaken van een account zegt dit ook. Lukt automatisch versturen niet, dan blijft de knop Toegang aanvragen beschikbaar.
 Technisch: access-requests.js verstuurt bij state 'not-invited' zonder bestaand accessRequests-document automatisch de aanvraag (naam = displayName, 1x per sessie); afgewezen aanvragen worden niet automatisch opnieuw verstuurd. app.js: melding na registratie aangepast, i18n.js: EN/ES-patroon voor die melding. firestore.rules niet gewijzigd (blijft v9.22).
