@@ -1,3 +1,6 @@
+### v9.19
+Versión 9.19: la guía del usuario de la app se ha actualizado por completo en neerlandés, inglés y español. Se describen: inicio de sesión con correo y contraseña, pantalla de bienvenida, pantalla principal, construir frases, niveles y estadísticas, competición semanal, mensajes con el administrador, configuración guardada en tu cuenta, instalación y actualización. Se han quitado los capítulos antiguos sobre las versiones 8.29 y 8.78. La cabecera de la guía está alineada como Acerca de la app (también en el móvil).
+
 ### v9.18
 Versión 9.18: revisión de coherencia. El número de versión en Acerca de la app ahora también es correcto en inglés y español, la línea bajo el título (A1 • ocho categorías • versión) se traduce, las pruebas de nivel A1/A2 usan la versión actual en lugar de 8.56 y los textos de ayuda por categoría también funcionan sin conexión. Además: se eliminaron la página help.html sin uso y la antigua página de administración con Cloud Functions (admin.html, admin.js, carpeta functions), se actualizó README.txt y la app se llama ahora Entrenador de vocabulario español A1/A2 (también al instalar: Spaans A1-A2).
 
