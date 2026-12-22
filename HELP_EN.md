@@ -1,3 +1,6 @@
+### v9.29
+Version 9.29: usage per user (administration). The app keeps track per day of how long someone is online and how many exercises and questions they do. Under Administration → 👥 Users → 📊 Usage per user the administrator sees the totals for today, this week, this month and this year. Only the administrator can read this data. Counting starts with version 9.29.
+
 ### v9.28
 Version 9.28: challenges against the clock. When creating a challenge you can tick ⏱️ Play against the clock (the explanation only appears when it is ticked). While playing, the clock runs visibly above the question, from the first question to the last answer. Whoever answers the most questions correctly wins; with an equal score, whoever is at least 10 seconds faster wins, otherwise it is a draw. The time is shown in the challenge ranking and in the result window.
 

@@ -1,4 +1,4 @@
-// Versie v9.28 – 21 december 2026 (uitdaging op tijd: competitions.timed en results.durationMs; v9.22: toegang aanvragen: accessRequests, beheerder keurt goed of wijst af; v9.21: settings/import; v9.16: beheerder niet in lijst van uitdagers via settings/admin; v9.12: inlogmethode + laatste login per gebruiker; v9.11: eigen berichten; werk ook rulesVersion() bij)
+// Versie v9.29 – 22 december 2026 (gebruik per gebruiker: users/{uid}/usage, alleen leesbaar voor beheerder; v9.28: uitdaging op tijd: competitions.timed en results.durationMs; v9.22: toegang aanvragen: accessRequests, beheerder keurt goed of wijst af; v9.21: settings/import; v9.16: beheerder niet in lijst van uitdagers via settings/admin; v9.12: inlogmethode + laatste login per gebruiker; v9.11: eigen berichten; werk ook rulesVersion() bij)
 rules_version = '2';
 
 service cloud.firestore {
@@ -108,6 +108,31 @@ service cloud.firestore {
         && prefStr(s, 'delay', 10) && prefStr(s, 'never', 10)
         && prefStr(s, 'mode', 40) && prefStr(s, 'level', 40)
         && prefStr(s, 'weekly', 10) && prefStr(s, 'groups', 600);
+    }
+
+    // v9.29: gebruik per dag, users/{uid}/usage/{jaar}
+    // {day, updatedAt, days: {'jjjj-mm-dd': {s, e, q}}}
+    // s = seconden online, e = oefeningen, q = vragen.
+    // Per keer mag alleen de dag in 'day' wijzigen, en alleen omhoog.
+    function usageDay(day) {
+      return timestamp.date(int(day[0:4]), int(day[5:7]), int(day[8:10]));
+    }
+    function usageShape(year) {
+      let d = request.resource.data;
+      let old = resource == null ? {} : resource.data.days;
+      let n = d.days[d.day];
+      let o = old.get(d.day, {'s': 0, 'e': 0, 'q': 0});
+      return d.keys().hasOnly(['day', 'updatedAt', 'days'])
+        && d.updatedAt == request.time
+        && d.day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.day[0:4] == year
+        && usageDay(d.day) <= request.time + duration.value(1, 'd')
+        && usageDay(d.day) >= request.time - duration.value(9, 'd')
+        && d.days.diff(old).affectedKeys().hasOnly([d.day])
+        && n.keys().hasOnly(['s', 'e', 'q'])
+        && n.s is int && n.s >= o.s && n.s <= o.s + 3600 && n.s <= 86400
+        && n.e is int && n.e >= o.e && n.e <= o.e + 50
+        && n.q is int && n.q >= o.q && n.q <= o.q + 1000;
     }
 
     // ==========================================
@@ -274,6 +299,21 @@ service cloud.firestore {
           && self(uid)
           && ((activityId == 'daily' && activityShape())
             || (activityId == 'progress' && progressShape()));
+      }
+
+      // ========================================
+      // GEBRUIK PER DAG (v9.29), alleen beheerder leest
+      // ========================================
+
+      match /usage/{year} {
+
+        allow get: if owner();
+
+        allow list, delete: if false;
+
+        allow create, update: if active()
+          && self(uid)
+          && usageShape(year);
       }
 
       // ========================================
@@ -821,7 +861,7 @@ service cloud.firestore {
     // rulesVersion() moet gelijk zijn aan de versieregel bovenaan.
     // De testpagina leest diagnostics/rules-<versie>: alleen de live
     // versie is toegestaan, zo blijkt of de console-regels actueel zijn.
-    function rulesVersion() { return 'v9.28'; }
+    function rulesVersion() { return 'v9.29'; }
 
     match /diagnostics/{docId} {
       allow get: if owner()
