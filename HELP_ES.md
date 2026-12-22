@@ -1,3 +1,6 @@
+### v9.32
+Versión 9.32: después de iniciar sesión o cambiar de cuenta, la pantalla de bienvenida se queda abierta hasta que pulsas Continuar. Antes podía desaparecer al cabo de un segundo, porque la app cargaba la configuración de la otra cuenta.
+
 ### v9.31
 Versión 9.31: en Número de preguntas ahora eliges 5, 10, 20, 30 o 50; ya no se puede escribir un número propio. En Avance automático eliges Nunca, 1, 3, 5, 10 o 20 segundos. Si tenías otro valor, se aplica la opción más cercana.
 

@@ -1,3 +1,6 @@
+### v9.32
+Versie 9.32: na het inloggen of wisselen van account blijft het welkomstscherm staan tot je op Doorgaan klikt. Eerder kon het na ongeveer een seconde verdwijnen, omdat de app de instellingen van het andere account laadde.
+
 ### v9.31
 Versie 9.31: bij Aantal vragen kies je nu uit 5, 10, 20, 30 of 50; zelf een getal typen kan niet meer. Bij Automatisch doorgaan kies je Nooit, 1, 3, 5, 10 of 20 seconden. Had je een andere waarde, dan geldt de dichtstbijzijnde keuze.
 
