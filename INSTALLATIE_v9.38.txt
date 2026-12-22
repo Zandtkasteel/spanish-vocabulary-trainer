@@ -1,0 +1,27 @@
+Spaanse woordentrainer – versie 9.38
+====================================
+
+- Nieuwe pagina account.html (NL/EN/ES) voor de links in de mails van Firebase:
+  e-mailadres bevestigen en nieuw wachtwoord instellen.
+- Na bevestigen wordt de toegangsaanvraag meteen verstuurd. Op een ander apparaat logt de aanvrager
+  op die pagina één keer in. "Aanvraag verstuurd" staat er pas als dat echt zo is.
+- Beheer: tikken op de melding 🙋 opent nu direct de aanvraag met de knop Goedkeuren
+  (de groep Gebruikers bleef dichtgeklapt).
+- Beheer: bij Goedkeuren staat nu dat de aanvrager automatisch een mail krijgt.
+- Handleiding, Over de app, Help en README bijgewerkt.
+- firestore.rules en apps-script/Code.gs NIET gewijzigd.
+
+Eenmalig instellen (pas als versie 9.38 live staat)
+1. Open https://console.firebase.google.com/project/spanish-vocabulary-trainer/authentication/emails
+2. Kies E-mailadresverificatie en klik op het potlood.
+3. Klik onderaan op "Actie-URL aanpassen" (Customize action URL).
+4. Vul in: https://zandtkasteel.github.io/spanish-vocabulary-trainer/account.html
+5. Klik op Opslaan. De instelling geldt meteen ook voor "Wachtwoord opnieuw instellen".
+Terugdraaien: zelfde plek, zet de standaard-URL terug:
+   https://spanish-vocabulary-trainer.firebaseapp.com/__/auth/action
+
+Controleren
+1. Maak een account met een ander e-mailadres en klik op de link in de mail:
+   de pagina meldt dat de aanvraag is verstuurd.
+2. Keur de aanvraag goed in Beheer > Gebruikers. Binnen ongeveer 5 minuten komt de mail.
+3. Kies in het inlogvenster "Wachtwoord vergeten?" en stel via de link een nieuw wachtwoord in.

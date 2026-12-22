@@ -1,3 +1,6 @@
+### v9.38
+Version 9.38: after clicking the link in the confirmation email you now see the app's own page. It shows that your request has been sent to the administrator and that you will get an email as soon as your registration is approved. If you open the link on another device, you sign in once on that page. You now also set a new password on this page.
+
 ### v9.37
 Version 9.37: when creating a new account with email and password, you now also enter your name. The confirmation email then starts with your name, and the administrator sees your name with your request.
 
