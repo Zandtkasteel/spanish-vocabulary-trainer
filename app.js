@@ -2,7 +2,7 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,sendEmailVerification} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,getDoc,setDoc,updateDoc,collection,getDocs,writeBatch,serverTimestamp,onSnapshot,runTransaction,deleteDoc,increment,deleteField,getCountFromServer,getDocsFromServer} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import {firebaseConfig} from './firebase-config.js';
-import {watchVocabulary,unpack,packRef,packData,wordId,dbUnavailable,dbErrorText,PACKS} from './vocabulary-pack.js?v=9.33';
+import {watchVocabulary,unpack,packRef,packData,wordId,dbUnavailable,dbErrorText,PACKS} from './vocabulary-pack.js?v=9.34';
 // v8.94: altijd Google-accountkeuze tonen, zodat wisselen van account na uitloggen kan
 const googleProvider=()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return p;};
 const $=id=>document.getElementById(id),OWNER='zandtkasteel@gmail.com',CATS=['Woorden','Werkwoorden','Onregelmatige werkwoorden','Vervoegingen regelmatig','Vervoegingen onregelmatig','Getallen','Kloktijden','Jaardagen'];
@@ -316,7 +316,7 @@ $('listenQuestion').onclick=()=>{if(session?.mode==='listening'&&current)speak(c
 $('exerciseMode').onchange=()=>{stop();syncModeChoices();};
 $('start').onclick=()=>{const mode=$('exerciseMode').value;
  // Oefenmodi die een eigen scherm of start hebben: niveautoetsen, dagelijkse uitdaging, fouten oefenen.
- if(mode==='levelTests'){if(session)stop();location.href='./tests.html?v=9.33';return;}
+ if(mode==='levelTests'){if(session)stop();location.href='./tests.html?v=9.34';return;}
  if(mode==='daily'){$('dailyChallenge').click();return;}
  if(mode==='mistakes'){$('practiceMistakes').click();return;}
  if(mode==='conversation'){if(session)stop();window.dispatchEvent(new Event('startSpanishConversation'));return;}start(mode==='exam');};$('stop').onclick=stop;$('filter').onchange=stop;
@@ -458,7 +458,7 @@ $('mailInvite').addEventListener('click',()=>{
 });
  $('copyInvite').onclick=async()=>{try{await navigator.clipboard.writeText($('inviteText').value);adminStatus('Uitnodiging gekopieerd.');}catch(_){$('inviteText').select();}};
 const SHEET_TABS={'Woorden':'Woorden','Werkwoorden':'Regelmatige_Werkwoorden','Onregelmatige werkwoorden':'Onregelmatige_werkwoorden','Vervoegingen regelmatig':'Vervoegingen regelmatig','Vervoegingen onregelmatig':'Vervoegingen onregelmatig','Getallen':'Getallen 0-1000','Kloktijden':'Kloktijden','Jaardagen':'Jaardagen'};
-const SHEET_ID='10X0Gpykod4E8mGQT6sm5VWOETZ1ByA-1Tum0iMX80lE',GOOGLE_CLIENT='545697190025-20smfjvjvge9ccifi7t9na7ieq1n10kn.apps.googleusercontent.com';
+const SHEET_ID='10X0Gpykod4E8mGQT6sm5VWOETZ1ByA-1Tum0iMX80lE',GOOGLE_CLIENT='279078447095-bfoloeo6hh5ahrd44mkbl8cagng5h3br.apps.googleusercontent.com';
 window.SVT_SHEET_CONFIG=Object.freeze({SHEET_ID,GOOGLE_CLIENT,SHEET_TABS,CATS}); // v8.92: voor de testpagina beheer
 // v9.33: woordpakketten (vocabulary-pack.js). Alleen de beheerder schrijft ze.
 async function savePacks(list,cats=CATS){const b=writeBatch(db);for(const cat of cats)b.set(packRef(db,cat),packData(cat,list.filter(w=>w.cat===cat)));await b.commit();}
