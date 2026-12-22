@@ -2,8 +2,8 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,sendEmailVerification,updateProfile} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,getDoc,setDoc,updateDoc,collection,getDocs,writeBatch,serverTimestamp,onSnapshot,runTransaction,deleteDoc,increment,deleteField,getCountFromServer,getDocsFromServer} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import {firebaseConfig} from './firebase-config.js';
-import {deleteUserButton,refreshRequestHistory} from './admin-delete-user.js?v=9.37';
-import {watchVocabulary,unpack,packRef,packData,wordId,dbUnavailable,dbErrorText,PACKS} from './vocabulary-pack.js?v=9.37';
+import {deleteUserButton,refreshRequestHistory} from './admin-delete-user.js?v=9.38';
+import {watchVocabulary,unpack,packRef,packData,wordId,dbUnavailable,dbErrorText,PACKS} from './vocabulary-pack.js?v=9.38';
 // v8.94: altijd Google-accountkeuze tonen, zodat wisselen van account na uitloggen kan
 const googleProvider=()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return p;};
 const $=id=>document.getElementById(id),OWNER='zandtkasteel@gmail.com',CATS=['Woorden','Werkwoorden','Onregelmatige werkwoorden','Vervoegingen regelmatig','Vervoegingen onregelmatig','Getallen','Kloktijden','Jaardagen'];
@@ -98,7 +98,7 @@ const displayUsername=name=>String(name||'');
    en de inlogafhandeling opnieuw doorlopen, zodat de toegangsaanvraag direct verstuurd wordt. */
 let verifyPollTimer=null,verifyPollUntil=0;
 function stopVerifyPoll(){if(verifyPollTimer)clearInterval(verifyPollTimer);verifyPollTimer=null;document.removeEventListener('visibilitychange',checkVerifiedNow);window.removeEventListener('focus',checkVerifiedNow);}
-async function checkVerifiedNow(){const u=auth.currentUser;if(!u||u.emailVerified){stopVerifyPoll();return;}if(Date.now()>verifyPollUntil){stopVerifyPoll();return;}try{await u.reload();const fresh=auth.currentUser;if(fresh&&fresh.emailVerified){stopVerifyPoll();await fresh.getIdToken(true);await handleAuthState(fresh);}}catch(e){console.warn('Controle e-mailbevestiging mislukt:',e.message);}}
+async function checkVerifiedNow(){const u=auth.currentUser;if(!u||!verifyPollTimer){stopVerifyPoll();return;}if(Date.now()>verifyPollUntil){stopVerifyPoll();return;}try{/* v9.38: de bevestigingspagina in een ander tabblad kan dit account al bijgewerkt hebben */if(!u.emailVerified)await u.reload();const fresh=auth.currentUser;if(verifyPollTimer&&fresh&&fresh.emailVerified){stopVerifyPoll();await fresh.getIdToken(true);await handleAuthState(fresh);}}catch(e){console.warn('Controle e-mailbevestiging mislukt:',e.message);}}
 function startVerifyPoll(){stopVerifyPoll();verifyPollUntil=Date.now()+30*60*1000;verifyPollTimer=setInterval(checkVerifiedNow,5000);setTimeout(checkVerifiedNow,0);document.addEventListener('visibilitychange',checkVerifiedNow);window.addEventListener('focus',checkVerifiedNow);}
 const handleAuthState=async u=>{stopVerifyPoll();resetUI();$('quickLogin').hidden=!!(u&&u.emailVerified);window.spaansAuthState=u?(u.emailVerified?'in':'pending'):'out';document.dispatchEvent(new CustomEvent('spaans-auth',{detail:window.spaansAuthState}));void loadSettingsUsername(u);if(!u){$('welcomeGreeting').hidden=true;try{localStorage.removeItem('spaans-welcome-name');}catch(e){}if($('usernameFirstDialog').open)$('usernameFirstDialog').close();}if(!u){status('Log in om te oefenen.');return;}if(!u.emailVerified){setStatusText('account','E-mail: '+u.email);status('Bevestig eerst je e-mailadres via de link in je mailbox.');startVerifyPoll();return;}me=u;setStatusText('account',(u.providerData.some(p=>p.providerId==='google.com')?'Google: ':'E-mail: ')+u.email);try{await verifyAccess(u);void recordLogin(u);if(await loadUserPrefs(u)==='reload')return;restoreUserMode();restoreUserLevel();restoreUserGroups();$('practice').hidden=false;try{localStorage.setItem('spaans-has-account','1');}catch(e){}let owner=u.email.toLowerCase()===OWNER;$('adminBtn').hidden=!owner;$('adminCompetitionReset').hidden=!owner;$('adminSection').hidden=!owner;if(owner)void setDoc(doc(db,'settings','admin'),{uid:u.uid}).catch(e=>console.warn('settings/admin niet opgeslagen:',e.message));listen();initNewFeatures();status('Welkom!');void promptUsernameIfMissing(u);accessTimer=setInterval(async()=>{if(document.hidden)return;/* v9.33: niet op de achtergrond, en een onbereikbare database logt niemand uit */try{await verifyAccess(u);}catch(e){if(e?.code&&e.code!=='permission-denied')return;resetUI();status(e.message);}},60000);}catch(e){allowed=false;status(dbErrorText(e));}};
 onAuthStateChanged(auth,handleAuthState);
@@ -317,7 +317,7 @@ $('listenQuestion').onclick=()=>{if(session?.mode==='listening'&&current)speak(c
 $('exerciseMode').onchange=()=>{stop();syncModeChoices();};
 $('start').onclick=()=>{const mode=$('exerciseMode').value;
  // Oefenmodi die een eigen scherm of start hebben: niveautoetsen, dagelijkse uitdaging, fouten oefenen.
- if(mode==='levelTests'){if(session)stop();location.href='./tests.html?v=9.37';return;}
+ if(mode==='levelTests'){if(session)stop();location.href='./tests.html?v=9.38';return;}
  if(mode==='daily'){$('dailyChallenge').click();return;}
  if(mode==='mistakes'){$('practiceMistakes').click();return;}
  if(mode==='conversation'){if(session)stop();window.dispatchEvent(new Event('startSpanishConversation'));return;}start(mode==='exam');};$('stop').onclick=stop;$('filter').onchange=stop;

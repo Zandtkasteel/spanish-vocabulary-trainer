@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://accounts.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://accounts.google.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#174b79"><meta name="app-version" content="9.38">
+<link href="favicon-64.png?v=9.38" rel="icon" type="image/png"><title>Spaanse woordentrainer A1/A2</title>
+<script>(()=>{let m='system';try{m=localStorage.getItem('spanish-vocabulary-theme')||'system';}catch(e){}document.documentElement.dataset.theme=m==='dark'||(m!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';})();</script>
+<style>
+:root{--page:#eff4f9;--surface:#fff;--ink:#17304c;--muted:#52677e;--border:#cfe0f1;--link:#1768b5;--ok:#e4f5e9;--ok-ink:#14532d;--warn:#fff4d6;--warn-ink:#7a4b00;--err:#b42318;--hint:#eef5fc}
+:root[data-theme="dark"]{color-scheme:dark;--page:#101c2a;--surface:#1c2c3d;--ink:#e9f2fb;--muted:#b6c9dc;--border:#41586e;--link:#9ccbff;--ok:#173d29;--ok-ink:#c9f2d8;--warn:#3d2e0a;--warn-ink:#ffd77a;--err:#ffb0a8;--hint:#24394e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100dvh;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+main{max-width:520px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:#174b79;color:#fff;border-radius:14px;padding:12px;margin:0 0 12px}
+header>img{width:44px;height:44px;border-radius:10px}
+header strong{flex:1 1 120px;font-size:1rem;line-height:1.25}
+.langs{display:flex;gap:2px;margin-left:auto}
+.langs button{width:42px;min-height:44px;border:1px solid transparent;border-radius:9px;background:transparent;padding:6px;cursor:pointer}
+.langs button[aria-pressed="true"]{background:#ffffff2e;border-color:#ffffff80}
+.langs img{display:block;width:28px;height:20px;margin:auto;border-radius:3px;object-fit:cover}
+#card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 18px}
+h1{font-size:1.35rem;line-height:1.3;margin:0 0 12px;overflow-wrap:anywhere}
+p{margin:0 0 12px;overflow-wrap:anywhere}
+.box{border-radius:10px;padding:12px 14px;margin:0 0 12px}
+.box p:last-child{margin:0}
+.ok{background:var(--ok);color:var(--ok-ink)}.warn{background:var(--warn);color:var(--warn-ink)}.hint{background:var(--hint)}
+.small{color:var(--muted);font-size:.92rem}
+label{display:block;font-weight:700;margin:0 0 12px}
+label input:not([type=checkbox]){display:block;width:100%;margin-top:4px;padding:11px;font:inherit;font-weight:400;border:1px solid var(--border);border-radius:9px;background:var(--page);color:var(--ink)}
+label.show{display:flex;align-items:center;gap:10px;font-weight:400;min-height:44px}label.show input{width:22px;height:22px}
+.btn{display:block;width:100%;min-height:48px;padding:12px 16px;border:0;border-radius:10px;background:#16864d;color:#fff;font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;margin:0 0 10px}
+.btn.second{background:transparent;color:var(--link);border:1px solid var(--border)}
+.btn:disabled{opacity:.6;cursor:default}
+.msg{font-weight:700;margin:4px 0 12px}.msg.err{color:var(--err)}.msg:empty{display:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #6fb1f0;outline-offset:2px}
+</style></head><body><main>
+<header><img src="logo-app.png" alt=""><strong id="appName">Spaanse woordentrainer A1/A2</strong>
+<div class="langs" role="group" aria-label="Taal / Language / Idioma"><button type="button" data-lang="nl" aria-label="Nederlands"><img src="flag-nl.svg" alt=""></button><button type="button" data-lang="en" aria-label="English"><img src="flag-en.svg" alt=""></button><button type="button" data-lang="es" aria-label="Español"><img src="flag-es.svg" alt=""></button></div></header>
+<section id="card" aria-live="polite"><p>…</p></section>
+<noscript>JavaScript: aan / on / activado.</noscript>
+</main><script type="module" src="account-action.js?v=9.38"></script></body></html>
