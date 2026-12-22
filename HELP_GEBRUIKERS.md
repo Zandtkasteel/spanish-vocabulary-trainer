@@ -1,3 +1,6 @@
+### v9.36
+Versie 9.36: de beheerder kan een gebruiker, of iemand die alleen toegang heeft aangevraagd, in één keer uit de app verwijderen.
+
 ### v9.35
 Versie 9.35: deel de app in Instellingen is nu alleen zichtbaar voor de beheerder.
 

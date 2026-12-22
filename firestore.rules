@@ -1,4 +1,4 @@
-// Versie v9.33 – 22 december 2026 (vocabularyPacks: woordenlijst in 8 documenten; v9.29: gebruik per gebruiker: users/{uid}/usage, alleen leesbaar voor beheerder; v9.28: uitdaging op tijd: competitions.timed en results.durationMs; v9.22: toegang aanvragen: accessRequests, beheerder keurt goed of wijst af; v9.21: settings/import; v9.16: beheerder niet in lijst van uitdagers via settings/admin; v9.12: inlogmethode + laatste login per gebruiker; v9.11: eigen berichten; werk ook rulesVersion() bij)
+// Versie v9.36 – 22 december 2026 (gebruiker verwijderen door beheerder, nooit het eigen account; v9.33: vocabularyPacks: woordenlijst in 8 documenten; v9.29: gebruik per gebruiker: users/{uid}/usage, alleen leesbaar voor beheerder; v9.28: uitdaging op tijd: competitions.timed en results.durationMs; v9.22: toegang aanvragen: accessRequests, beheerder keurt goed of wijst af; v9.21: settings/import; v9.16: beheerder niet in lijst van uitdagers via settings/admin; v9.12: inlogmethode + laatste login per gebruiker; v9.11: eigen berichten; werk ook rulesVersion() bij)
 rules_version = '2';
 
 service cloud.firestore {
@@ -17,6 +17,12 @@ service cloud.firestore {
       return signed()
         && request.auth.token.email ==
           'zandtkasteel@gmail.com';
+    }
+
+    // v9.36: beheerder wist gegevens van een ander; het eigen account is beschermd.
+    function ownerOfOther(uid) {
+      return owner()
+        && request.auth.uid != uid;
     }
 
     function self(uid) {
@@ -226,7 +232,9 @@ service cloud.firestore {
           )
         );
 
-      allow delete: if owner();
+      // v9.36: het beheerdersaccount kan niet worden verwijderd.
+      allow delete: if ownerOfOther(uid)
+        && resource.data.get('email', '').lower() != 'zandtkasteel@gmail.com';
 
       // ========================================
       // PERSOONLIJKE WOORDRESULTATEN
@@ -258,7 +266,8 @@ service cloud.firestore {
           && request.resource.data.streak
             <= resource.data.streak + 1;
 
-        allow delete: if active() && self(uid);
+        allow delete: if ownerOfOther(uid)
+          || (active() && self(uid));
       }
 
       // ========================================
@@ -271,7 +280,9 @@ service cloud.firestore {
           && self(uid)
           && documentId == 'progress';
 
-        allow list, delete: if false;
+        allow list: if false;
+
+        allow delete: if ownerOfOther(uid);
 
         allow create, update: if active()
           && self(uid)
@@ -293,7 +304,9 @@ service cloud.firestore {
           && self(uid)
           && activityId in ['daily', 'progress'];
 
-        allow list, delete: if false;
+        allow list: if false;
+
+        allow delete: if ownerOfOther(uid);
 
         allow create, update: if active()
           && self(uid)
@@ -309,7 +322,9 @@ service cloud.firestore {
 
         allow get: if owner();
 
-        allow list, delete: if false;
+        allow list: if false;
+
+        allow delete: if ownerOfOther(uid);
 
         allow create, update: if active()
           && self(uid)
@@ -326,7 +341,9 @@ service cloud.firestore {
           && self(uid)
           && prefId == 'app';
 
-        allow list, delete: if false;
+        allow list: if false;
+
+        allow delete: if ownerOfOther(uid);
 
         allow create, update: if active()
           && self(uid)
@@ -361,6 +378,10 @@ service cloud.firestore {
         && getAfter(
           /databases/$(database)/documents/users/$(request.auth.uid)
         ).data.username.lower() == name;
+
+      // v9.36: de beheerder geeft de naam vrij van een gebruiker die wordt verwijderd.
+
+      allow delete: if ownerOfOther(resource.data.uid);
 
       // Eigen oude gebruikersnaam vrijgeven.
 
@@ -879,7 +900,7 @@ service cloud.firestore {
     // rulesVersion() moet gelijk zijn aan de versieregel bovenaan.
     // De testpagina leest diagnostics/rules-<versie>: alleen de live
     // versie is toegestaan, zo blijkt of de console-regels actueel zijn.
-    function rulesVersion() { return 'v9.33'; }
+    function rulesVersion() { return 'v9.36'; }
 
     match /diagnostics/{docId} {
       allow get: if owner()

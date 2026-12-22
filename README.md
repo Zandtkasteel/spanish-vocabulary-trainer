@@ -1,3 +1,7 @@
+## v9.36 - Gebruiker verwijderen in Beheer
+Versie 9.36: de beheerder kan een gebruiker, of iemand die alleen toegang heeft aangevraagd, in één keer uit de app verwijderen.
+Technisch: nieuw admin-delete-user.js (geïmporteerd door app.js en access-requests.js). Wist users/{uid} met scores, activity, levelTests, usage en prefs, plus usernames, weeklyRankings, adminMessages, invites en accessRequests van die gebruiker. Eerst gaat status op 'removed' (geen schrijfacties meer mogelijk), het profiel zelf gaat als laatste weg, zodat een onderbroken poging herhaald kan worden. Uitdagingen (competitions) blijven staan, omdat ze ook bij de tegenstander horen. Het inlogaccount in Firebase Authentication moet in de console worden verwijderd (Spark). firestore.rules v9.36: alleen de beheerder mag dit, nooit bij het eigen account.
+
 ## v9.35 - Deel de app alleen voor de beheerder
 Versie 9.35: deel de app in Instellingen is nu alleen zichtbaar voor de beheerder.
 Technisch: #settingsShareBtn staat standaard op hidden in index.html; updateAdmin in settings-menu-layout.js toont de knop tegelijk met Beheer (volgt #adminBtn uit app.js). firestore.rules niet gewijzigd.

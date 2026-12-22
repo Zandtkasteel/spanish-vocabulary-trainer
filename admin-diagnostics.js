@@ -3,7 +3,7 @@
 // alleen het testdocument diagnostics/selftest wordt geschreven, teruggelezen en weer verwijderd.
 import {getApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {getAuth} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
-import {PACKS,unpack} from './vocabulary-pack.js?v=9.35';
+import {PACKS,unpack} from './vocabulary-pack.js?v=9.36';
 import {getFirestore,doc,collection,query,where,limit,getDocFromServer,getDocsFromServer,getCountFromServer,setDoc,deleteDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
 const OWNER='zandtkasteel@gmail.com',ORIGIN='https://zandtkasteel.github.io',TIMEOUT=12000;
