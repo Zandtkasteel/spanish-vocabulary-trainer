@@ -1,6 +1,6 @@
-## v9.40 - Uitspraak bij uitdagingen
-Versie 9.40: in een uitdaging hoor je na elk antwoord het juiste Spaanse woord. Met 🔊 Herhaal uitspraak luister je nog een keer. Staat Automatische Spaanse uitspraak in Instellingen uit, dan hoor je het woord alleen via die knop.
-Technisch: speak() staat nu in het nieuwe speech.js en wordt gebruikt door app.js en competition.js (ongewijzigd gedrag in app.js). competition.js leest localStorage spaans-auto-speak bij elk antwoord. speech.js staat in CORE van sw.js. firestore.rules niet gewijzigd.
+## v9.40 - Uitspraak bij uitdagingen en niveautoetsen
+Versie 9.40: in een uitdaging hoor je na elk antwoord het juiste Spaanse woord, behalve bij een uitdaging op tijd. In de niveautoetsen A1 en A2 hoor je het antwoord dat je kiest; of het goed is, zie je pas aan het eind. Met 🔊 Herhaal uitspraak luister je nog een keer. Staat Automatische Spaanse uitspraak in Instellingen uit, dan hoor je het woord alleen via die knop.
+Technisch: speak() staat nu in het nieuwe speech.js en wordt gebruikt door app.js en competition.js (ongewijzigd gedrag in app.js). competition.js leest localStorage spaans-auto-speak bij elk antwoord. tests.js haalt de antwoordteksten uit de vraagtekst (optionTexts). competition.js: geen geluid en geen knop als timed=true. tests-data.json: bij A2 vraag 24 ontbrak antwoord c (Cuál), toegevoegd. speech.js staat in CORE van sw.js. firestore.rules niet gewijzigd.
 
 ## v9.39 - Knop Doorgaan naar de eigen pagina
 Versie 9.39: na het klikken op de link in de bevestigingsmail klik je op Doorgaan. Je komt dan op de eigen pagina van de app, die laat zien dat je aanvraag naar de beheerder is verstuurd.

@@ -1,5 +1,5 @@
 ### v9.40
-Versión 9.40: en un desafío oyes ahora la palabra correcta en español después de cada respuesta. Con 🔊 Repetir pronunciación la escuchas otra vez. Si Pronunciación automática en español está desactivada en Configuración, solo la oyes con ese botón.
+Versión 9.40: en un desafío oyes ahora la palabra correcta en español después de cada respuesta, excepto si se juega contrarreloj. En las pruebas de nivel A1 y A2 oyes la respuesta que eliges; solo al final ves si es correcta. Con 🔊 Repetir pronunciación la escuchas otra vez. Si Pronunciación automática en español está desactivada en Configuración, solo la oyes con ese botón.
 
 ### v9.39
 Versión 9.39: después de pulsar el enlace del correo de confirmación, pulsa Continuar. Llegas entonces a la página propia de la app, que te indica que tu solicitud se ha enviado al administrador.

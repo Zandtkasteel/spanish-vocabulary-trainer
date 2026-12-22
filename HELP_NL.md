@@ -1,5 +1,5 @@
 ### v9.40
-Versie 9.40: in een uitdaging hoor je na elk antwoord het juiste Spaanse woord. Met 🔊 Herhaal uitspraak luister je nog een keer. Staat Automatische Spaanse uitspraak in Instellingen uit, dan hoor je het woord alleen via die knop.
+Versie 9.40: in een uitdaging hoor je na elk antwoord het juiste Spaanse woord, behalve bij een uitdaging op tijd. In de niveautoetsen A1 en A2 hoor je het antwoord dat je kiest; of het goed is, zie je pas aan het eind. Met 🔊 Herhaal uitspraak luister je nog een keer. Staat Automatische Spaanse uitspraak in Instellingen uit, dan hoor je het woord alleen via die knop.
 
 ### v9.39
 Versie 9.39: na het klikken op de link in de bevestigingsmail klik je op Doorgaan. Je komt dan op de eigen pagina van de app, die laat zien dat je aanvraag naar de beheerder is verstuurd.
