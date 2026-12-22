@@ -1,3 +1,6 @@
+### v9.31
+Version 9.31: for Number of questions you now choose 5, 10, 20, 30 or 50; typing your own number is no longer possible. For Auto-advance you choose Never, 1, 3, 5, 10 or 20 seconds. If you had another value, the nearest option applies.
+
 ### v9.30
 Version 9.30: challenges are for the participants only: if someone switches accounts or signs out during a challenge, it closes immediately. Another account, including the administrator, cannot continue it.
 
@@ -270,8 +273,8 @@ When auto-advance is enabled, the selected delay starts only after you submit an
 
 ## 5. Settings
 
-- Number of questions: choose 1 to 100 questions per practice session. The A1 exam uses 50 questions.
-- Auto-advance: choose 0 to 10 seconds. At 0, advance manually.
+- Number of questions: choose 5, 10, 20, 30 or 50 questions per practice session. The A1 exam uses 50 questions.
+- Auto-advance: choose Never, 1, 3, 5, 10 or 20 seconds. With Never, you advance manually.
 - Learning level: choose All levels, New, Practising, Beginner, Getting there, Advanced, Almost mastered, Mastered or Review today.
 - Color theme: choose System, Light or Dark.
 - Automatic Spanish pronunciation: enable or disable automatic speech.
@@ -310,7 +313,7 @@ The guide follows the interface language selected in Settings: Dutch, English or
 
 ## 11. Automatic progression
 
-Open Settings → Practice → Automatic progression. Set the delay after answering from 0 to 10 seconds. The countdown starts only after you submit an answer; 0 disables the timer.
+Open Settings → Practice → Automatic progression. Choose Never, 1, 3, 5, 10 or 20 seconds. The countdown starts only after you submit an answer; Never disables the timer.
 
 Select Never advance automatically to control each next question manually. The section summary should then display Never advance automatically, even if a delay value is stored. Press Confirm where required.
 

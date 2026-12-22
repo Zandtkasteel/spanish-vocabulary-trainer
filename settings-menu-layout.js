@@ -69,16 +69,14 @@ window.addEventListener('spanishUsernameUpdated',()=>setTimeout(updateAccount,0)
 let toastTimer=0;
 function showSaved(){if(!toast)return;toast.textContent=T[lang()].saved;toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toast.hidden=true;},1800);}
 
-// ---------- Aantal vragen: keuzeknoppen + eigen getal ----------
+// ---------- Aantal vragen: vaste keuzeknoppen (v9.31: geen eigen getal meer; #limit is een verborgen veld) ----------
 const limit=$('limit');
 function syncLimitChips(){settings.querySelectorAll('[data-chip-target="limit"] .settings-chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===String(limit.value))));}
 if(limit){
  settings.querySelectorAll('[data-chip-target="limit"] .settings-chip').forEach(b=>b.addEventListener('click',()=>{limit.value=b.dataset.value;limit.dispatchEvent(new Event('confirmed-setting',{bubbles:true}));syncLimitChips();showSaved();}));
- limit.addEventListener('change',()=>{limit.dispatchEvent(new Event('confirmed-setting',{bubbles:true}));syncLimitChips();showSaved();});
- limit.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();limit.blur();}});
 }
 
-// ---------- Automatisch doorgaan: Nooit / 1 / 2 / 3 / 5 seconden ----------
+// ---------- Automatisch doorgaan: Nooit / 1 / 3 / 5 / 10 / 20 seconden ----------
 const never=$('disableAutoAdvance'),timed=$('enableTimedAdvance'),delay=$('autoAdvanceSeconds');
 function advanceValue(){return never?.checked||Number(delay?.value)<=0?'never':String(Number(delay?.value));}
 function syncAdvanceChips(){const v=advanceValue();settings.querySelectorAll('[data-chip-target="advance"] .settings-chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===v)));}

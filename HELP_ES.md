@@ -1,3 +1,6 @@
+### v9.31
+Versión 9.31: en Número de preguntas ahora eliges 5, 10, 20, 30 o 50; ya no se puede escribir un número propio. En Avance automático eliges Nunca, 1, 3, 5, 10 o 20 segundos. Si tenías otro valor, se aplica la opción más cercana.
+
 ### v9.30
 Versión 9.30: los desafíos son solo para los participantes: si alguien cambia de cuenta o cierra sesión durante un desafío, este se cierra enseguida. Otra cuenta, incluida la del administrador, no puede continuarlo.
 
@@ -270,8 +273,8 @@ Si el avance automático está activado, el tiempo de espera comienza solo despu
 
 ## 5. Configuración
 
-- Número de preguntas: elige entre 1 y 100 preguntas por sesión. El examen A1 utiliza 50 preguntas.
-- Avance automático: elige entre 0 y 10 segundos. Con 0, avanzas manualmente.
+- Número de preguntas: elige 5, 10, 20, 30 o 50 preguntas por sesión. El examen A1 utiliza 50 preguntas.
+- Avance automático: elige Nunca, 1, 3, 5, 10 o 20 segundos. Con Nunca, avanzas manualmente.
 - Nivel de aprendizaje: elige Todos los niveles, Nuevo, Practicando, Principiante, En camino, Avanzado, Casi dominado, Dominado o Repasar hoy.
 - Tema de color: elige Sistema, Claro u Oscuro.
 - Pronunciación automática en español: activa o desactiva la pronunciación automática.
@@ -310,7 +313,7 @@ La ayuda utiliza el idioma elegido en Configuración: neerlandés, inglés o esp
 
 ## 11. Avance automático
 
-Abre Configuración → Practicar → Avance automático. Ajusta la espera después de responder entre 0 y 10 segundos. El contador empieza después de dar la respuesta; 0 desactiva el temporizador.
+Abre Configuración → Practicar → Avance automático. Elige Nunca, 1, 3, 5, 10 o 20 segundos. El contador empieza después de dar la respuesta; Nunca desactiva el temporizador.
 
 Activa No avanzar nunca automáticamente para pasar manualmente a cada pregunta. El resumen de la sección debe mostrar No avanzar nunca automáticamente aunque haya un tiempo guardado. Pulsa Confirmar cuando corresponda.
 
