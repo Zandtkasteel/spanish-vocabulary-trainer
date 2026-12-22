@@ -1,4 +1,5 @@
 /* Spaanse A1/A2 v9.22: toegang aanvragen en goedkeuren.
+   v9.36: knop Gebruiker verwijderen bij een openstaande aanvraag (admin-delete-user.js).
    v9.26: na de eerste toegang (registratie) op telefoon/tablet in de browser een kaart "installeer de app".
    v9.25: leest ook window.spaansAccessState (event gemist bij trage module-lading).
    v9.23: bij de eerste login zonder uitnodiging (nieuw account) wordt de aanvraag automatisch verstuurd.
@@ -11,6 +12,7 @@
 import {getApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {getFirestore,collection,doc,getDoc,setDoc,query,where,onSnapshot,writeBatch,serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+import {deleteUserButton} from './admin-delete-user.js?v=9.36';
 
 const db=getFirestore(getApp()),auth=getAuth(getApp());
 const OWNER='zandtkasteel@gmail.com';
@@ -190,7 +192,7 @@ function renderAdmin(){
   row.append(el('small',{textContent:t('requested')+': '+fmt(r.requestedAt)}));
   const ok=el('button',{type:'button',className:'access-approve',textContent:t('approve')});ok.addEventListener('click',()=>decide(r,true));
   const no=el('button',{type:'button',className:'access-reject',textContent:t('reject')});no.addEventListener('click',()=>decide(r,false));
-  row.append(el('div',{className:'access-actions'},ok,no));
+  row.append(el('div',{className:'access-actions'},ok,no,deleteUserButton(r)));
   kids.push(row);
  }
  adminPanel.replaceChildren(...kids);

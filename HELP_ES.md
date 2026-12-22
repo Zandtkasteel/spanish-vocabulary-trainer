@@ -1,3 +1,6 @@
+### v9.36
+Versión 9.36: el administrador puede eliminar de la app de una sola vez a un usuario o a alguien que solo ha solicitado acceso.
+
 ### v9.35
 Versión 9.35: compartir la app en Configuración ahora solo es visible para el administrador.
 

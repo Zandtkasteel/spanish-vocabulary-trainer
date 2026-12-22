@@ -1,3 +1,6 @@
+### v9.36
+Version 9.36: the administrator can remove a user, or someone who only requested access, from the app in one go.
+
 ### v9.35
 Version 9.35: share the app in Settings is now visible to the administrator only.
 
