@@ -1,0 +1,17 @@
+Spaanse woordentrainer – versie 9.36
+====================================
+
+- Beheer > Gebruikers: knop Gebruiker verwijderen bij elke gebruiker, bij openstaande en eerdere
+  aanvragen, en bij uitnodigingen zonder profiel. Niet bij de beheerder zelf.
+- Gewist worden: profiel, gebruikersnaam, voortgang, statistieken, instellingen, punten in de
+  weekcompetitie, berichten aan de beheerder, uitnodiging en toegangsaanvraag.
+- Uitdagingen blijven bestaan (horen ook bij de tegenstander).
+- Het inlogaccount verwijder je daarna zelf in Firebase > Authentication > Users. Het venster
+  geeft de link en het e-mailadres. Doe je dat niet, dan kan de persoon nog inloggen en wordt er
+  automatisch een nieuwe toegangsaanvraag verstuurd.
+- firestore.rules WEL gewijzigd (v9.36). De GitHub-actie publiceert ze bij de push naar main.
+
+Controleren
+1. Testpagina beheer: de regelversie is v9.36.
+2. Maak een testaccount met een eigen tweede adres, keur het goed en verwijder het in Beheer.
+3. Het adres staat niet meer bij Gebruikers, Uitnodigingen of Eerdere aanvragen.
