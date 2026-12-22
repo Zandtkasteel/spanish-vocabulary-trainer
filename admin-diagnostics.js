@@ -3,7 +3,7 @@
 // alleen het testdocument diagnostics/selftest wordt geschreven, teruggelezen en weer verwijderd.
 import {getApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {getAuth} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
-import {PACKS,unpack} from './vocabulary-pack.js?v=9.33';
+import {PACKS,unpack} from './vocabulary-pack.js?v=9.34';
 import {getFirestore,doc,collection,query,where,limit,getDocFromServer,getDocsFromServer,getCountFromServer,setDoc,deleteDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
 const OWNER='zandtkasteel@gmail.com',ORIGIN='https://zandtkasteel.github.io',TIMEOUT=12000;
@@ -162,11 +162,11 @@ function testSheets(){
  const list=$('diagSheetsResults'),cfg=window.SVT_SHEET_CONFIG;list.innerHTML='';
  const add=r=>renderRow(list,r);
  if(!cfg||!window.google?.accounts?.oauth2){add({name:'Google Sheets',state:'fail',detail:'Google-login of importinstellingen niet geladen.',fix:'Vernieuw de pagina.'});return;}
- if(location.origin!==ORIGIN)add({name:'Let op',state:'warn',detail:'Dit adres staat mogelijk niet als origin bij de OAuth-client (Google Cloud-project HAgoogle).'});
+ if(location.origin!==ORIGIN)add({name:'Let op',state:'warn',detail:'Dit adres staat mogelijk niet als origin bij de OAuth-client "Woordenimport" (Google Cloud-project spanish-vocabulary-trainer).'});
  google.accounts.oauth2.initTokenClient({client_id:cfg.GOOGLE_CLIENT,scope:'https://www.googleapis.com/auth/spreadsheets.readonly',
   error_callback:e=>add({name:'Google-venster',state:'fail',detail:e?.type||'Venster gesloten of geblokkeerd.',fix:'Sta pop-ups toe voor deze site en probeer opnieuw.'}),
   callback:async r=>{
-   if(r.error){add({name:'Toestemming Google',state:'fail',detail:r.error,fix:'Controleer in Google Cloud (HAgoogle) dat de OAuth-client origin '+ORIGIN+' heeft.'});return;}
+   if(r.error){add({name:'Toestemming Google',state:'fail',detail:r.error,fix:'Controleer in Google Cloud (project spanish-vocabulary-trainer) dat de OAuth-client "Woordenimport" origin '+ORIGIN+' heeft.'});return;}
    add({name:'Toestemming Google',state:'ok',detail:'Leestoegang tot Google Sheets gekregen (alleen lezen).'});
    const H={headers:{Authorization:'Bearer '+r.access_token}};
    try{

@@ -1,3 +1,6 @@
+### v9.34
+Versie 9.34: woorden importeren uit Google Sheets loopt nu via het Google-project van de app zelf. Alleen de beheerder merkt dit: Google vraagt bij de eerste import één keer opnieuw om toestemming.
+
 ### v9.33
 Versie 9.33: de app gebruikt veel minder van de gratis database: de woordenlijst wordt in één keer geladen in plaats van woord voor woord. Daardoor wordt de daglimiet niet meer zo snel bereikt en start de app sneller op een nieuw apparaat. Is de database toch even niet bereikbaar, dan krijg je een duidelijke melding.
 

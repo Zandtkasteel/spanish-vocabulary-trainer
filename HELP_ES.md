@@ -1,3 +1,6 @@
+### v9.34
+Versión 9.34: la importación de palabras desde Google Sheets ahora funciona con el proyecto de Google de la propia app. Solo lo nota el administrador: Google vuelve a pedir permiso una vez en la primera importación.
+
 ### v9.33
 Versión 9.33: la app usa mucho menos la base de datos gratuita: la lista de palabras se carga de una vez en lugar de palabra por palabra. Así ya no se alcanza tan pronto el límite diario y la app se inicia más rápido en un dispositivo nuevo. Si la base de datos no está disponible por un momento, ahora recibes un mensaje claro.
 

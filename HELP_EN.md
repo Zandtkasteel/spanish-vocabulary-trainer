@@ -1,3 +1,6 @@
+### v9.34
+Version 9.34: importing words from Google Sheets now runs through the app's own Google project. Only the administrator notices this: Google asks for permission once more at the first import.
+
 ### v9.33
 Version 9.33: the app uses much less of the free database: the word list is loaded in one go instead of word by word. The daily limit is no longer reached so quickly, and the app starts faster on a new device. If the database cannot be reached for a moment, you now get a clear message.
 

@@ -1,0 +1,12 @@
+Spaanse woordentrainer – versie 9.34
+====================================
+
+- Woorden importeren uit Google Sheets loopt via Google Cloud-project spanish-vocabulary-trainer (van zandtkasteel@gmail.com) in plaats van HAgoogle.
+- Testpagina beheer, Over de app, Help en README bijgewerkt.
+- firestore.rules NIET gewijzigd (blijft v9.33).
+
+Wat moet je zelf doen?
+1. Werk de app bij naar 9.34 en log in als beheerder (zandtkasteel@gmail.com).
+2. Open Instellingen > Beheer > Testpagina beheer en klik op "Test Google Sheets-toegang". Kies zandtkasteel@gmail.com en geef toestemming. Alle regels moeten groen zijn.
+3. Klik daarna op "Importeer woorden uit Google Sheets".
+4. Laat de oude client in HAgoogle staan tot stap 2 en 3 gelukt zijn.
