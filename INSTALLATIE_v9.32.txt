@@ -1,0 +1,11 @@
+Spaanse woordentrainer – versie 9.32
+====================================
+
+- Hersteld: na inloggen of wisselen van account blijft het welkomstscherm staan tot je op Doorgaan klikt.
+- Oorzaak: de app herlaadt één keer als de instellingen van het andere account (taal, thema, aantal vragen) afwijken; het welkomstscherm kwam daarna niet terug.
+- Over de app, Help en README bijgewerkt (NL/EN/ES).
+- firestore.rules NIET gewijzigd (blijft v9.29).
+
+Wat moet je zelf doen?
+1. Werk de app bij naar 9.32.
+2. Log uit en log in met een account met een andere taal of ander thema: het welkomstscherm moet blijven staan tot je op Doorgaan klikt.

@@ -1,3 +1,6 @@
+### v9.32
+Version 9.32: after signing in or switching accounts, the welcome screen stays open until you click Continue. Before, it could disappear after about a second because the app was loading the other account's settings.
+
 ### v9.31
 Version 9.31: for Number of questions you now choose 5, 10, 20, 30 or 50; typing your own number is no longer possible. For Auto-advance you choose Never, 1, 3, 5, 10 or 20 seconds. If you had another value, the nearest option applies.
 

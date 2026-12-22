@@ -8,6 +8,10 @@ const SEEN_KEY='spaans-welcome-seen-v909';
 const NAME_KEY='spaans-welcome-name';
 const WEATHER_KEY='spaans-welcome-weather';
 const WEATHER_MAX_AGE=30*60*1000;
+// v9.32: app.js herlaadt de pagina soms direct na het inloggen (instellingen van het nieuwe account).
+// Met deze markering komt het welkomstscherm na die herlaadactie terug, zonder de openingsanimatie opnieuw.
+const RESUME_KEY='spaans-welcome-resume';
+let resumeSplash=false;try{resumeSplash=sessionStorage.getItem(RESUME_KEY)==='1';sessionStorage.removeItem(RESUME_KEY);}catch(e){}
 let seenThisSession=false;try{seenThisSession=!!sessionStorage.getItem(SEEN_KEY);sessionStorage.setItem(SEEN_KEY,'1');}catch(e){}
 
 let lang='nl';try{lang=localStorage.getItem('spaans-a1-ui-language')||'nl';}catch(e){}
@@ -77,6 +81,7 @@ const css=`#welcomeSplash{position:fixed;inset:0;z-index:100000;display:flex;ali
 #welcomeSplash .ws-continue{margin:22px 0 4px;min-width:220px;min-height:52px;padding:12px 32px;border:0;border-radius:14px;cursor:pointer;font:inherit;font-size:1.15rem;font-weight:800;color:#5a1a00;background:linear-gradient(135deg,#ffd84d,#ffb300);box-shadow:0 8px 22px #0006;animation:wsUp .6s ease 1.3s both}
 #welcomeSplash .ws-continue:hover{filter:brightness(1.07)}
 #welcomeSplash .ws-continue:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#welcomeSplash.ws-resume .ws-inner *{animation-delay:-5s!important}
 @keyframes wsSpin{to{transform:rotate(360deg)}}
 @keyframes wsRingIn{from{opacity:0;transform:scale(.4)}to{opacity:1}}
 @keyframes wsDrop{0%{opacity:0;transform:translateY(-60vh) rotate(-25deg) scale(.6)}60%{opacity:1}100%{opacity:1;transform:none}}
@@ -132,7 +137,7 @@ function build(){
  closed=false;
  if(!document.getElementById('welcome-splash-v909')){const style=el('style');style.id='welcome-splash-v909';style.textContent=css;document.head.appendChild(style);
   document.addEventListener('keydown',e=>{if(!closed&&e.key==='Escape')close();});}
- splash=el('div');splash.id='welcomeSplash';splash.setAttribute('role','dialog');splash.setAttribute('aria-live','polite');splash.setAttribute('aria-label',T.welcome);
+ splash=el('div');splash.id='welcomeSplash';if(resumeSplash){splash.className='ws-resume';resumeSplash=false;}splash.setAttribute('role','dialog');splash.setAttribute('aria-live','polite');splash.setAttribute('aria-label',T.welcome);
  const inner=el('div','ws-inner');
  const wrap=el('div','ws-logo-wrap');wrap.appendChild(el('div','ws-ring'));
  const logo=el('div','ws-logo');const img=el('img');img.src='logo-app.png?v=9.09';img.alt='';logo.appendChild(img);wrap.appendChild(logo);
@@ -162,5 +167,7 @@ function build(){
 window.addEventListener('spanishWelcomeName',e=>{const n=String(e.detail?.name||'').trim();if(titleEl&&!closed&&n)setTitle(n);});
 // v9.15: ook na elke login (Google of e-mail) tonen; app.js roept dit aan.
 window.showWelcomeSplash=()=>{if(document.body)build();else document.addEventListener('DOMContentLoaded',build,{once:true});};
-if(!seenThisSession)window.showWelcomeSplash();
+// v9.32: app.js roept dit aan vlak voor een herlaadactie; loginBusy = inloggen loopt, scherm moet nog openen.
+window.keepWelcomeSplashAfterReload=loginBusy=>{const open=!!splash&&!closed;if(!open&&!loginBusy)return;try{sessionStorage.setItem(RESUME_KEY,'1');}catch(e){}};
+if(!seenThisSession||resumeSplash)window.showWelcomeSplash();
 })();
