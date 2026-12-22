@@ -1,3 +1,6 @@
+### v9.37
+Versie 9.37: bij een nieuw account met e-mail en wachtwoord vul je nu ook je naam in. De bevestigingsmail begint dan met je naam, en de beheerder ziet je naam bij je aanvraag.
+
 ### v9.35
 Versie 9.35: deel de app in Instellingen is nu alleen zichtbaar voor de beheerder.
 

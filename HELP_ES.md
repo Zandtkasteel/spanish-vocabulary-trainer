@@ -1,3 +1,6 @@
+### v9.37
+Versión 9.37: al crear una cuenta nueva con correo y contraseña, ahora también escribes tu nombre. El correo de confirmación empieza entonces con tu nombre y el administrador lo ve en tu solicitud.
+
 ### v9.35
 Versión 9.35: compartir la app en Configuración ahora solo es visible para el administrador.
 

@@ -1,3 +1,7 @@
+## v9.37 - Naam bij een nieuw account
+Versie 9.37: bij een nieuw account met e-mail en wachtwoord vul je nu ook je naam in. De bevestigingsmail begint dan met je naam, en de beheerder ziet je naam bij je aanvraag.
+Technisch: veld #loginName (alleen bij Nieuw account) in #loginDialog; app.js zet de naam met updateProfile als weergavenaam voordat sendEmailVerification wordt aangeroepen, zodat Firebase %DISPLAY_NAME% kan invullen. Mislukt het opslaan van de naam, dan gaat de mail toch weg, zonder naam. access-requests.js en het Apps Script gebruikten de weergavenaam al. firestore.rules niet gewijzigd.
+
 ## v9.35 - Deel de app alleen voor de beheerder
 Versie 9.35: deel de app in Instellingen is nu alleen zichtbaar voor de beheerder.
 Technisch: #settingsShareBtn staat standaard op hidden in index.html; updateAdmin in settings-menu-layout.js toont de knop tegelijk met Beheer (volgt #adminBtn uit app.js). firestore.rules niet gewijzigd.
