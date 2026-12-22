@@ -1,3 +1,6 @@
+### v9.35
+Version 9.35: share the app in Settings is now visible to the administrator only.
+
 ### v9.34
 Version 9.34: importing words from Google Sheets now runs through the app's own Google project. Only the administrator notices this: Google asks for permission once more at the first import.
 

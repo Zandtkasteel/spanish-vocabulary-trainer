@@ -1,3 +1,6 @@
+### v9.35
+Versión 9.35: compartir la app en Configuración ahora solo es visible para el administrador.
+
 ### v9.34
 Versión 9.34: la importación de palabras desde Google Sheets ahora funciona con el proyecto de Google de la propia app. Solo lo nota el administrador: Google vuelve a pedir permiso una vez en la primera importación.
 

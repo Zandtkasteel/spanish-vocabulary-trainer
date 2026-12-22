@@ -1,0 +1,10 @@
+Spaanse woordentrainer – versie 9.35
+====================================
+
+- Deel de app (Instellingen > Hulp en contact) is alleen nog zichtbaar voor de beheerder.
+- Gebruikershandleiding (NL/EN/ES), Over de app, Help en README bijgewerkt.
+- firestore.rules NIET gewijzigd (blijft v9.33).
+
+Controleren
+1. Log in als gewone gebruiker: Instellingen > Hulp en contact toont geen Deel de app.
+2. Log in als beheerder (zandtkasteel@gmail.com): Deel de app staat er wel en werkt.
