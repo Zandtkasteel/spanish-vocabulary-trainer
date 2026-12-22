@@ -1,5 +1,5 @@
 /**
- * Spaanse woordentrainer A1/A2 – mail bij toegangsaanvragen (v9.26: installatietip in goedkeuringsmail)
+ * Spaanse woordentrainer A1/A2 – mail bij toegangsaanvragen (v9.33: minder leesacties, rustig bij daglimiet)
  *
  * Draait in Google Apps Script onder het Google-account dat eigenaar is van het
  * Firebase-project "spanish-vocabulary-trainer". Gratis (Spark blijft), geen Cloud Functions,
@@ -84,23 +84,25 @@ function checkAccessRequests() {
       sent.push('nieuw: ' + r.email);
     });
 
-    if (CONFIG.MAIL_ON_APPROVE) queryRequests_('approved').forEach(r => {
-      const k = key_('approved', r);
+    // v9.33: alleen beslissingen sinds de vorige geslaagde controle (met een uur overlap) in plaats van
+    // elke keer alle oude goedkeuringen. Dubbele mails worden voorkomen door de Script-eigenschappen.
+    const started = Date.now();
+    const last = Number(props.getProperty('lastCheck')) || started - 30 * 24 * 3600 * 1000;
+    queryDecidedSince_(new Date(last - 3600 * 1000)).forEach(r => {
+      if (r.status === 'approved' ? !CONFIG.MAIL_ON_APPROVE : !(r.status === 'rejected' && CONFIG.MAIL_ON_REJECT)) return;
+      const k = key_(r.status, r);
       if (props.getProperty(k)) return;
-      mailRequester_(r, 'approved');
+      mailRequester_(r, r.status);
       props.setProperty(k, new Date().toISOString());
-      sent.push('goedgekeurd: ' + r.email);
+      sent.push((r.status === 'approved' ? 'goedgekeurd: ' : 'afgewezen: ') + r.email);
     });
-
-    if (CONFIG.MAIL_ON_REJECT) queryRequests_('rejected').forEach(r => {
-      const k = key_('rejected', r);
-      if (props.getProperty(k)) return;
-      mailRequester_(r, 'rejected');
-      props.setProperty(k, new Date().toISOString());
-      sent.push('afgewezen: ' + r.email);
-    });
+    props.setProperty('lastCheck', String(started));
 
     if (sent.length) Logger.log(sent.join('\n'));
+  } catch (e) {
+    // Daglimiet van Firestore bereikt: geen foutmelding, de volgende controle haalt alles in.
+    if (e.quota) Logger.log('Daglimiet van Firestore bereikt; er gaat niets verloren, later opnieuw.');
+    else throw e;
   } finally {
     lock.releaseLock();
   }
@@ -109,15 +111,18 @@ function checkAccessRequests() {
 /* ---------------- Firestore (REST, met de rechten van dit Google-account) ---------------- */
 
 function queryRequests_(status) {
+  return runQuery_({ fieldFilter: { field: { fieldPath: 'status' }, op: 'EQUAL', value: { stringValue: status } } });
+}
+
+/** Aanvragen waarover sinds dit moment is beslist (goedgekeurd of afgewezen), oudste eerst. */
+function queryDecidedSince_(date) {
+  return runQuery_({ fieldFilter: { field: { fieldPath: 'decidedAt' }, op: 'GREATER_THAN_OR_EQUAL', value: { timestampValue: date.toISOString() } } });
+}
+
+function runQuery_(where) {
   const url = 'https://firestore.googleapis.com/v1/projects/' + CONFIG.PROJECT_ID +
     '/databases/(default)/documents:runQuery';
-  const body = {
-    structuredQuery: {
-      from: [{ collectionId: 'accessRequests' }],
-      where: { fieldFilter: { field: { fieldPath: 'status' }, op: 'EQUAL', value: { stringValue: status } } },
-      limit: 50
-    }
-  };
+  const body = { structuredQuery: { from: [{ collectionId: 'accessRequests' }], where: where, limit: 50 } };
   const res = UrlFetchApp.fetch(url, {
     method: 'post',
     contentType: 'application/json',
@@ -129,7 +134,9 @@ function queryRequests_(status) {
     muteHttpExceptions: true
   });
   if (res.getResponseCode() !== 200) {
-    throw new Error('Firestore gaf ' + res.getResponseCode() + ': ' + res.getContentText().slice(0, 500));
+    const err = new Error('Firestore gaf ' + res.getResponseCode() + ': ' + res.getContentText().slice(0, 500));
+    err.quota = res.getResponseCode() === 429;
+    throw err;
   }
   return JSON.parse(res.getContentText())
     .filter(x => x.document)
@@ -142,6 +149,7 @@ function parseRequest_(doc) {
   const t = name => (f[name] && f[name].timestampValue) || '';
   return {
     id: doc.name.split('/').pop(),
+    status: s('status'),
     email: s('email') || doc.name.split('/').pop(),
     name: s('name'),
     note: s('note'),

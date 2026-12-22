@@ -3,6 +3,7 @@
 // alleen het testdocument diagnostics/selftest wordt geschreven, teruggelezen en weer verwijderd.
 import {getApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {getAuth} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import {PACKS,unpack} from './vocabulary-pack.js?v=9.33';
 import {getFirestore,doc,collection,query,where,limit,getDocFromServer,getDocsFromServer,getCountFromServer,setDoc,deleteDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
 const OWNER='zandtkasteel@gmail.com',ORIGIN='https://zandtkasteel.github.io',TIMEOUT=12000;
@@ -106,6 +107,13 @@ async function runAll(){
   const parts=[];let total=0,empty=[];
   for(const cat of cats){const c=(await getCountFromServer(query(collection(db,'vocabulary'),where('cat','==',cat)))).data().count;counts[cat]=c;total+=c;parts.push(cat+': '+c);if(!c)empty.push(cat);}
   return {state:empty.length?'warn':'ok',detail:total+' in totaal. '+parts.join(' · '),fix:'Lege categorie ('+empty.join(', ')+'): importeer opnieuw uit Google Sheets.'};
+ });
+
+ // 5b. v9.33: woordpakketten (snel laden) moeten gelijk lopen met de losse woorden
+ await runCheck(list,results,'Woordpakketten (snel laden)',async()=>{
+  const words=unpack((await getDocsFromServer(collection(db,PACKS))).docs),total=Object.values(counts).reduce((a,b)=>a+b,0);
+  if(!words)return {state:'warn',detail:'Nog niet (volledig) aangemaakt; de app leest nu elk woord apart en dat kost veel leesacties.',fix:'Open de app als beheerder en wacht een halve minuut, of importeer de woorden opnieuw.'};
+  return {state:words.length===total?'ok':'warn',detail:words.length+' woorden in 8 pakketten, '+total+' losse woorden.',fix:'Importeer de woorden opnieuw uit Google Sheets.'};
  });
 
  // 6. Schrijftest op een apart testdocument

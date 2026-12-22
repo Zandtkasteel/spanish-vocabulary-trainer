@@ -1,3 +1,6 @@
+### v9.33
+Versión 9.33: la app usa mucho menos la base de datos gratuita: la lista de palabras se carga de una vez en lugar de palabra por palabra. Así ya no se alcanza tan pronto el límite diario y la app se inicia más rápido en un dispositivo nuevo. Si la base de datos no está disponible por un momento, ahora recibes un mensaje claro.
+
 ### v9.32
 Versión 9.32: después de iniciar sesión o cambiar de cuenta, la pantalla de bienvenida se queda abierta hasta que pulsas Continuar. Antes podía desaparecer al cabo de un segundo, porque la app cargaba la configuración de la otra cuenta.
 

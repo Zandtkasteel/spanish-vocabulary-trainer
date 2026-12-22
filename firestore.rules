@@ -1,4 +1,4 @@
-// Versie v9.29 – 22 december 2026 (gebruik per gebruiker: users/{uid}/usage, alleen leesbaar voor beheerder; v9.28: uitdaging op tijd: competitions.timed en results.durationMs; v9.22: toegang aanvragen: accessRequests, beheerder keurt goed of wijst af; v9.21: settings/import; v9.16: beheerder niet in lijst van uitdagers via settings/admin; v9.12: inlogmethode + laatste login per gebruiker; v9.11: eigen berichten; werk ook rulesVersion() bij)
+// Versie v9.33 – 22 december 2026 (vocabularyPacks: woordenlijst in 8 documenten; v9.29: gebruik per gebruiker: users/{uid}/usage, alleen leesbaar voor beheerder; v9.28: uitdaging op tijd: competitions.timed en results.durationMs; v9.22: toegang aanvragen: accessRequests, beheerder keurt goed of wijst af; v9.21: settings/import; v9.16: beheerder niet in lijst van uitdagers via settings/admin; v9.12: inlogmethode + laatste login per gebruiker; v9.11: eigen berichten; werk ook rulesVersion() bij)
 rules_version = '2';
 
 service cloud.firestore {
@@ -529,6 +529,24 @@ service cloud.firestore {
       allow create, update, delete: if owner();
     }
 
+    // v9.33: dezelfde woorden in 8 pakketten (één per categorie), zodat
+    // laden 8 leesacties kost in plaats van één per woord.
+    match /vocabularyPacks/{packId} {
+
+      allow read: if active();
+
+      allow create, update: if owner()
+        && packId.matches('^[1-8]$')
+        && request.resource.data.keys().hasOnly(['cat', 'count', 'words', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['cat', 'count', 'words', 'updatedAt'])
+        && request.resource.data.cat is string
+        && request.resource.data.count is int
+        && request.resource.data.words is string
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if owner();
+    }
+
     // ==========================================
     // SPAANSE UITDAGINGEN
     // ==========================================
@@ -861,7 +879,7 @@ service cloud.firestore {
     // rulesVersion() moet gelijk zijn aan de versieregel bovenaan.
     // De testpagina leest diagnostics/rules-<versie>: alleen de live
     // versie is toegestaan, zo blijkt of de console-regels actueel zijn.
-    function rulesVersion() { return 'v9.29'; }
+    function rulesVersion() { return 'v9.33'; }
 
     match /diagnostics/{docId} {
       allow get: if owner()
