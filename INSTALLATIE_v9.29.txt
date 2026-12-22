@@ -1,0 +1,17 @@
+Spaanse woordentrainer – versie 9.29
+====================================
+
+- Beheer > Gebruikers: nieuw onderdeel "📊 Gebruik per gebruiker" (alleen voor de beheerder):
+  * keuze Vandaag / Deze week / Deze maand / Dit jaar;
+  * per gebruiker: online tijd, afgeronde oefeningen en beantwoorde vragen, met een totaalregel.
+- Nieuwe bestanden: usage-tracker.js (telt) en admin-usage.js (overzicht).
+- Handleiding hoofdstuk 12, adminhandleiding, Help en README bijgewerkt (NL/EN/ES).
+- firestore.rules GEWIJZIGD naar v9.29 (users/{uid}/usage). De GitHub-actie publiceert ze automatisch na de merge.
+
+Wat moet je zelf doen?
+1. Na de merge: controleer of de actie "Firestore-regels publiceren" groen is (of Beheer > 🩺 Testpagina: regels v9.29).
+2. Werk de app bij, maak een oefening af en open Beheer > Gebruikers > 📊 Gebruik per gebruiker.
+
+Let op:
+- De telling begint bij versie 9.29; eerdere online tijd is nooit bewaard. Gebruikers tellen pas mee nadat hun app is bijgewerkt.
+- Er wordt in de browser geteld (Spark-abonnement, geen Cloud Functions); een handige gebruiker kan zijn eigen cijfers in theorie ophogen.
