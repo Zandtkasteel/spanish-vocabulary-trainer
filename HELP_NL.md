@@ -1,6 +1,3 @@
-### v9.29
-Versie 9.29: gebruik per gebruiker (beheer). De app houdt per dag bij hoe lang iemand online is en hoeveel oefeningen en vragen zijn gedaan. De beheerder ziet bij Beheer → 👥 Gebruikers → 📊 Gebruik per gebruiker de totalen van vandaag, deze week, deze maand en dit jaar. Alleen de beheerder kan deze gegevens lezen. De telling begint bij versie 9.29.
-
 ### v9.28
 Versie 9.28: uitdagingen op tijd. Bij het maken van een uitdaging kun je ⏱️ Op tijd spelen aanvinken (de uitleg verschijnt alleen als het vinkje aan staat). Tijdens het spelen loopt de klok zichtbaar mee boven de vraag, van de eerste vraag tot het laatste antwoord. Wie de meeste vragen goed heeft, wint; bij een gelijke score wint wie minstens 10 seconden sneller is, anders is het gelijkspel. De tijd staat bij de ranglijst van de uitdaging en in het resultaatvenster.
 

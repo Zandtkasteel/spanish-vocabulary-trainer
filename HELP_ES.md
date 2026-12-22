@@ -1,6 +1,3 @@
-### v9.29
-Versión 9.29: uso por usuario (administración). La app registra por día cuánto tiempo está alguien en línea y cuántos ejercicios y preguntas hace. En Administración → 👥 Usuarios → 📊 Uso por usuario el administrador ve los totales de hoy, esta semana, este mes y este año. Solo el administrador puede leer estos datos. El recuento empieza con la versión 9.29.
-
 ### v9.28
 Versión 9.28: desafíos contrarreloj. Al crear un desafío puedes marcar ⏱️ Jugar contrarreloj (la explicación solo aparece si está marcado). Mientras juegas, el reloj corre de forma visible encima de la pregunta, desde la primera pregunta hasta la última respuesta. Gana quien acierte más preguntas; con la misma puntuación gana quien sea al menos 10 segundos más rápido; si no, es un empate. El tiempo aparece en la clasificación del desafío y en la ventana de resultados.
 
