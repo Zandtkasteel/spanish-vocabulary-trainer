@@ -1,3 +1,6 @@
+### v9.33
+Version 9.33: the app uses much less of the free database: the word list is loaded in one go instead of word by word. The daily limit is no longer reached so quickly, and the app starts faster on a new device. If the database cannot be reached for a moment, you now get a clear message.
+
 ### v9.32
 Version 9.32: after signing in or switching accounts, the welcome screen stays open until you click Continue. Before, it could disappear after about a second because the app was loading the other account's settings.
 

@@ -1,3 +1,6 @@
+### v9.33
+Versie 9.33: de app gebruikt veel minder van de gratis database: de woordenlijst wordt in één keer geladen in plaats van woord voor woord. Daardoor wordt de daglimiet niet meer zo snel bereikt en start de app sneller op een nieuw apparaat. Is de database toch even niet bereikbaar, dan krijg je een duidelijke melding.
+
 ### v9.32
 Versie 9.32: na het inloggen of wisselen van account blijft het welkomstscherm staan tot je op Doorgaan klikt. Eerder kon het na ongeveer een seconde verdwijnen, omdat de app de instellingen van het andere account laadde.
 

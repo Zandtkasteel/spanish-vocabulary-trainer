@@ -1,0 +1,13 @@
+Spaanse woordentrainer – versie 9.33
+====================================
+
+- De woordenlijst wordt geladen uit 8 documenten in plaats van bijna 4.000. Daardoor blijft Firestore ruim onder de gratis daglimiet (Spark).
+- Woorden importeren schrijft alleen nog wat gewijzigd is.
+- Duidelijke melding als de database niet bereikbaar is (NL/EN/ES).
+- firestore.rules GEWIJZIGD naar v9.33 (publiceert automatisch via GitHub).
+- apps-script/Code.gs gewijzigd (mail bij toegangsaanvragen).
+
+Wat moet je zelf doen?
+1. Werk de app bij naar 9.33 en open hem één keer als beheerder (zandtkasteel@gmail.com). Wacht ongeveer een halve minuut: de app maakt dan de 8 documenten aan.
+2. Open Instellingen > Beheer > Testpagina beheer. Bij "Woordpakketten (snel laden)" moet een groen vinkje staan.
+3. script.google.com > project "Spaanse woordentrainer – mail" > Code.gs: vervang alles door het nieuwe bestand en klik op Opslaan. setup hoeft niet opnieuw.
