@@ -2,8 +2,9 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,sendEmailVerification,updateProfile} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,getDoc,setDoc,updateDoc,collection,getDocs,writeBatch,serverTimestamp,onSnapshot,runTransaction,deleteDoc,increment,deleteField,getCountFromServer,getDocsFromServer} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import {firebaseConfig} from './firebase-config.js';
-import {deleteUserButton,refreshRequestHistory} from './admin-delete-user.js?v=9.39';
-import {watchVocabulary,unpack,packRef,packData,wordId,dbUnavailable,dbErrorText,PACKS} from './vocabulary-pack.js?v=9.39';
+import {deleteUserButton,refreshRequestHistory} from './admin-delete-user.js?v=9.40';
+import {speak} from './speech.js?v=9.40';
+import {watchVocabulary,unpack,packRef,packData,wordId,dbUnavailable,dbErrorText,PACKS} from './vocabulary-pack.js?v=9.40';
 // v8.94: altijd Google-accountkeuze tonen, zodat wisselen van account na uitloggen kan
 const googleProvider=()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return p;};
 const $=id=>document.getElementById(id),OWNER='zandtkasteel@gmail.com',CATS=['Woorden','Werkwoorden','Onregelmatige werkwoorden','Vervoegingen regelmatig','Vervoegingen onregelmatig','Getallen','Kloktijden','Jaardagen'];
@@ -82,7 +83,6 @@ const safeId=wordId;
 const level=s=>{if(!s||s.good+s.bad===0)return 'new';const k=Number(s.streak)||0;return k>=5?'mastered':k>=1?'l'+Math.min(4,k):'practice';};
 const LEVELS=[['mastered','Beheerst','5 of meer goed op rij','#17a673'],['l4','Bijna beheerst','4 goed op rij','#4fbf7f'],['l3','Gevorderd','3 goed op rij','#93cf5c'],['l2','Op weg','2 goed op rij','#d6c94a'],['l1','Beginner','1 goed op rij','#f2b43c'],['practice','Oefenen','laatste antwoord fout','#ec8a3c'],['new','Nieuw','nog niet geoefend','#6794e8']];
 const datePlus=n=>{let d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
-function speak(t){if(!t||!('speechSynthesis'in window))return;window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t.replaceAll('/',' '));u.lang='es-ES';u.rate=.85;let v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase()==='es-es')||speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('es'));if(v)u.voice=v;speechSynthesis.speak(u);}
 function rememberAnswer(text){lastCorrectSpanish=String(text||'').trim();$('repeat').disabled=!lastCorrectSpanish;}
 $('repeat').onclick=()=>speak(lastCorrectSpanish);
 function updateSessionButtons(){const running=!!session;$('pauseQuestion').hidden=!running;$('nextQuestion').hidden=!running;$('activeExercise').hidden=!running;$('start').hidden=running;$('stop').hidden=!running;$('repeat').hidden=!running;$('translatorPanel').hidden=running;$('specialPracticeActions').hidden=running;document.querySelectorAll('#practice .session-setting').forEach(el=>{el.hidden=running;});}
@@ -317,7 +317,7 @@ $('listenQuestion').onclick=()=>{if(session?.mode==='listening'&&current)speak(c
 $('exerciseMode').onchange=()=>{stop();syncModeChoices();};
 $('start').onclick=()=>{const mode=$('exerciseMode').value;
  // Oefenmodi die een eigen scherm of start hebben: niveautoetsen, dagelijkse uitdaging, fouten oefenen.
- if(mode==='levelTests'){if(session)stop();location.href='./tests.html?v=9.39';return;}
+ if(mode==='levelTests'){if(session)stop();location.href='./tests.html?v=9.40';return;}
  if(mode==='daily'){$('dailyChallenge').click();return;}
  if(mode==='mistakes'){$('practiceMistakes').click();return;}
  if(mode==='conversation'){if(session)stop();window.dispatchEvent(new Event('startSpanishConversation'));return;}start(mode==='exam');};$('stop').onclick=stop;$('filter').onchange=stop;

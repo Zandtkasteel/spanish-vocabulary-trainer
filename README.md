@@ -1,3 +1,7 @@
+## v9.40 - Uitspraak bij uitdagingen
+Versie 9.40: in een uitdaging hoor je na elk antwoord het juiste Spaanse woord. Met 🔊 Herhaal uitspraak luister je nog een keer. Staat Automatische Spaanse uitspraak in Instellingen uit, dan hoor je het woord alleen via die knop.
+Technisch: speak() staat nu in het nieuwe speech.js en wordt gebruikt door app.js en competition.js (ongewijzigd gedrag in app.js). competition.js leest localStorage spaans-auto-speak bij elk antwoord. speech.js staat in CORE van sw.js. firestore.rules niet gewijzigd.
+
 ## v9.39 - Knop Doorgaan naar de eigen pagina
 Versie 9.39: na het klikken op de link in de bevestigingsmail klik je op Doorgaan. Je komt dan op de eigen pagina van de app, die laat zien dat je aanvraag naar de beheerder is verstuurd.
 Technisch: Firebase weigert het wijzigen van de actie-URL ("An error occurred when updating action URL"). Daarom krijgt sendEmailVerification als continue-URL account.html?mode=confirmed (met taal en uid, geen e-mailadres). Die pagina controleert de bevestiging bij Firebase en verstuurt of toont de aanvraag; niet ingelogd in deze browser = één keer inloggen. Wachtwoord vergeten blijft via de standaardpagina van Firebase lopen. firestore.rules en Code.gs niet gewijzigd.

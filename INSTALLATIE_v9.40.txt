@@ -1,0 +1,14 @@
+Spaanse woordentrainer – versie 9.40
+====================================
+
+- Uitdagingen: na elk antwoord klinkt het juiste Spaanse woord.
+- Nieuwe knop 🔊 Herhaal uitspraak naast Volgende.
+- Volgt de instelling Automatische Spaanse uitspraak (Instellingen > Oefenen); de knop werkt ook als die uit staat.
+- Nieuw bestand: speech.js.
+- Gebruikershandleiding (NL/EN/ES), Over de app, Help en README bijgewerkt.
+- firestore.rules NIET gewijzigd (blijft v9.36).
+
+Controleren
+1. Zet het geluid van je apparaat aan en start een uitdaging.
+2. Geef een antwoord: je hoort het juiste Spaanse woord. Klik op 🔊 Herhaal uitspraak: je hoort het opnieuw.
+3. Zet Automatische Spaanse uitspraak uit: het woord klinkt alleen nog via de knop.
