@@ -1,3 +1,6 @@
+### v9.37
+Version 9.37: when creating a new account with email and password, you now also enter your name. The confirmation email then starts with your name, and the administrator sees your name with your request.
+
 ### v9.36
 Version 9.36: the administrator can remove a user, or someone who only requested access, from the app in one go.
 

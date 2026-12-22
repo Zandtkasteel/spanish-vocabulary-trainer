@@ -1,0 +1,14 @@
+Spaanse woordentrainer – versie 9.37
+====================================
+
+- Inlogvenster, tab Nieuw account: nieuw verplicht veld "Je naam" (NL/EN/ES).
+- De naam wordt opgeslagen voordat de bevestigingsmail weggaat, zodat die begint met "Hallo <naam>,".
+- De naam staat ook bij de toegangsaanvraag in Beheer en in de mails van het Apps Script.
+- Gebruikershandleiding (NL/EN/ES), Over de app, Help en README bijgewerkt.
+- firestore.rules en apps-script/Code.gs NIET gewijzigd.
+
+Controleren
+1. Maak een nieuw account met een ander e-mailadres en vul een naam in.
+2. De bevestigingsmail begint met "Hallo <naam>,".
+3. Na het klikken op de link staat de aanvraag met die naam in Beheer > Gebruikers.
+Bestaande accounts en inloggen met Google veranderen niet.

@@ -1,3 +1,6 @@
+### v9.37
+Versión 9.37: al crear una cuenta nueva con correo y contraseña, ahora también escribes tu nombre. El correo de confirmación empieza entonces con tu nombre y el administrador lo ve en tu solicitud.
+
 ### v9.36
 Versión 9.36: el administrador puede eliminar de la app de una sola vez a un usuario o a alguien que solo ha solicitado acceso.
 

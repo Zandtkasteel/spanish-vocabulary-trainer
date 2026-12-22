@@ -1,3 +1,6 @@
+### v9.37
+Versie 9.37: bij een nieuw account met e-mail en wachtwoord vul je nu ook je naam in. De bevestigingsmail begint dan met je naam, en de beheerder ziet je naam bij je aanvraag.
+
 ### v9.36
 Versie 9.36: de beheerder kan een gebruiker, of iemand die alleen toegang heeft aangevraagd, in één keer uit de app verwijderen.
 

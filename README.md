@@ -1,3 +1,7 @@
+## v9.37 - Naam bij een nieuw account
+Versie 9.37: bij een nieuw account met e-mail en wachtwoord vul je nu ook je naam in. De bevestigingsmail begint dan met je naam, en de beheerder ziet je naam bij je aanvraag.
+Technisch: veld #loginName (alleen bij Nieuw account) in #loginDialog; app.js zet de naam met updateProfile als weergavenaam voordat sendEmailVerification wordt aangeroepen, zodat Firebase %DISPLAY_NAME% kan invullen. Mislukt het opslaan van de naam, dan gaat de mail toch weg, zonder naam. access-requests.js en het Apps Script gebruikten de weergavenaam al. firestore.rules niet gewijzigd.
+
 ## v9.36 - Gebruiker verwijderen in Beheer
 Versie 9.36: de beheerder kan een gebruiker, of iemand die alleen toegang heeft aangevraagd, in één keer uit de app verwijderen.
 Technisch: nieuw admin-delete-user.js (geïmporteerd door app.js en access-requests.js). Wist users/{uid} met scores, activity, levelTests, usage en prefs, plus usernames, weeklyRankings, adminMessages, invites en accessRequests van die gebruiker. Eerst gaat status op 'removed' (geen schrijfacties meer mogelijk), het profiel zelf gaat als laatste weg, zodat een onderbroken poging herhaald kan worden. Uitdagingen (competitions) blijven staan, omdat ze ook bij de tegenstander horen. Het inlogaccount in Firebase Authentication moet in de console worden verwijderd (Spark). firestore.rules v9.36: alleen de beheerder mag dit, nooit bij het eigen account.
