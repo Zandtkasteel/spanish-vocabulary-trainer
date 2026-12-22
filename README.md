@@ -1,3 +1,7 @@
+## v9.31 - Vaste keuzes bij oefeninstellingen
+Versie 9.31: bij Aantal vragen kies je nu uit 5, 10, 20, 30 of 50; zelf een getal typen kan niet meer. Bij Automatisch doorgaan kies je Nooit, 1, 3, 5, 10 of 20 seconden. Had je een andere waarde, dan geldt de dichtstbijzijnde keuze.
+Technisch: #limit is nu een verborgen veld en wordt alleen door de keuzeknoppen gezet. app.js snapInput zet een eerder bewaarde waarde (localStorage of users/{uid}/prefs/app) om naar de dichtstbijzijnde keuze, bij gelijke afstand de hoogste (2 s wordt 3 s); de bewaarde waarde zelf wijzigt pas als de gebruiker opnieuw kiest. Maximale wachttijd van 10 naar 20 seconden. Standaard zonder eigen keuze: 3 s (was 2 s). Ook hersteld: 'Geteld sinds versie 9.29' bij Gebruik per gebruiker (stond per ongeluk op 9.30 en was daardoor niet vertaald). firestore.rules ongewijzigd (v9.29).
+
 ## v9.30 - Uitdaging alleen voor deelnemers
 Versie 9.30: uitdagingen alleen voor de deelnemers: wisselt er tijdens een uitdaging iemand van account of logt iemand uit, dan sluit de uitdaging meteen. Een ander account, ook de beheerder, kan hem niet verder spelen.
 Technisch: competition.js sluit bij elke accountwissel of uitlog de geopende uitdaging (closeGame) en controleert bij openen, starten en opslaan of de ingelogde gebruiker deelnemer is (isParticipant). firestore.rules ongewijzigd (v9.29): die weigerden een resultaat van een niet-deelnemer al.

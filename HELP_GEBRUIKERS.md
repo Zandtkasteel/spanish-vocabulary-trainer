@@ -1,3 +1,6 @@
+### v9.31
+Versie 9.31: bij Aantal vragen kies je nu uit 5, 10, 20, 30 of 50; zelf een getal typen kan niet meer. Bij Automatisch doorgaan kies je Nooit, 1, 3, 5, 10 of 20 seconden. Had je een andere waarde, dan geldt de dichtstbijzijnde keuze.
+
 ### v9.30
 Versie 9.30: uitdagingen alleen voor de deelnemers: wisselt er tijdens een uitdaging iemand van account of logt iemand uit, dan sluit de uitdaging meteen. Een ander account, ook de beheerder, kan hem niet verder spelen.
 
@@ -195,8 +198,8 @@ Als automatisch doorgaan aanstaat, begint de ingestelde wachttijd pas nadat je a
 
 ## 5. Settings
 
-- Aantal vragen: kies 1 tot en met 100 vragen per oefensessie. Het A1-examen gebruikt 50 vragen.
-- Automatisch doorgaan: kies 0 tot en met 10 seconden. Bij 0 ga je handmatig verder.
+- Aantal vragen: kies 5, 10, 20, 30 of 50 vragen per oefensessie. Het A1-examen gebruikt 50 vragen.
+- Automatisch doorgaan: kies Nooit, 1, 3, 5, 10 of 20 seconden. Bij Nooit ga je handmatig verder.
 - Leerniveau: kies Alle niveaus, Nieuw, Oefenen, Beginner, Op weg, Gevorderd, Bijna beheerst, Beheerst of Vandaag herhalen.
 - Kleurthema: kies Systeem, Licht of Donker.
 - Automatische Spaanse uitspraak: zet het automatisch uitspreken aan of uit.
@@ -235,7 +238,7 @@ De uitleg is beschikbaar in Nederlands, Engels of Spaans volgens de gekozen taal
 
 ## 11. Automatisch doorgaan
 
-Open Settings → Oefenen → Automatisch doorgaan. Bij Wachttijd na antwoord kun je 0 tot 10 seconden instellen. De teller begint pas nadat je antwoord hebt gegeven. 0 schakelt de timer uit.
+Open Settings → Oefenen → Automatisch doorgaan. Kies Nooit, 1, 3, 5, 10 of 20 seconden. De teller begint pas nadat je antwoord hebt gegeven. Nooit schakelt de timer uit.
 
 Vink Nooit automatisch doorgaan aan als je iedere volgende vraag zelf wilt starten. De samenvatting bovenaan moet dan Nooit automatisch doorgaan tonen, ongeacht de bewaarde wachttijd. Druk op Bevestigen waar de instelling dat vraagt.
 
