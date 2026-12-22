@@ -1,3 +1,6 @@
+### v9.30
+Versión 9.30: los desafíos son solo para los participantes: si alguien cambia de cuenta o cierra sesión durante un desafío, este se cierra enseguida. Otra cuenta, incluida la del administrador, no puede continuarlo.
+
 ### v9.28
 Versión 9.28: desafíos contrarreloj. Al crear un desafío puedes marcar ⏱️ Jugar contrarreloj (la explicación solo aparece si está marcado). Mientras juegas, el reloj corre de forma visible encima de la pregunta, desde la primera pregunta hasta la última respuesta. Gana quien acierte más preguntas; con la misma puntuación gana quien sea al menos 10 segundos más rápido; si no, es un empate. El tiempo aparece en la clasificación del desafío y en la ventana de resultados.
 

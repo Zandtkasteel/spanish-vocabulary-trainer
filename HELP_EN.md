@@ -1,3 +1,6 @@
+### v9.30
+Version 9.30: challenges are for the participants only: if someone switches accounts or signs out during a challenge, it closes immediately. Another account, including the administrator, cannot continue it.
+
 ### v9.28
 Version 9.28: challenges against the clock. When creating a challenge you can tick ⏱️ Play against the clock (the explanation only appears when it is ticked). While playing, the clock runs visibly above the question, from the first question to the last answer. Whoever answers the most questions correctly wins; with an equal score, whoever is at least 10 seconds faster wins, otherwise it is a draw. The time is shown in the challenge ranking and in the result window.
 

@@ -1,0 +1,14 @@
+Spaanse woordentrainer – versie 9.30
+====================================
+
+- Uitdagingen alleen voor de deelnemers:
+  * oorzaak: wisselde je in dezelfde browser van account terwijl een uitdaging open stond, dan bleef die uitdaging staan en kon het nieuwe account (ook de beheerder) de vragen beantwoorden. Het resultaat werd wel door de Firestore-regels geweigerd;
+  * nu sluit de uitdaging meteen bij een accountwissel of uitloggen;
+  * bij openen, starten en opslaan controleert de app of je deelnemer bent.
+- De beheerder ziet nog wel alle resultaten bij "Alle wedstrijdresultaten (admin)".
+- Over de app, handleiding, Help en README bijgewerkt (NL/EN/ES).
+- firestore.rules NIET gewijzigd (blijft v9.29).
+
+Wat moet je zelf doen?
+1. Werk de app bij naar 9.30.
+2. Start als gewone gebruiker een uitdaging, log in een tweede tabblad in als beheerder en ga terug: de uitdaging hoort gesloten te zijn.
