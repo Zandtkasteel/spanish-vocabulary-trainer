@@ -26,7 +26,9 @@ summary.addEventListener('click',()=>{if(!admin.hidden)admin.click();});
 const adminBody=document.createElement('div');adminBody.className='settings-category-body';
 adminBody.append(admin);adminCategory.append(summary,adminBody);
 list.append(adminCategory);
-function updateAdmin(){adminCategory.hidden=admin.hidden;}
+// v9.35: Deel de app is ook alleen voor de beheerder.
+const shareBtn=$('settingsShareBtn');
+function updateAdmin(){adminCategory.hidden=admin.hidden;if(shareBtn)shareBtn.hidden=admin.hidden;}
 new MutationObserver(updateAdmin).observe(admin,{attributes:true,attributeFilter:['hidden','style','class']});
 updateAdmin();
 
@@ -97,8 +99,8 @@ $('speak')?.addEventListener('change',showSaved);
 settings.querySelectorAll('.language-flag-button').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{updateLanguage();showSaved();},0)));
 settings.addEventListener('change',e=>{if(e.target?.id==='weeklyOptin')showSaved();});
 
-// ---------- Deel de app (zelfde functie als in Beheer) ----------
-$('settingsShareBtn')?.addEventListener('click',()=>{if(typeof window.spaansShareApp==='function')window.spaansShareApp();else $('pwaShare')?.click();});
+// ---------- Deel de app (alleen beheerder, zie updateAdmin) ----------
+shareBtn?.addEventListener('click',()=>{if(typeof window.spaansShareApp==='function')window.spaansShareApp();else $('pwaShare')?.click();});
 
 // ---------- Taal van eigen labels ----------
 // Aantal openstaande adminberichten (admin-messages.js zet data-unread op #messageAdminOpen) als badge op Beheer.

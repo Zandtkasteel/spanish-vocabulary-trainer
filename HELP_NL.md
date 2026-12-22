@@ -1,3 +1,6 @@
+### v9.35
+Versie 9.35: deel de app in Instellingen is nu alleen zichtbaar voor de beheerder.
+
 ### v9.34
 Versie 9.34: woorden importeren uit Google Sheets loopt nu via het Google-project van de app zelf. Alleen de beheerder merkt dit: Google vraagt bij de eerste import één keer opnieuw om toestemming.
 

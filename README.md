@@ -1,3 +1,7 @@
+## v9.35 - Deel de app alleen voor de beheerder
+Versie 9.35: deel de app in Instellingen is nu alleen zichtbaar voor de beheerder.
+Technisch: #settingsShareBtn staat standaard op hidden in index.html; updateAdmin in settings-menu-layout.js toont de knop tegelijk met Beheer (volgt #adminBtn uit app.js). firestore.rules niet gewijzigd.
+
 ## v9.34 - Woordenimport via het project van de app
 Versie 9.34: woorden importeren uit Google Sheets loopt nu via het Google-project van de app zelf. Alleen de beheerder merkt dit: Google vraagt bij de eerste import één keer opnieuw om toestemming.
 Technisch: GOOGLE_CLIENT in app.js verwijst naar de OAuth-client "Woordenimport" in Google Cloud-project spanish-vocabulary-trainer (was: privéproject HAgoogle). Scope blijft spreadsheets.readonly. De Firebase-client voor het inloggen met Google is niet gewijzigd. Teksten op de Testpagina beheer verwijzen naar het nieuwe project. firestore.rules niet gewijzigd (blijft v9.33).
