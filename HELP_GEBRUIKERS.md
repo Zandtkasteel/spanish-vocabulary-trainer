@@ -1,5 +1,8 @@
+### v9.39
+Versie 9.39: na het klikken op de link in de bevestigingsmail klik je op Doorgaan. Je komt dan op de eigen pagina van de app, die laat zien dat je aanvraag naar de beheerder is verstuurd.
+
 ### v9.38
-Versie 9.38: na het klikken op de link in de bevestigingsmail zie je nu een eigen pagina van de app. Die laat zien dat je aanvraag naar de beheerder is verstuurd en dat je een mail krijgt zodra je aanmelding is goedgekeurd. Open je de link op een ander apparaat, dan log je op die pagina één keer in. Ook een nieuw wachtwoord stel je nu op deze pagina in.
+Versie 9.38: na het klikken op de link in de bevestigingsmail zie je nu een eigen pagina van de app. Die laat zien dat je aanvraag naar de beheerder is verstuurd en dat je een mail krijgt zodra je aanmelding is goedgekeurd. Open je de link op een ander apparaat, dan log je op die pagina één keer in.
 
 ### v9.37
 Versie 9.37: bij een nieuw account met e-mail en wachtwoord vul je nu ook je naam in. De bevestigingsmail begint dan met je naam, en de beheerder ziet je naam bij je aanvraag.
