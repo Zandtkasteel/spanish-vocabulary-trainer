@@ -1,3 +1,6 @@
+### v9.40
+Version 9.40: in a challenge you now hear the correct Spanish word after each answer, except when playing against the clock. In the A1 and A2 level tests you hear the answer you choose; whether it is correct is only shown at the end. Use 🔊 Repeat pronunciation to listen again. If Automatic Spanish pronunciation is off in Settings, you only hear the word with that button.
+
 ### v9.39
 Version 9.39: after clicking the link in the confirmation email, click Continue. You then reach the app's own page, which shows that your request has been sent to the administrator.
 

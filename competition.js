@@ -2,7 +2,8 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {getFirestore,doc,getDoc,setDoc,writeBatch,serverTimestamp,collection,getDocs,getDocsFromServer,getDocFromServer,runTransaction,query,where,onSnapshot} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import {firebaseConfig} from './firebase-config.js';
-import {fetchVocabulary,dbErrorText} from './vocabulary-pack.js?v=9.39';
+import {fetchVocabulary,dbErrorText} from './vocabulary-pack.js?v=9.40';
+import {speak} from './speech.js?v=9.40';
 // v8.94: altijd Google-accountkeuze tonen, zodat wisselen van account na uitloggen kan
 const googleProvider=()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return p;};
 const $=id=>document.getElementById(id),app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);let user=null,game=null,gameId='',index=0,good=0,mistakes=[],answered=false,username='',directory=new Map(),challengeUnsub=null;
@@ -61,6 +62,11 @@ function startTimer(){stopTimer();const el=$('challengeTimer');quizDuration=0;el
  if(!saved||saved>now||now-saved>48*3600*1000){saved=now;try{localStorage.setItem(timerKey(),String(saved));}catch(_){}}
  quizStart=saved;el.hidden=false;const tick=()=>{el.textContent='\u23F1\uFE0F '+fmtTime(Date.now()-quizStart);};tick();timerHandle=setInterval(tick,250);}
 function finishTimer(){if(!game?.timed||!quizStart)return;quizDuration=Date.now()-quizStart;stopTimer();const el=$('challengeTimer');el.textContent='\u23F1\uFE0F '+fmtTime(quizDuration);el.classList.add('done');}
+// v9.40: Spaanse uitspraak na het antwoord. Volgt Instellingen > Automatische Spaanse uitspraak (standaard aan); de knop werkt altijd.
+// Uitdaging op tijd: helemaal geen geluid en geen knop (keuze Frank).
+const withSound=()=>!!game&&game.timed!==true;
+const autoSpeak=()=>{try{return localStorage.getItem('spaans-auto-speak')!=='false';}catch(_){return true;}};
+$('repeat').onclick=()=>{if(answered&&withSound())speak(game?.questions[index]?.correct);};
 $('login').onclick=()=>signInWithPopup(auth,googleProvider()).catch(e=>msg(e.message));
 const cleanName=v=>String(v||'').trim().toLowerCase();
 async function loadUsername(){
@@ -74,8 +80,8 @@ async function loadUsername(){
 const NOT_YOURS='Deze uitdaging is niet van jou. Alleen de deelnemers kunnen hem spelen.';
 const isParticipant=(g,u)=>!!g&&!!u&&(g.schemaVersion===2?(Array.isArray(g.participantUids)&&g.participantUids.includes(u.uid)):(Array.isArray(g.emails)&&g.emails.includes(norm(u.email))));
 // Sluit een geopende of lopende uitdaging, zodat die nooit onder een ander account doorloopt.
-function closeGame(){stopTimer();document.body.classList.remove('challenge-quiz-active');game=null;gameId='';quizUid='';index=0;good=0;mistakes=[];answered=false;quizStart=0;quizDuration=0;
- $('code').value='';$('quiz').hidden=true;$('next').hidden=true;$('next').disabled=false;$('answers').replaceChildren();$('question').textContent='';$('feedback').textContent='';$('progress').textContent='';$('challengeTimer').hidden=true;
+function closeGame(){stopTimer();window.speechSynthesis?.cancel();document.body.classList.remove('challenge-quiz-active');game=null;gameId='';quizUid='';index=0;good=0;mistakes=[];answered=false;quizStart=0;quizDuration=0;
+ $('code').value='';$('quiz').hidden=true;$('next').hidden=true;$('repeat').hidden=true;$('next').disabled=false;$('answers').replaceChildren();$('question').textContent='';$('feedback').textContent='';$('progress').textContent='';$('challengeTimer').hidden=true;
  $('join').hidden=true;$('details').textContent='';$('rank').replaceChildren();$('rank').hidden=true;$('myChallengesList').replaceChildren();$('allScoresList').replaceChildren();$('allScoresStatus').textContent='';msg('');}
 onAuthStateChanged(auth,async u=>{if(user?.uid!==u?.uid)closeGame();user=u;$('login').hidden=!!u;
  $('account').textContent=u?'Gebruikersnaam laden...':'Niet ingelogd';
@@ -156,7 +162,7 @@ const invitationText=()=> 'Doe mee aan mijn Spaanse uitdaging! Open '+new URL('c
 $('shareWhatsapp').onclick=()=>{if(!gameId){msg('Maak of open eerst een uitdaging.');return;}window.open('https://wa.me/?text='+encodeURIComponent(invitationText()),'_blank','noopener,noreferrer');};
 $('copy').onclick=async()=>{const text=invitationText();try{await navigator.clipboard.writeText(text);msg('Uitnodiging gekopieerd.')}catch(_){msg(text)}};
 function startQuiz(){if(!isParticipant(game,user)){msg(NOT_YOURS);return;}quizUid=user.uid;document.body.classList.add('challenge-quiz-active');index=0;good=0;mistakes=[];$('quiz').hidden=false;startTimer();show();$('quiz').scrollIntoView({behavior:'smooth',block:'start'});}
-function show(){const q=game.questions[index];answered=false;$('next').hidden=true;$('feedback').textContent='';$('progress').textContent='Vraag '+(index+1)+' van '+game.questions.length;$('question').textContent=q.q;$('answers').replaceChildren();q.options.forEach(opt=>{const b=document.createElement('button');b.textContent=opt;b.onclick=()=>{if(answered)return;answered=true;const ok=opt===q.correct;if(ok)good++;else mistakes.push({q:q.q,a:q.correct});$('feedback').textContent=ok?'Goed!':'Niet goed. Correct: '+q.correct;for(const x of $('answers').children)x.disabled=true;if(index===game.questions.length-1)finishTimer();$('next').hidden=false};$('answers').append(b)})}
+function show(){const q=game.questions[index];answered=false;$('next').hidden=true;$('repeat').hidden=true;$('feedback').textContent='';$('progress').textContent='Vraag '+(index+1)+' van '+game.questions.length;$('question').textContent=q.q;$('answers').replaceChildren();q.options.forEach(opt=>{const b=document.createElement('button');b.textContent=opt;b.onclick=()=>{if(answered)return;answered=true;const ok=opt===q.correct;if(ok)good++;else mistakes.push({q:q.q,a:q.correct});$('feedback').textContent=ok?'Goed!':'Niet goed. Correct: '+q.correct;for(const x of $('answers').children)x.disabled=true;if(index===game.questions.length-1)finishTimer();$('next').hidden=false;if(withSound()){$('repeat').hidden=false;if(autoSpeak())speak(q.correct);}};$('answers').append(b)})}
 $('next').onclick=async()=>{if(!user||user.uid!==quizUid||!isParticipant(game,user)){closeGame();if(user)void loadMyChallenges();msg(NOT_YOURS);return;}index++;if(index<game.questions.length){show();return;}$('next').disabled=true;try{await setDoc(doc(db,'competitions',gameId,'results',user.uid),{uid:user.uid,username:username||'Deelnemer',good,total:game.questions.length,completedAt:Date.now(),...(game.timed&&quizDuration>0?{durationMs:Math.round(quizDuration)}:{})});window.dispatchEvent(new CustomEvent('spaans-usage',{detail:{exercises:1,questions:game.questions.length}}));try{localStorage.removeItem(timerKey());}catch(_){}stopTimer();$('quiz').hidden=true;document.body.classList.remove('challenge-quiz-active');const timeTxt=game.timed&&quizDuration>0?fmtTime(quizDuration):'';msg('Klaar! Je score: '+good+'/'+game.questions.length+(timeTxt?' · Jouw tijd: '+timeTxt:''));window.showSessionResult?.({title:({en:'Challenge completed',es:'Reto terminado'})[uiLang()]||'Uitdaging afgerond',good,total:game.questions.length,errors:mistakes,extra:timeTxt?(({en:'\u23F1\uFE0F Your time: ',es:'\u23F1\uFE0F Tu tiempo: '})[uiLang()]||'\u23F1\uFE0F Jouw tijd: ')+timeTxt:undefined});await openGame();void loadMyChallenges();}catch(e){index--;msg('Opslaan mislukt: '+dbErrorText(e))}finally{$('next').disabled=false}};
 
 // Admin-only overzicht; Firestore rules must independently enforce owner access.

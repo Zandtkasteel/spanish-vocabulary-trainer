@@ -14,7 +14,7 @@
 import {getApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {getFirestore,collection,doc,getDoc,setDoc,query,where,onSnapshot,writeBatch,serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
-import {deleteUserButton} from './admin-delete-user.js?v=9.39';
+import {deleteUserButton} from './admin-delete-user.js?v=9.40';
 
 const db=getFirestore(getApp()),auth=getAuth(getApp());
 const OWNER='zandtkasteel@gmail.com';

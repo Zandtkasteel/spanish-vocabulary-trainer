@@ -1,0 +1,2 @@
+// v9.40: Spaanse uitspraak, gedeeld door de oefeningen (app.js) en de uitdagingen (competition.js).
+export function speak(t){if(!t||!('speechSynthesis'in window))return;window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t.replaceAll('/',' '));u.lang='es-ES';u.rate=.85;let v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase()==='es-es')||speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('es'));if(v)u.voice=v;speechSynthesis.speak(u);}

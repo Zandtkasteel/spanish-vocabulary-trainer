@@ -704,7 +704,7 @@
     {
       "id": 24,
       "topic": "En el mercadillo.",
-      "text": "●  ¿Me muestra por favor el reloj negro?\n●  ¿______ de los tres, señora?\n●   El que está al lado del sombrero azul.\n\na) Qué\nb)  Cuáles",
+      "text": "●  ¿Me muestra por favor el reloj negro?\n●  ¿______ de los tres, señora?\n●   El que está al lado del sombrero azul.\n\na) Qué\nb)  Cuáles\nc)  Cuál",
       "answers": [
         "c"
       ]
