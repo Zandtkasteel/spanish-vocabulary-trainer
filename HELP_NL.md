@@ -1,3 +1,6 @@
+### v9.30
+Versie 9.30: uitdagingen alleen voor de deelnemers: wisselt er tijdens een uitdaging iemand van account of logt iemand uit, dan sluit de uitdaging meteen. Een ander account, ook de beheerder, kan hem niet verder spelen.
+
 ### v9.28
 Versie 9.28: uitdagingen op tijd. Bij het maken van een uitdaging kun je ⏱️ Op tijd spelen aanvinken (de uitleg verschijnt alleen als het vinkje aan staat). Tijdens het spelen loopt de klok zichtbaar mee boven de vraag, van de eerste vraag tot het laatste antwoord. Wie de meeste vragen goed heeft, wint; bij een gelijke score wint wie minstens 10 seconden sneller is, anders is het gelijkspel. De tijd staat bij de ranglijst van de uitdaging en in het resultaatvenster.
 
