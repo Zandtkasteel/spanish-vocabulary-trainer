@@ -2,7 +2,7 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {getFirestore,doc,getDoc,setDoc,writeBatch,serverTimestamp,collection,getDocs,getDocsFromServer,getDocFromServer,runTransaction,query,where,onSnapshot} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import {firebaseConfig} from './firebase-config.js';
-import {fetchVocabulary,dbErrorText} from './vocabulary-pack.js?v=9.38';
+import {fetchVocabulary,dbErrorText} from './vocabulary-pack.js?v=9.39';
 // v8.94: altijd Google-accountkeuze tonen, zodat wisselen van account na uitloggen kan
 const googleProvider=()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return p;};
 const $=id=>document.getElementById(id),app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);let user=null,game=null,gameId='',index=0,good=0,mistakes=[],answered=false,username='',directory=new Map(),challengeUnsub=null;

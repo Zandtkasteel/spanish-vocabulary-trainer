@@ -1,5 +1,8 @@
+### v9.39
+Versión 9.39: después de pulsar el enlace del correo de confirmación, pulsa Continuar. Llegas entonces a la página propia de la app, que te indica que tu solicitud se ha enviado al administrador.
+
 ### v9.38
-Versión 9.38: después de pulsar el enlace del correo de confirmación, ahora ves una página propia de la app. Te indica que tu solicitud se ha enviado al administrador y que recibirás un correo en cuanto se apruebe tu registro. Si abres el enlace en otro dispositivo, inicias sesión una vez en esa página. También eliges ahí una contraseña nueva.
+Versión 9.38: después de pulsar el enlace del correo de confirmación, ahora ves una página propia de la app. Te indica que tu solicitud se ha enviado al administrador y que recibirás un correo en cuanto se apruebe tu registro. Si abres el enlace en otro dispositivo, inicias sesión una vez en esa página.
 
 ### v9.37
 Versión 9.37: al crear una cuenta nueva con correo y contraseña, ahora también escribes tu nombre. El correo de confirmación empieza entonces con tu nombre y el administrador lo ve en tu solicitud.

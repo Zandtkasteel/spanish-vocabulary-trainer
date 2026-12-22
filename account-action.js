@@ -1,4 +1,7 @@
-/* Spaanse A1/A2 v9.38: eigen pagina voor de links in mails van Firebase Authentication (actie-URL in Templates).
+/* Spaanse A1/A2 v9.38: eigen pagina voor de links in mails van Firebase Authentication.
+   - v9.39 mode=confirmed: hierheen gaat de knop Doorgaan op de standaardpagina van Firebase (zie verifyActionUrl in app.js).
+     Het adres is daar al bevestigd; deze pagina controleert dat en verstuurt of toont de aanvraag.
+   De andere modes werken alleen als deze pagina als actie-URL is ingesteld (Templates; Firebase weigerde dat op 22-12-2026):
    - mode=verifyEmail: bevestigt het e-mailadres en verstuurt meteen de toegangsaanvraag (accessRequests, zelfde vorm
      als access-requests.js). Dat kan alleen als de aanvrager in deze browser is ingelogd; anders vraagt de pagina
      één keer om het wachtwoord. "Aanvraag verstuurd" staat er pas als Firestore dat bevestigt.
@@ -18,7 +21,7 @@ const L={
   email:'E-mailadres',password:'Wachtwoord',show:'Wachtwoord tonen',login:'Inloggen en aanvraag versturen',forgot:'Wachtwoord vergeten? Open de app en kies bij het inloggen "Wachtwoord vergeten".',
   notSent:'Je aanvraag is nog niet verstuurd',notSentText:'Je e-mailadres is wel bevestigd. Het versturen van de aanvraag lukte niet. Probeer het opnieuw, of log later in de app in.',retry:'Opnieuw proberen',
   badTitle:'Deze link werkt niet meer',badVerify:'De link is al gebruikt of verlopen. Log hieronder in: is je e-mailadres al bevestigd, dan gaat je aanvraag meteen naar de beheerder. Anders kun je een nieuwe bevestigingsmail laten sturen.',loginOnly:'Inloggen',
-  unverified:'Je e-mailadres is nog niet bevestigd. Stuur een nieuwe bevestigingsmail en klik op de link in die mail.',resend:'Nieuwe bevestigingsmail sturen',resent:'Bevestigingsmail gestuurd naar {e}. Kijk ook in je map Spam of Ongewenst.',
+  notYet:'Je e-mailadres is nog niet bevestigd',unverified:'Stuur een nieuwe bevestigingsmail en klik op de link in die mail.',resend:'Nieuwe bevestigingsmail sturen',resent:'Bevestigingsmail gestuurd naar {e}. Kijk ook in je map Spam of Ongewenst.',
   netTitle:'Geen verbinding',netText:'De pagina kan de server niet bereiken. Controleer je internetverbinding en probeer het opnieuw.',otherTitle:'Er ging iets mis',otherText:'Probeer het opnieuw. Blijft dit gebeuren, neem dan contact op met zandtkasteel@gmail.com.',
   resetTitle:'🔑 Nieuw wachtwoord instellen',resetFor:'Voor het account {e}',newPw:'Nieuw wachtwoord (minstens 6 tekens)',repeatPw:'Herhaal nieuw wachtwoord',savePw:'Wachtwoord opslaan',resetDone:'✅ Je wachtwoord is gewijzigd',resetDoneText:'Log in de app in met {e} en je nieuwe wachtwoord.',badReset:'De link is al gebruikt of verlopen. Open de app en kies bij het inloggen opnieuw "Wachtwoord vergeten".',
   noneTitle:'Open de link uit je mail',noneText:'Deze pagina werkt alleen via de link in een mail van de Spaanse woordentrainer.',
@@ -30,7 +33,7 @@ const L={
   email:'Email address',password:'Password',show:'Show password',login:'Sign in and send request',forgot:'Forgot your password? Open the app and choose "Forgot password" when signing in.',
   notSent:'Your request has not been sent yet',notSentText:'Your email address is confirmed, but sending the request failed. Try again, or sign in to the app later.',retry:'Try again',
   badTitle:'This link no longer works',badVerify:'The link has already been used or has expired. Sign in below: if your email address is already confirmed, your request goes straight to the administrator. If not, you can have a new confirmation email sent.',loginOnly:'Sign in',
-  unverified:'Your email address is not confirmed yet. Send a new confirmation email and click the link in it.',resend:'Send new confirmation email',resent:'Confirmation email sent to {e}. Check your Spam or Junk folder too.',
+  notYet:'Your email address is not confirmed yet',unverified:'Send a new confirmation email and click the link in it.',resend:'Send new confirmation email',resent:'Confirmation email sent to {e}. Check your Spam or Junk folder too.',
   netTitle:'No connection',netText:'This page cannot reach the server. Check your internet connection and try again.',otherTitle:'Something went wrong',otherText:'Please try again. If this keeps happening, contact zandtkasteel@gmail.com.',
   resetTitle:'🔑 Set a new password',resetFor:'For the account {e}',newPw:'New password (at least 6 characters)',repeatPw:'Repeat new password',savePw:'Save password',resetDone:'✅ Your password has been changed',resetDoneText:'Sign in to the app with {e} and your new password.',badReset:'The link has already been used or has expired. Open the app and choose "Forgot password" again when signing in.',
   noneTitle:'Open the link in your email',noneText:'This page only works through the link in an email from the Spanish vocabulary trainer.',
@@ -42,7 +45,7 @@ const L={
   email:'Correo electrónico',password:'Contraseña',show:'Mostrar contraseña',login:'Iniciar sesión y enviar solicitud',forgot:'¿Has olvidado tu contraseña? Abre la app y elige la opción de contraseña olvidada al iniciar sesión.',
   notSent:'Tu solicitud aún no se ha enviado',notSentText:'Tu correo está confirmado, pero no se pudo enviar la solicitud. Inténtalo de nuevo o inicia sesión en la app más tarde.',retry:'Intentar de nuevo',
   badTitle:'Este enlace ya no funciona',badVerify:'El enlace ya se ha usado o ha caducado. Inicia sesión aquí: si tu correo ya está confirmado, tu solicitud se enviará enseguida al administrador. Si no, puedes pedir un nuevo correo de confirmación.',loginOnly:'Iniciar sesión',
-  unverified:'Tu correo aún no está confirmado. Pide un nuevo correo de confirmación y pulsa el enlace que contiene.',resend:'Enviar nuevo correo de confirmación',resent:'Correo de confirmación enviado a {e}. Mira también en la carpeta de spam o correo no deseado.',
+  notYet:'Tu correo aún no está confirmado',unverified:'Pide un nuevo correo de confirmación y pulsa el enlace que contiene.',resend:'Enviar nuevo correo de confirmación',resent:'Correo de confirmación enviado a {e}. Mira también en la carpeta de spam o correo no deseado.',
   netTitle:'Sin conexión',netText:'Esta página no puede conectar con el servidor. Comprueba tu conexión a internet e inténtalo de nuevo.',otherTitle:'Algo ha ido mal',otherText:'Inténtalo de nuevo. Si sigue ocurriendo, escribe a zandtkasteel@gmail.com.',
   resetTitle:'🔑 Elegir una contraseña nueva',resetFor:'Para la cuenta {e}',newPw:'Contraseña nueva (mínimo 6 caracteres)',repeatPw:'Repite la contraseña nueva',savePw:'Guardar contraseña',resetDone:'✅ Tu contraseña se ha cambiado',resetDoneText:'Inicia sesión en la app con {e} y tu contraseña nueva.',badReset:'El enlace ya se ha usado o ha caducado. Abre la app y vuelve a elegir la opción de contraseña olvidada al iniciar sesión.',
   noneTitle:'Abre el enlace de tu correo',noneText:'Esta página solo funciona con el enlace de un correo del Entrenador de vocabulario español.',
@@ -107,24 +110,26 @@ const sentView=email=>()=>[title('verified'),box('ok',el('p',{},el('strong',{tex
 const accessView=()=>[title('verified'),box('ok',para('accessBox')),openApp()];
 const rejectedView=()=>[title('verified'),box('warn',para('rejectedBox')),openApp()];
 const failedView=()=>[title('notSent'),box('warn',para('notSentText')),button('retry',()=>void requestAccess()),openApp(true)];
-function loginView(email,badLink){
+// kind: '' = zojuist bevestigd, 'bad' = link werkt niet, 'unknown' = via Doorgaan, nog niet gecontroleerd
+function loginView(email,kind=''){
+ const badLink=kind==='bad';
  return ()=>{
   const form=el('form',{noValidate:true},
    field('email','email',{type:'email',autocomplete:'username',inputMode:'email',value:email}),
    field('password','password',{type:'password',autocomplete:'current-password'}),
    showPw('password'),noteLine(),el('button',{id:'submit',className:'btn',textContent:t(badLink?'loginOnly':'login')}));
   form.addEventListener('submit',ev=>{ev.preventDefault();void login();});
-  return [title(badLink?'badTitle':'verified'),
-   badLink?box('warn',para('badVerify')):box('warn',el('p',{},el('strong',{textContent:t('oneStep')})),para('oneStepText')),
+  return [title(badLink?'badTitle':kind?'oneStep':'verified'),
+   badLink?box('warn',para('badVerify')):box('warn',kind?null:el('p',{},el('strong',{textContent:t('oneStep')})),para('oneStepText')),
    form,para('forgot',{},'small'),openApp(true)];
  };
 }
 function unverifiedView(user){
  return ()=>{
   const b=button('resend',async()=>{b.disabled=true;auth.languageCode=lang;
-   try{await sendEmailVerification(user,{url:APP_URL});setNote('resent',false,{e:user.email});}
+   try{await sendEmailVerification(user,{url:APP_URL+'account.html?mode=confirmed&lang='+lang+'&u='+encodeURIComponent(user.uid)});setNote('resent',false,{e:user.email});}
    catch(e){setNote(errKey(e));b.disabled=false;}});
-  return [title('badTitle'),box('warn',para('unverified')),noteLine(),b,openApp(true)];
+  return [title('notYet'),box('warn',para('unverified')),noteLine(),b,openApp(true)];
  };
 }
 function resetView(email){
@@ -176,7 +181,16 @@ async function verifyEmail(){
   try{await timed(u.reload());}catch(e){if(isNet(e)){problem(e);return;}}
   if(auth.currentUser?.emailVerified){await requestAccess();return;}
  }
- show(loginView(email||(bad&&u?.email)||'',bad));
+ show(loginView(email||(bad&&u?.email)||'',bad?'bad':''));
+}
+/* Via Doorgaan: alleen verder met de ingelogde gebruiker als de mail voor dat account was. */
+async function confirmed(){
+ const u=auth.currentUser;
+ if(u&&u.uid===params.get('u')){
+  try{await timed(u.reload());}catch(e){if(isNet(e)){problem(e);return;}}
+  if(auth.currentUser){await requestAccess();return;}
+ }
+ show(loginView('','unknown'));
 }
 async function resetPassword(){
  try{show(resetView(await timed(verifyPasswordResetCode(auth,code))));}
@@ -192,10 +206,10 @@ async function savePassword(email){
 }
 
 draw();
-if(!mode||!code)show(()=>[title('noneTitle'),para('noneText'),openApp()]);
-else if(mode!=='verifyEmail'&&mode!=='resetPassword')location.replace('https://'+firebaseConfig.authDomain+'/__/auth/action'+location.search);
+if(mode!=='confirmed'&&(!mode||!code))show(()=>[title('noneTitle'),para('noneText'),openApp()]);
+else if(mode!=='confirmed'&&mode!=='verifyEmail'&&mode!=='resetPassword')location.replace('https://'+firebaseConfig.authDomain+'/__/auth/action'+location.search);
 else try{
  const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);auth.languageCode=lang;
  await auth.authStateReady();
- await (mode==='verifyEmail'?verifyEmail():resetPassword());
+ await ({confirmed,verifyEmail,resetPassword})[mode]();
 }catch(e){console.error(e);problem(e);}

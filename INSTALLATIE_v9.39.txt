@@ -1,0 +1,14 @@
+Spaanse woordentrainer – versie 9.39
+====================================
+
+- De knop Doorgaan op de bevestigingspagina van Firebase gaat naar de eigen pagina van de app.
+  Die verstuurt de aanvraag en laat zien dat dat gelukt is (NL/EN/ES).
+- Op een ander apparaat logt de aanvrager daar één keer in.
+- De actie-URL in Firebase hoeft NIET meer te worden aangepast.
+- Wachtwoord vergeten werkt zoals voorheen, via de pagina van Firebase.
+- firestore.rules en apps-script/Code.gs NIET gewijzigd. Niets in te stellen.
+
+Controleren
+1. Maak een account met een ander e-mailadres (niet zandtkasteel@gmail.com).
+2. Klik op de link in de mail en daarna op Doorgaan: de aanvraag is verstuurd.
+Mails van voor versie 9.39 gaan met Doorgaan nog naar het hoofdscherm van de app.

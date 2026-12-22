@@ -11,6 +11,8 @@ Spaanse woordentrainer – versie 9.38
 - Handleiding, Over de app, Help en README bijgewerkt.
 - firestore.rules en apps-script/Code.gs NIET gewijzigd.
 
+LET OP: Firebase weigert deze instelling op dit moment. Vanaf versie 9.39 is hij niet meer nodig.
+
 Eenmalig instellen (pas als versie 9.38 live staat)
 1. Open https://console.firebase.google.com/project/spanish-vocabulary-trainer/authentication/emails
 2. Kies E-mailadresverificatie en klik op het potlood.
