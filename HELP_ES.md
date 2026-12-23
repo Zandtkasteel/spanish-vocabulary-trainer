@@ -1,3 +1,6 @@
+### v9.41
+Versión 9.41: la pantalla principal muestra cada día una expresión española distinta, con la traducción debajo. Con 🔊 puedes escucharla. Con el menú en español, la traducción aparece en neerlandés.
+
 ### v9.40
 Versión 9.40: en un desafío oyes ahora la palabra correcta en español después de cada respuesta, excepto si se juega contrarreloj. En las pruebas de nivel A1 y A2 oyes la respuesta que eliges; solo al final ves si es correcta. Con 🔊 Repetir pronunciación la escuchas otra vez. Si Pronunciación automática en español está desactivada en Configuración, solo la oyes con ese botón.
 

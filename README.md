@@ -1,3 +1,7 @@
+## v9.41 - Uitdrukking van de dag
+Versie 9.41: op het hoofdscherm staat elke dag een andere Spaanse uitdrukking met de vertaling eronder. Met 🔊 beluister je hem.
+Technisch: nieuw bestand daily-expression.js met 179 uitdrukkingen [es, nl, en], zonder Firebase. De keuze volgt uit de lokale datum (dagnummer modulo aantal), dus iedereen ziet dezelfde. #dailyExpression heeft class session-setting en is daardoor verborgen tijdens een oefening; bij Zinnen bouwen via CSS. Bij Spaanse menutaal wordt de Nederlandse vertaling getoond. Bestand staat in CORE van sw.js. firestore.rules niet gewijzigd.
+
 ## v9.40 - Uitspraak bij uitdagingen en niveautoetsen
 Versie 9.40: in een uitdaging hoor je na elk antwoord het juiste Spaanse woord, behalve bij een uitdaging op tijd. In de niveautoetsen A1 en A2 hoor je het antwoord dat je kiest; of het goed is, zie je pas aan het eind. Met 🔊 Herhaal uitspraak luister je nog een keer. Staat Automatische Spaanse uitspraak in Instellingen uit, dan hoor je het woord alleen via die knop.
 Technisch: speak() staat nu in het nieuwe speech.js en wordt gebruikt door app.js en competition.js (ongewijzigd gedrag in app.js). competition.js leest localStorage spaans-auto-speak bij elk antwoord. tests.js haalt de antwoordteksten uit de vraagtekst (optionTexts). competition.js: geen geluid en geen knop als timed=true. tests-data.json: bij A2 vraag 24 ontbrak antwoord c (Cuál), toegevoegd. speech.js staat in CORE van sw.js. firestore.rules niet gewijzigd.

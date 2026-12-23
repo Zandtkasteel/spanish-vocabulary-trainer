@@ -1,3 +1,6 @@
+### v9.41
+Versie 9.41: op het hoofdscherm staat elke dag een andere Spaanse uitdrukking met de vertaling eronder. Met 🔊 beluister je hem.
+
 ### v9.40
 Versie 9.40: in een uitdaging hoor je na elk antwoord het juiste Spaanse woord, behalve bij een uitdaging op tijd. In de niveautoetsen A1 en A2 hoor je het antwoord dat je kiest; of het goed is, zie je pas aan het eind. Met 🔊 Herhaal uitspraak luister je nog een keer. Staat Automatische Spaanse uitspraak in Instellingen uit, dan hoor je het woord alleen via die knop.
 
