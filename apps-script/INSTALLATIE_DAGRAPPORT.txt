@@ -1,0 +1,38 @@
+Dagrapport: zelftest en gebruikersrapport per mail (eenmalig instellen, ±5 minuten)
+====================================================================================
+
+Wat doet het?
+- Elke dag tussen ongeveer 09:30 en 10:00 één mail aan zandtkasteel@gmail.com met:
+  1. de zelftest (website, bestanden, versienummers, toetsvragen, Firestore, beveiligingsregels,
+     woordenlijst en het bestaande mailscript);
+  2. het gebruik per gebruiker: gisteren, week, maand en jaar.
+- Het onderwerp begint met ✅ (geen fouten), ⚠️ (waarschuwing) of ❌ (fout).
+- Gratis: Spark blijft, geen Cloud Functions. Leest ongeveer 20 documenten plus 3 per gebruiker per dag.
+- De app zelf en firestore.rules zijn niet gewijzigd. Code.gs blijft zoals hij is.
+
+Stap 1 – Project openen
+  Log op script.google.com in als zandtkasteel@gmail.com en open "Spaanse woordentrainer – mail".
+
+Stap 2 – Bestand toevoegen
+  In de Editor (<>): klik bij Bestanden op + > Script en noem het Dagrapport (zonder .gs).
+  Vervang de inhoud door alles uit Dagrapport.gs.
+
+Stap 3 – appsscript.json vervangen
+  Open appsscript.json en vervang de inhoud door het nieuwe bestand.
+  (Niet zichtbaar? Tandwiel > "Manifestbestand appsscript.json weergeven in editor".)
+  Nieuw is alleen de toestemming om Firebase te bekijken; die is nodig om de live regels te vergelijken.
+
+Stap 4 – Aanzetten
+  Klik op Opslaan, open Dagrapport.gs, kies bovenaan de functie "setupDailyReport" en klik Uitvoeren.
+  Google vraagt opnieuw om toestemming: kies je account > Geavanceerd > Ga naar ... (onveilig) > Toestaan.
+  Voer "setup" NIET opnieuw uit; de mails bij aanvragen blijven gewoon werken.
+
+Controle
+  - Binnen een minuut krijg je het eerste rapport (kijk ook in Spam).
+  - Links op de klok (Triggers) staan twee triggers: checkAccessRequests en sendDailyReport.
+
+Los een rapport versturen: functie "sendDailyReport" uitvoeren.
+Uitzetten: functie "stopDailyReport" uitvoeren. ("stop" zet alleen de mails bij aanvragen uit.)
+
+Niet in de zelftest, want dat kan alleen in een browser: inloggen, knoppen en schermen, geluid en de
+import uit Google Sheets. Gebruik daarvoor Instellingen > Beheer > Testpagina beheer.
