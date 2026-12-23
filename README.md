@@ -66,6 +66,10 @@ Technisch: app.js handleAuthState (was anonieme onAuthStateChanged-callback); bi
 Versie 9.24: na het aanmaken van een account meldt de app dat de bevestigingsmail in de map Spam of Ongewenst kan staan, en dat je de app kunt gebruiken zodra de beheerder je toegang heeft gegeven. De mails van het Apps Script (ontvangstbevestiging en goedkeuring) zijn vriendelijker en worden verstuurd namens de makers van de Spaanse Woordentrainer (© 2026 Zandtkasteel).
 Technisch: app.js melding na registratie, i18n.js patroon EN/ES, handleiding hoofdstuk 1. apps-script/Code.gs: SENDER_NAME/SIGNATURE/COPYRIGHT en nieuwe teksten. De Firebase-verificatiemail zelf: tekst is niet aanpasbaar (Firebase, tegen spam); afzendernaam, onderwerp en antwoordadres wel via de console, zie INSTALLATIE_v9.24.txt. firestore.rules ongewijzigd (v9.22).
 
+## Dagrapport per mail (Google Apps Script, los van de app, 23-12-2026)
+Elke dag rond 09:45 krijgt de beheerder één mail met de uitkomst van een zelftest en het gebruik per gebruiker (gisteren, week, maand en jaar). De app blijft v9.40 en firestore.rules is niet gewijzigd.
+Technisch: apps-script/Dagrapport.gs naast Code.gs in hetzelfde Apps Script-project (gebruikt CONFIG); instellen volgens apps-script/INSTALLATIE_DAGRAPPORT.txt. appsscript.json heeft extra scope firebase.readonly om de live regels via de Firebase Rules API met firestore.rules te vergelijken. Schrijft alleen diagnostics/selftest-mail en verwijdert dat meteen. Nieuwe woordcategorie: ook REPORT.CATS aanvullen. Browsertests (inloggen, schermen, geluid, Sheets-import) blijven op de Testpagina beheer.
+
 ## Mail bij toegangsaanvragen (Google Apps Script, los van de app)
 Map apps-script/: Code.gs + appsscript.json + INSTALLATIE_MAIL.txt. Draait in Google Apps Script onder het eigenaar-account van het Firebase-project, leest elke 5 minuten accessRequests via de Firestore REST API en mailt de beheerder bij een nieuwe aanvraag en de aanvrager bij ontvangst en goedkeuring. Gratis (MailApp, max. 100/dag), Spark blijft, geen sleutels in de app. Wordt niet door de app geladen.
 
