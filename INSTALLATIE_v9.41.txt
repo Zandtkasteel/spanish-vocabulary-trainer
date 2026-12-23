@@ -1,0 +1,18 @@
+Spaanse woordentrainer – versie 9.41
+====================================
+
+- Hoofdscherm: elke dag een andere Spaanse uitdrukking, met de vertaling eronder.
+- Knop 🔊 om de uitdrukking te beluisteren.
+- Vertaling in het Nederlands, of in het Engels bij Engelse menutaal. Bij Spaanse menutaal zie je de Nederlandse vertaling.
+- 179 uitdrukkingen; daarna begint de lijst opnieuw. Iedereen ziet op dezelfde dag dezelfde uitdrukking.
+- Tijdens een oefening is de uitdrukking verborgen.
+- Nieuw bestand: daily-expression.js.
+- Gebruikershandleiding (NL/EN/ES), Over de app, Help en README bijgewerkt.
+- firestore.rules NIET gewijzigd (blijft v9.36).
+
+Controleren
+1. Log in: boven de knoppen op het hoofdscherm staat "Uitdrukking van de dag".
+2. Klik op 🔊: je hoort de uitdrukking.
+3. Wissel de taal in Instellingen: de titel en de vertaling wisselen mee.
+4. Start een oefening: de uitdrukking verdwijnt. Klik op Stop: hij staat er weer.
+5. Open de app morgen opnieuw: er staat een andere uitdrukking.

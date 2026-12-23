@@ -1,3 +1,6 @@
+### v9.41
+Version 9.41: the home screen now shows a different Spanish expression every day, with the translation below it. Use 🔊 to listen to it.
+
 ### v9.40
 Version 9.40: in a challenge you now hear the correct Spanish word after each answer, except when playing against the clock. In the A1 and A2 level tests you hear the answer you choose; whether it is correct is only shown at the end. Use 🔊 Repeat pronunciation to listen again. If Automatic Spanish pronunciation is off in Settings, you only hear the word with that button.
 
