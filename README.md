@@ -1,3 +1,7 @@
+## v9.42 - Winnaar in de samenvatting en punten in de ranglijst van uitdagingen
+Versie 9.42: speel je een uitdaging als laatste, dan laat het resultaatvenster behalve goed en fout ook zien wie er heeft gewonnen, met de score van jullie allebei. De ranglijst van de uitdagingen toont nu gespeeld, gewonnen, gelijk, verloren en punten: 2 voor winst, 1 voor gelijkspel en 0 voor verlies.
+Technisch: competition.js haalt na het opslaan de resultaten op (loadOutcome) en geeft de uitslag als outcome door aan showSessionResult in session-result.js. De ranglijst (loadLeaderboard) sorteert op punten, dan gewonnen, dan minst gespeeld. De winnaarregel blijft compareResults(). Lukt het ophalen niet, dan verschijnt het venster zonder uitslag. firestore.rules niet gewijzigd (blijft v9.36).
+
 ## v9.41 - Uitdrukking van de dag
 Versie 9.41: op het hoofdscherm staat elke dag een andere Spaanse uitdrukking met de vertaling eronder. Met 🔊 beluister je hem.
 Technisch: nieuw bestand daily-expression.js met 179 uitdrukkingen [es, nl, en], zonder Firebase. De keuze volgt uit de lokale datum (dagnummer modulo aantal), dus iedereen ziet dezelfde. #dailyExpression heeft class session-setting en is daardoor verborgen tijdens een oefening; bij Zinnen bouwen via CSS. Bij Spaanse menutaal wordt de Nederlandse vertaling getoond. Bestand staat in CORE van sw.js. firestore.rules niet gewijzigd.

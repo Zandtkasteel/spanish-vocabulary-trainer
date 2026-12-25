@@ -1,0 +1,17 @@
+Spaanse woordentrainer – versie 9.42
+====================================
+
+- Speel je een uitdaging als laatste, dan laat het resultaatvenster behalve goed en fout ook zien wie er heeft gewonnen, met de score van jullie allebei.
+- Bij een uitdaging op tijd staan ook beide tijden erbij, en bij een gelijke score de reden van winst of gelijkspel.
+- Speel je als eerste, dan blijft het resultaatvenster zoals het was.
+- De ranglijst van de uitdagingen toont nu gespeeld, gewonnen, gelijk, verloren en punten: 2 voor winst, 1 voor gelijkspel en 0 voor verlies.
+- Volgorde ranglijst: punten, dan gewonnen, dan minst gespeeld.
+- De winnaarregel is niet veranderd.
+- Gewijzigd: competition.js, competition.html, session-result.js en i18n.js.
+- Gebruikershandleiding (NL/EN/ES), Over de app, Help en README bijgewerkt.
+- firestore.rules NIET gewijzigd (blijft v9.36).
+
+Controleren
+1. Speel een uitdaging als eerste: het resultaatvenster toont alleen jouw score.
+2. Laat de tegenstander dezelfde uitdaging spelen: in diens resultaatvenster staat wie er heeft gewonnen, met beide scores.
+3. Kijk onderaan bij Ranglijst: de laatste kolom is Punten en klopt met 2 x gewonnen + gelijk.

@@ -1,3 +1,6 @@
+### v9.42
+Version 9.42: if you are the last to play a challenge, the result window now shows who won as well as correct and wrong answers, with both players' scores. The challenge leaderboard now shows played, won, drawn, lost and points: 2 for a win, 1 for a draw and 0 for a loss.
+
 ### v9.41
 Version 9.41: the home screen now shows a different Spanish expression every day, with the translation below it. Use 🔊 to listen to it.
 

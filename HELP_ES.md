@@ -1,3 +1,6 @@
+### v9.42
+Versión 9.42: si eres el último en jugar un desafío, la ventana de resultados muestra, además de las respuestas correctas e incorrectas, quién ha ganado, con la puntuación de ambos. La clasificación de los desafíos muestra ahora jugados, ganados, empatados, perdidos y puntos: 2 por victoria, 1 por empate y 0 por derrota.
+
 ### v9.41
 Versión 9.41: la pantalla principal muestra cada día una expresión española distinta, con la traducción debajo. Con 🔊 puedes escucharla. Con el menú en español, la traducción aparece en neerlandés.
 
