@@ -2,8 +2,8 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {getFirestore,doc,getDoc,setDoc,writeBatch,serverTimestamp,collection,getDocs,getDocsFromServer,getDocFromServer,runTransaction,query,where,onSnapshot} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import {firebaseConfig} from './firebase-config.js';
-import {fetchVocabulary,dbErrorText} from './vocabulary-pack.js?v=9.41';
-import {speak} from './speech.js?v=9.41';
+import {fetchVocabulary,dbErrorText} from './vocabulary-pack.js?v=9.42';
+import {speak} from './speech.js?v=9.42';
 // v8.94: altijd Google-accountkeuze tonen, zodat wisselen van account na uitloggen kan
 const googleProvider=()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return p;};
 const $=id=>document.getElementById(id),app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);let user=null,game=null,gameId='',index=0,good=0,mistakes=[],answered=false,username='',directory=new Map(),challengeUnsub=null;
@@ -149,6 +149,25 @@ function outcomeText(a,b,timed){
  const [w,l]=c>0?[a,b]:[b,a];
  const byTime=w.good===l.good;
  return '\uD83C\uDFC6 Winnaar: '+(w.username||'Deelnemer')+(byTime?' ('+Math.round((l.durationMs-w.durationMs)/1000)+' seconden sneller)':'');}
+// v9.42: uitslag voor het resultaatvenster van wie als laatste speelt. null zolang de tegenstander nog niet heeft gespeeld.
+const OUTCOME_TEXT={
+ nl:{win:'Jij hebt gewonnen!',lose:n=>n+' heeft gewonnen',draw:'Gelijkspel',you:'jij',score:(g,b)=>g+' goed, '+b+' fout',faster:s=>'Gelijke score, maar '+s+' seconden sneller',close:'Gelijke score en minder dan 10 seconden verschil'},
+ en:{win:'You won!',lose:n=>n+' won',draw:'Draw',you:'you',score:(g,b)=>g+' correct, '+b+' wrong',faster:s=>'Equal score, but '+s+' seconds faster',close:'Equal score and less than 10 seconds difference'},
+ es:{win:'¡Has ganado!',lose:n=>'Ha ganado '+n,draw:'Empate',you:'tú',score:(g,b)=>g+(g===1?' correcta, ':' correctas, ')+b+(b===1?' incorrecta':' incorrectas'),faster:s=>'Misma puntuación, pero '+s+' segundos más rápido',close:'Misma puntuación y menos de 10 segundos de diferencia'}
+};
+function resultOutcome(mine,other,timed,total){
+ const t=OUTCOME_TEXT[uiLang()]||OUTCOME_TEXT.nl,c=compareResults(mine,other,timed),both=timed&&hasTime(mine)&&hasTime(other);
+ const line=(r,me)=>(r.username||'Deelnemer')+(me?' ('+t.you+')':'')+': '+t.score(r.good,total-r.good)+(timed&&hasTime(r)?' · \u23F1\uFE0F '+fmtTime(r.durationMs):'');
+ const lines=[line(mine,true),line(other,false)];if(c<0)lines.reverse();
+ if(mine.good===other.good&&both)lines.push(c===0?t.close:t.faster(Math.round(Math.abs(mine.durationMs-other.durationMs)/1000)));
+ return {state:c>0?'win':c<0?'lose':'draw',title:c>0?'\uD83C\uDFC6 '+t.win:c<0?'\uD83C\uDFC6 '+t.lose(other.username||'Deelnemer'):'\uD83E\uDD1D '+t.draw,lines};}
+// Het resultaat is dan al opgeslagen: lukt ophalen niet (binnen 5 s), dan verschijnt het venster gewoon zonder uitslag.
+async function loadOutcome(id,g,mine){
+ if(g.schemaVersion!==2||g.participantUids?.length!==2)return null;
+ try{const snap=await Promise.race([getDocsFromServer(collection(db,'competitions',id,'results')),new Promise((_,no)=>setTimeout(()=>no(Error('time-out')),5000))]);
+  const otherUid=g.participantUids.find(x=>x!==mine.uid),other=snap.docs.find(x=>x.id===otherUid)?.data();
+  return other?resultOutcome(mine,other,g.timed===true,g.questions.length):null;
+ }catch(e){console.warn('Uitslag ophalen mislukt:',e.message);return null;}}
 async function openGame(autoStart=false){if(!user)return;const current=user;try{const id=$('code').value.trim();if(!/^[A-Za-z0-9]{10,30}$/.test(id))throw Error('Ongeldige wedstrijdcode.');const snap=await getDoc(doc(db,'competitions',id));if(!snap.exists())throw Error('Wedstrijd niet gevonden of geen toegang.');if(user?.uid!==current.uid)return;if(!isParticipant(snap.data(),current)){closeGame();void loadMyChallenges();msg(NOT_YOURS);return;}game=snap.data();gameId=id;const finished=Date.now()>game.expires;
  $('join').hidden=false;
  $('details').textContent=game.title+' · '+game.questions.length+' vragen'+(game.timed?' · \u23F1\uFE0F op tijd':'')+' · '+(finished?'gesloten':'open tot '+new Date(game.expires).toLocaleString('nl-NL'));
@@ -163,7 +182,7 @@ $('shareWhatsapp').onclick=()=>{if(!gameId){msg('Maak of open eerst een uitdagin
 $('copy').onclick=async()=>{const text=invitationText();try{await navigator.clipboard.writeText(text);msg('Uitnodiging gekopieerd.')}catch(_){msg(text)}};
 function startQuiz(){if(!isParticipant(game,user)){msg(NOT_YOURS);return;}quizUid=user.uid;document.body.classList.add('challenge-quiz-active');index=0;good=0;mistakes=[];$('quiz').hidden=false;startTimer();show();$('quiz').scrollIntoView({behavior:'smooth',block:'start'});}
 function show(){const q=game.questions[index];answered=false;$('next').hidden=true;$('repeat').hidden=true;$('feedback').textContent='';$('progress').textContent='Vraag '+(index+1)+' van '+game.questions.length;$('question').textContent=q.q;$('answers').replaceChildren();q.options.forEach(opt=>{const b=document.createElement('button');b.textContent=opt;b.onclick=()=>{if(answered)return;answered=true;const ok=opt===q.correct;if(ok)good++;else mistakes.push({q:q.q,a:q.correct});$('feedback').textContent=ok?'Goed!':'Niet goed. Correct: '+q.correct;for(const x of $('answers').children)x.disabled=true;if(index===game.questions.length-1)finishTimer();$('next').hidden=false;if(withSound()){$('repeat').hidden=false;if(autoSpeak())speak(q.correct);}};$('answers').append(b)})}
-$('next').onclick=async()=>{if(!user||user.uid!==quizUid||!isParticipant(game,user)){closeGame();if(user)void loadMyChallenges();msg(NOT_YOURS);return;}index++;if(index<game.questions.length){show();return;}$('next').disabled=true;try{await setDoc(doc(db,'competitions',gameId,'results',user.uid),{uid:user.uid,username:username||'Deelnemer',good,total:game.questions.length,completedAt:Date.now(),...(game.timed&&quizDuration>0?{durationMs:Math.round(quizDuration)}:{})});window.dispatchEvent(new CustomEvent('spaans-usage',{detail:{exercises:1,questions:game.questions.length}}));try{localStorage.removeItem(timerKey());}catch(_){}stopTimer();$('quiz').hidden=true;document.body.classList.remove('challenge-quiz-active');const timeTxt=game.timed&&quizDuration>0?fmtTime(quizDuration):'';msg('Klaar! Je score: '+good+'/'+game.questions.length+(timeTxt?' · Jouw tijd: '+timeTxt:''));window.showSessionResult?.({title:({en:'Challenge completed',es:'Reto terminado'})[uiLang()]||'Uitdaging afgerond',good,total:game.questions.length,errors:mistakes,extra:timeTxt?(({en:'\u23F1\uFE0F Your time: ',es:'\u23F1\uFE0F Tu tiempo: '})[uiLang()]||'\u23F1\uFE0F Jouw tijd: ')+timeTxt:undefined});await openGame();void loadMyChallenges();}catch(e){index--;msg('Opslaan mislukt: '+dbErrorText(e))}finally{$('next').disabled=false}};
+$('next').onclick=async()=>{if(!user||user.uid!==quizUid||!isParticipant(game,user)){closeGame();if(user)void loadMyChallenges();msg(NOT_YOURS);return;}index++;if(index<game.questions.length){show();return;}$('next').disabled=true;try{const mine={uid:user.uid,username:username||'Deelnemer',good,total:game.questions.length,completedAt:Date.now(),...(game.timed&&quizDuration>0?{durationMs:Math.round(quizDuration)}:{})};await setDoc(doc(db,'competitions',gameId,'results',user.uid),mine);window.dispatchEvent(new CustomEvent('spaans-usage',{detail:{exercises:1,questions:game.questions.length}}));try{localStorage.removeItem(timerKey());}catch(_){}stopTimer();$('quiz').hidden=true;document.body.classList.remove('challenge-quiz-active');const timeTxt=game.timed&&quizDuration>0?fmtTime(quizDuration):'';msg('Klaar! Je score: '+good+'/'+game.questions.length+(timeTxt?' · Jouw tijd: '+timeTxt:''));const outcome=await loadOutcome(gameId,game,mine);if(user?.uid!==mine.uid)return;window.showSessionResult?.({outcome,title:({en:'Challenge completed',es:'Reto terminado'})[uiLang()]||'Uitdaging afgerond',good,total:game.questions.length,errors:mistakes,extra:timeTxt?(({en:'\u23F1\uFE0F Your time: ',es:'\u23F1\uFE0F Tu tiempo: '})[uiLang()]||'\u23F1\uFE0F Jouw tijd: ')+timeTxt:undefined});await openGame();void loadMyChallenges();if(outcome)void loadLeaderboard();}catch(e){index--;msg('Opslaan mislukt: '+dbErrorText(e))}finally{$('next').disabled=false}};
 
 // Admin-only overzicht; Firestore rules must independently enforce owner access.
 $('loadAllScores').addEventListener('click',async()=>{
@@ -262,6 +281,8 @@ $('loadAllScores').addEventListener('click',async()=>{
  }catch(e){status.textContent='Uitdagingen ophalen mislukt: '+dbErrorText(e);}
  finally{button.disabled=false;if(refreshPending){refreshPending=false;queueMicrotask(refreshOnOpen);}}
  }
+ // v9.42: stand zoals bij voetbal: 2 punten voor winst, 1 voor gelijkspel, 0 voor verlies. Volgorde: punten, gewonnen, minst gespeeld.
+ const played=s=>s.w+s.d+s.l,points=s=>s.w*2+s.d;
  async function loadLeaderboard(){const box=$('leaderboardRows');box.replaceChildren();if(!user)return;
  try{const [modern,legacy]=await Promise.all([getDocs(query(collection(db,'competitions'),where('participantUids','array-contains',user.uid))),getDocs(query(collection(db,'competitions'),where('emails','array-contains',norm(user.email))))]);
  const games=new Map([...legacy.docs,...modern.docs].map(x=>[x.id,x]));const totals=new Map();
@@ -270,8 +291,8 @@ $('loadAllScores').addEventListener('click',async()=>{
  for(const [self,other,idx] of [[a,b,0],[b,a,1]]){const id=self.id,name=data.participantNames?.[idx]||self.data().username||'Speler';const score=totals.get(id)||{name,w:0,d:0,l:0};const cmp=compareResults(self.data(),other.data(),data.timed===true);if(cmp>0)score.w++;else if(cmp===0)score.d++;else score.l++;totals.set(id,score);}}
  }
  if(!totals.size){box.textContent='Nog geen volledig gespeelde uitdagingen.';return;}
- const table=document.createElement('table'),thead=document.createElement('thead'),head=document.createElement('tr');for(const name of ['Gebruiker','Gewonnen','Gelijk','Verloren']){const th=document.createElement('th');th.textContent=name;head.append(th);}thead.append(head);table.append(thead);const tbody=document.createElement('tbody');
- for(const score of [...totals.values()].sort((a,b)=>b.w-a.w||b.d-a.d)){const tr=document.createElement('tr');for(const value of [score.name,score.w,score.d,score.l]){const td=document.createElement('td');td.textContent=value;tr.append(td);}tbody.append(tr);}table.append(tbody);box.append(table);
+ const table=document.createElement('table'),thead=document.createElement('thead'),head=document.createElement('tr');for(const name of ['Gebruiker','Gespeeld','Gewonnen','Gelijk','Verloren','Punten']){const th=document.createElement('th');th.textContent=name;head.append(th);}thead.append(head);table.append(thead);const tbody=document.createElement('tbody');
+ for(const score of [...totals.values()].sort((a,b)=>points(b)-points(a)||b.w-a.w||played(a)-played(b))){const tr=document.createElement('tr');for(const value of [score.name,played(score),score.w,score.d,score.l,points(score)]){const td=document.createElement('td');td.textContent=value;tr.append(td);}tbody.append(tr);}table.append(tbody);box.append(table);
  }catch(e){box.textContent='Ranglijst ophalen mislukt: '+e.message;}
  }
  $('refreshLeaderboard').addEventListener('click',loadLeaderboard);

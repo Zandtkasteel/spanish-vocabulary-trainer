@@ -12,6 +12,8 @@ Object.assign(D,{"📊 Gebruik per gebruiker": {"en": "📊 Usage per user", "es
 Object.assign(D,{"Ban":{"en":"Ban","es":"Bloquear"},"Deblokkeer":{"en":"Unblock","es":"Desbloquear"},"Verwijder toegang":{"en":"Remove access","es":"Quitar el acceso"}});
 // v9.30: uitdaging alleen voor deelnemers.
 Object.assign(D,{"Deze uitdaging is niet van jou. Alleen de deelnemers kunnen hem spelen.":{"en":"This challenge is not yours. Only the participants can play it.","es":"Este desafío no es tuyo. Solo los participantes pueden jugarlo."}});
+// v9.42: ranglijst van de uitdagingen.
+Object.assign(D,{"Gebruiker":{"en":"User","es":"Usuario"},"Gespeeld":{"en":"Played","es":"Jugados"},"Gewonnen":{"en":"Won","es":"Ganados"},"Gelijk":{"en":"Drawn","es":"Empatados"},"Verloren":{"en":"Lost","es":"Perdidos"},"Punten":{"en":"Points","es":"Puntos"},"Punten: gewonnen 2, gelijk 1, verloren 0.":{"en":"Points: win 2, draw 1, loss 0.","es":"Puntos: victoria 2, empate 1, derrota 0."}});
 const K='spaans-a1-ui-language';
 const supported=['nl','en','es'];
 let language=localStorage.getItem(K)||'nl';if(!supported.includes(language))language='nl';

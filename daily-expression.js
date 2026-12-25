@@ -1,7 +1,7 @@
 // v9.41: elke dag een andere Spaanse uitdrukking op het hoofdscherm, met de vertaling eronder.
 // Zelfstandig, zonder Firebase. Iedereen ziet op dezelfde datum dezelfde uitdrukking; na de laatste begint de lijst opnieuw.
 // Rij: [Spaans, Nederlands, Engels]. Aanvullen kan onderaan de lijst.
-import {speak} from './speech.js?v=9.41';
+import {speak} from './speech.js?v=9.42';
 
 const EXPRESSIONS=[
 ['Más vale tarde que nunca.','Beter laat dan nooit.','Better late than never.'],

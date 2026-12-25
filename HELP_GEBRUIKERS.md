@@ -1,3 +1,6 @@
+### v9.42
+Versie 9.42: speel je een uitdaging als laatste, dan laat het resultaatvenster behalve goed en fout ook zien wie er heeft gewonnen, met de score van jullie allebei. De ranglijst van de uitdagingen toont nu gespeeld, gewonnen, gelijk, verloren en punten: 2 voor winst, 1 voor gelijkspel en 0 voor verlies.
+
 ### v9.41
 Versie 9.41: op het hoofdscherm staat elke dag een andere Spaanse uitdrukking met de vertaling eronder. Met 🔊 beluister je hem.
 
