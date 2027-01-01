@@ -1,3 +1,7 @@
+## v9.44 - Uitnodiging: inloggen met of zonder Google
+Versie 9.44: de uitnodiging van de beheerder legt nu uit dat een Google-account niet verplicht is, met aparte stappen voor inloggen met en zonder Google.
+Technisch: alleen de teksten van spaansInvitation in pwa-actions.js. firestore.rules niet gewijzigd (blijft v9.36).
+
 ## v9.43 - Installeren op iPhone en duidelijke uitnodiging
 Versie 9.43: app installeren toont op een iPhone of iPad nu de juiste stappen, met de deelknop erbij. De uitleg is er ook in het Engels en Spaans. De uitnodiging van de beheerder legt nu uit hoe je de app installeert op iPhone, iPad en Android, en gebruikt het juiste adres van de app.
 Technisch: install-tip.js vult #installHelpBody per taal en apparaat (iPhone/iPad: alleen de iOS-stappen; iOS kent geen beforeinstallprompt). De teksten van de uitnodiging (Beheer) en Deel de app staan in pwa-actions.js (spaansInvitation, shareText) en volgen de taal van de app. De uitnodiging verwees nog naar fvdzandt.github.io; nu volgt het adres uit de app zelf. apps-script/Code.gs: goedkeuringsmail met dezelfde iPhone-stappen (zelf plakken in Apps Script). firestore.rules niet gewijzigd (blijft v9.36).

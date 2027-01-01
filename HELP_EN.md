@@ -1,3 +1,6 @@
+### v9.44
+Version 9.44: the administrator's invitation now explains that a Google account is not required, with separate steps for signing in with and without Google.
+
 ### v9.43
 Version 9.43: install app now shows the right steps on an iPhone or iPad, including the Share button. The instructions are also available in English and Spanish. The administrator's invitation now explains how to install the app on iPhone, iPad and Android, and uses the app's correct address.
 

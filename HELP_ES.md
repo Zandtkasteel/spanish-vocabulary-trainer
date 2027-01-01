@@ -1,3 +1,6 @@
+### v9.44
+Versión 9.44: la invitación del administrador explica ahora que no hace falta una cuenta de Google, con pasos separados para iniciar sesión con y sin Google.
+
 ### v9.43
 Versión 9.43: instalar app muestra ahora los pasos correctos en un iPhone o iPad, con el botón Compartir. Las instrucciones también están en inglés y español. La invitación del administrador explica ahora cómo instalar la app en iPhone, iPad y Android, y usa la dirección correcta de la app.
 
