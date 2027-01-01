@@ -1,0 +1,11 @@
+Spaanse woordentrainer – versie 9.44
+====================================
+
+- Uitnodiging in Beheer (NL/EN/ES): een Google-account is niet verplicht. Aparte stappen voor inloggen met Google en zonder Google (Nieuw account).
+- De uitnodiging zegt duidelijk welk e-mailadres de genodigde moet gebruiken.
+- Gewijzigd: pwa-actions.js en index.html (handleiding, Over de app).
+- Help en README bijgewerkt. firestore.rules NIET gewijzigd (blijft v9.36).
+
+Controleren
+1. Beheer > Gebruikers: vul een e-mailadres in en klik op Uitnodigen.
+2. In de tekst staan de blokken MET GOOGLE, ZONDER GOOGLE, IPHONE / IPAD en ANDROID.
