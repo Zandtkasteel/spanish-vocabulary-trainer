@@ -1,0 +1,22 @@
+Spaanse woordentrainer – versie 9.43
+====================================
+
+- App installeren toont op iPhone en iPad nu alleen de stappen voor iPhone en iPad (Safari, deelknop, Zet op beginscherm). Apple staat installeren met één knop niet toe.
+- Opent iemand de app op een iPhone in een andere browser, dan staat er bovenaan dat de app eerst in Safari geopend moet worden.
+- De installatie-uitleg is er nu ook in het Engels en Spaans.
+- Uitnodiging in Beheer: installatiestappen voor iPhone/iPad en Android, in de taal van de app. Het oude adres fvdzandt.github.io is vervangen door zandtkasteel.github.io.
+- iPhone/iPad en Android staan overal in een eigen blok met eigen genummerde stappen (uitnodiging en goedkeuringsmail) of een eigen kaart (installatiescherm op Android en computer).
+- Deel de app: tekst met uitleg voor iPhone/iPad en Android.
+- Goedkeuringsmail (apps-script/Code.gs): dezelfde iPhone-stappen. Deze werkt pas na plakken in Apps Script, zie hieronder.
+- Gewijzigd: install-tip.js, pwa-actions.js, app.js, i18n.js, index.html en apps-script/Code.gs.
+- Gebruikershandleiding (NL/EN/ES), Over de app, Help en README bijgewerkt.
+- firestore.rules NIET gewijzigd (blijft v9.36).
+
+Goedkeuringsmail bijwerken (eenmalig)
+1. Open script.google.com en het project met de mail bij aanvragen.
+2. Vervang de inhoud van Code.gs door het nieuwe bestand en klik op Opslaan. Dagrapport.gs blijft ongewijzigd.
+3. Opnieuw setup uitvoeren is niet nodig.
+
+Controleren
+1. Open de app op een iPhone in Safari en tik op App installeren: je ziet vier stappen met de deelknop.
+2. Maak in Beheer > Gebruikers een uitnodiging: de tekst bevat de stappen voor iPhone en Android.

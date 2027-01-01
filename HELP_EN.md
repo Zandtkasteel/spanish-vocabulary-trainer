@@ -1,3 +1,6 @@
+### v9.43
+Version 9.43: install app now shows the right steps on an iPhone or iPad, including the Share button. The instructions are also available in English and Spanish. The administrator's invitation now explains how to install the app on iPhone, iPad and Android, and uses the app's correct address.
+
 ### v9.42
 Version 9.42: if you are the last to play a challenge, the result window now shows who won as well as correct and wrong answers, with both players' scores. The challenge leaderboard now shows played, won, drawn, lost and points: 2 for a win, 1 for a draw and 0 for a loss.
 

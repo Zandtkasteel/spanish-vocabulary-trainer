@@ -1,3 +1,6 @@
+### v9.43
+Versie 9.43: app installeren toont op een iPhone of iPad nu de juiste stappen, met de deelknop erbij. De uitleg is er ook in het Engels en Spaans. De uitnodiging van de beheerder legt nu uit hoe je de app installeert op iPhone, iPad en Android, en gebruikt het juiste adres van de app.
+
 ### v9.42
 Versie 9.42: speel je een uitdaging als laatste, dan laat het resultaatvenster behalve goed en fout ook zien wie er heeft gewonnen, met de score van jullie allebei. De ranglijst van de uitdagingen toont nu gespeeld, gewonnen, gelijk, verloren en punten: 2 voor winst, 1 voor gelijkspel en 0 voor verlies.
 
