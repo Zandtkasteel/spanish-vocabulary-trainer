@@ -1,3 +1,6 @@
+### v9.43
+Versión 9.43: instalar app muestra ahora los pasos correctos en un iPhone o iPad, con el botón Compartir. Las instrucciones también están en inglés y español. La invitación del administrador explica ahora cómo instalar la app en iPhone, iPad y Android, y usa la dirección correcta de la app.
+
 ### v9.42
 Versión 9.42: si eres el último en jugar un desafío, la ventana de resultados muestra, además de las respuestas correctas e incorrectas, quién ha ganado, con la puntuación de ambos. La clasificación de los desafíos muestra ahora jugados, ganados, empatados, perdidos y puntos: 2 por victoria, 1 por empate y 0 por derrota.
 
