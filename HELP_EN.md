@@ -1,3 +1,6 @@
+### v9.45
+Version 9.45: on a computer, the 📧 Send invitation button in Administration now opens Gmail for zandtkasteel@gmail.com directly, with the recipient, subject and text filled in. The administrator clicks Send. On a phone or tablet the mail app opens.
+
 ### v9.44
 Version 9.44: the administrator's invitation now explains that a Google account is not required, with separate steps for signing in with and without Google.
 

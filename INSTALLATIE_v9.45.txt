@@ -1,0 +1,13 @@
+Spaanse woordentrainer – versie 9.45
+====================================
+
+- Beheer > Gebruikers: de knop "Verstuur uitnodiging" opent op de computer direct Gmail van zandtkasteel@gmail.com, met ontvanger, onderwerp en tekst ingevuld. Je klikt zelf op Verzenden.
+- Ben je in die browser niet ingelogd met zandtkasteel, dan vraagt Google je eerst in te loggen.
+- Op telefoon of tablet opent de mail-app. Kies daar zelf zandtkasteel@gmail.com als afzender.
+- Gewijzigd: app.js en index.html (handleiding, Over de app).
+- Help en README bijgewerkt. firestore.rules NIET gewijzigd (blijft v9.36).
+
+Controleren
+1. Beheer > Gebruikers: vul een e-mailadres in en klik op Uitnodigen.
+2. Klik op Verstuur uitnodiging. Gmail opent in een nieuw tabblad met alles ingevuld.
+3. Controleer de afzender en klik op Verzenden. Daarna staat de mail in Verzonden van zandtkasteel.
