@@ -1,3 +1,6 @@
+### v9.47
+Version 9.47: the 📧 Send invitation button in Administration now sends the invitation directly from zandtkasteel@gmail.com, also from a phone. The email is sent within about 5 minutes and Invitations shows whether it was sent or failed.
+
 ### v9.45
 Version 9.45: on a computer, the 📧 Send invitation button in Administration now opens Gmail for zandtkasteel@gmail.com directly, with the recipient, subject and text filled in. The administrator clicks Send. On a phone or tablet the mail app opens.
 

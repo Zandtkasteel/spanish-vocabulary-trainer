@@ -7,6 +7,7 @@ Wat doet het?
                     + ontvangstbevestiging aan de aanvrager (NL/EN/ES).
 - Goedgekeurd      -> mail "Je hebt toegang" aan de aanvrager.
 - Afgewezen        -> standaard geen mail (aan te zetten met MAIL_ON_REJECT: true).
+- Uitnodiging      -> mail aan de genodigde als je in Beheer op "Verstuur uitnodiging" klikt (v9.47).
 - Mails gaan vanuit het Gmail-account waarmee je het script maakt (max. 100 per dag, gratis).
 - Geen Cloud Functions, Firebase blijft op Spark. Er komt geen sleutel in de app.
 

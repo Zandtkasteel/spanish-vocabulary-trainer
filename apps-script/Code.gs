@@ -1,5 +1,5 @@
 /**
- * Spaanse woordentrainer A1/A2 – mail bij toegangsaanvragen (v9.43: duidelijke iPhone-stappen in goedkeuringsmail)
+ * Spaanse woordentrainer A1/A2 – mail bij toegangsaanvragen en uitnodigingen (v9.47: verstuurt uitnodigingen uit Beheer)
  *
  * Draait in Google Apps Script onder het Google-account dat eigenaar is van het
  * Firebase-project "spanish-vocabulary-trainer". Gratis (Spark blijft), geen Cloud Functions,
@@ -10,6 +10,7 @@
  *                                                          + ontvangstbevestiging aan de aanvrager.
  *  2. Goedgekeurde aanvraag (status 'approved')            -> mail aan de aanvrager.
  *  3. Afgewezen aanvraag: standaard GEEN mail (zie MAIL_ON_REJECT).
+ *  4. Uitnodiging uit Beheer (invites, mailStatus 'queued')  -> mail aan de genodigde; status terug naar de app.
  * Elke mail wordt maar één keer verstuurd (bijgehouden in Script-eigenschappen).
  *
  * Eenmalig instellen: zie apps-script/INSTALLATIE_MAIL.txt. Kort: plak dit bestand en appsscript.json,
@@ -72,6 +73,9 @@ function checkAccessRequests() {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) return;
   try {
+    // Een fout bij de uitnodigingen mag de toegangsaanvragen niet tegenhouden (en andersom).
+    try { sendInvites_(); } catch (e) { Logger.log('Uitnodigingen: ' + e.message); }
+
     const props = PropertiesService.getScriptProperties();
     const sent = [];
 
@@ -108,6 +112,57 @@ function checkAccessRequests() {
   }
 }
 
+/* ---------------- Uitnodigingen uit Beheer (v9.47) ---------------- */
+
+/**
+ * De app zet mailStatus 'queued' met onderwerp en tekst op invites/{e-mail}; alleen de beheerder mag dat.
+ * Eerst 'sending' vastleggen en dan pas mailen: liever één keer 'onbekend' dan twee keer dezelfde mail.
+ * Uitnodigingen zonder mailStatus (alles van voor v9.47) worden nooit gemaild.
+ */
+function sendInvites_() {
+  inviteHeartbeat_();
+  const docs = runQueryRaw_('invites', { fieldFilter: { field: { fieldPath: 'mailStatus' }, op: 'EQUAL', value: { stringValue: 'queued' } } });
+  docs.forEach(doc => {
+    const s = name => (doc.fields[name] && doc.fields[name].stringValue) || '';
+    const email = doc.name.split('/').pop();
+    if (MailApp.getRemainingDailyQuota() < 1) { Logger.log('Maillimiet van vandaag bereikt; ' + email + ' blijft klaarstaan.'); return; }
+    // Gewijzigd of verwijderd sinds het opvragen: overslaan, de volgende controle kijkt opnieuw.
+    if (!patchDoc_(doc.name, { mailStatus: { stringValue: 'sending' } }, { updateTime: doc.updateTime })) return;
+    let error = '';
+    if (s('status') !== 'invited') error = 'uitnodiging is niet meer open (' + s('status') + ')';
+    else if (!s('mailSubject') || !s('mailText')) error = 'onderwerp of tekst ontbreekt';
+    else {
+      try {
+        MailApp.sendEmail({ to: email, subject: s('mailSubject'), body: s('mailText'), name: CONFIG.SENDER_NAME, replyTo: CONFIG.ADMIN_EMAIL });
+      } catch (e) { error = String(e.message || e).slice(0, 200); }
+    }
+    patchDoc_(doc.name, {
+      mailStatus: { stringValue: error ? 'failed' : 'sent' },
+      mailError: { stringValue: error },
+      mailSentAt: { timestampValue: new Date().toISOString() }
+    }, { exists: true });
+    Logger.log((error ? 'uitnodiging mislukt (' + error + '): ' : 'uitnodiging verstuurd: ') + email);
+  });
+}
+
+/** Laat de app weten dat dit script uitnodigingen verstuurt (settings/mailer, hooguit elke 20 minuten). */
+function inviteHeartbeat_() {
+  const props = PropertiesService.getScriptProperties();
+  if (Date.now() - (Number(props.getProperty('inviteHeartbeat')) || 0) < 20 * 60 * 1000) return;
+  patchDoc_('projects/' + CONFIG.PROJECT_ID + '/databases/(default)/documents/settings/mailer', { invitesAt: { timestampValue: new Date().toISOString() } });
+  props.setProperty('inviteHeartbeat', String(Date.now()));
+}
+
+/** Wijzigt alleen de genoemde velden. Geeft false als niet aan de voorwaarde (precondition) is voldaan. */
+function patchDoc_(name, fields, precondition) {
+  const write = { update: { name: name, fields: fields }, updateMask: { fieldPaths: Object.keys(fields) } };
+  if (precondition) write.currentDocument = precondition;
+  const url = 'https://firestore.googleapis.com/v1/projects/' + CONFIG.PROJECT_ID + '/databases/(default)/documents:commit';
+  const res = fetchFirestore_('post', url, { writes: [write] }, [400, 404, 409]);
+  if (res.getResponseCode() !== 200) Logger.log('Niet gewijzigd (' + res.getResponseCode() + '): ' + res.getContentText().slice(0, 200));
+  return res.getResponseCode() === 200;
+}
+
 /* ---------------- Firestore (REST, met de rechten van dit Google-account) ---------------- */
 
 function queryRequests_(status) {
@@ -120,11 +175,20 @@ function queryDecidedSince_(date) {
 }
 
 function runQuery_(where) {
+  return runQueryRaw_('accessRequests', where).map(parseRequest_);
+}
+
+function runQueryRaw_(collectionId, where) {
   const url = 'https://firestore.googleapis.com/v1/projects/' + CONFIG.PROJECT_ID +
     '/databases/(default)/documents:runQuery';
-  const body = { structuredQuery: { from: [{ collectionId: 'accessRequests' }], where: where, limit: 50 } };
+  const res = fetchFirestore_('post', url, { structuredQuery: { from: [{ collectionId: collectionId }], where: where, limit: 50 } });
+  return JSON.parse(res.getContentText()).filter(x => x.document).map(x => x.document);
+}
+
+/** Verzoek aan Firestore; codes in allowed zijn geen fout (voor voorwaarden bij het schrijven). */
+function fetchFirestore_(method, url, body, allowed) {
   const res = UrlFetchApp.fetch(url, {
-    method: 'post',
+    method: method,
     contentType: 'application/json',
     payload: JSON.stringify(body),
     headers: {
@@ -133,14 +197,13 @@ function runQuery_(where) {
     },
     muteHttpExceptions: true
   });
-  if (res.getResponseCode() !== 200) {
-    const err = new Error('Firestore gaf ' + res.getResponseCode() + ': ' + res.getContentText().slice(0, 500));
-    err.quota = res.getResponseCode() === 429;
+  const code = res.getResponseCode();
+  if (code !== 200 && (allowed || []).indexOf(code) < 0) {
+    const err = new Error('Firestore gaf ' + code + ': ' + res.getContentText().slice(0, 500));
+    err.quota = code === 429;
     throw err;
   }
-  return JSON.parse(res.getContentText())
-    .filter(x => x.document)
-    .map(x => parseRequest_(x.document));
+  return res;
 }
 
 function parseRequest_(doc) {

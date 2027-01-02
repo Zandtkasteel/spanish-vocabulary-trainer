@@ -1,3 +1,6 @@
+### v9.47
+Versión 9.47: el botón 📧 Enviar invitación de Administración envía ahora la invitación directamente desde zandtkasteel@gmail.com, también desde un teléfono. El correo sale en unos 5 minutos y en Invitaciones se ve si se ha enviado o ha fallado.
+
 ### v9.45
 Versión 9.45: en el ordenador, el botón 📧 Enviar invitación de Administración abre ahora directamente el Gmail de zandtkasteel@gmail.com, con el destinatario, el asunto y el texto ya rellenados. El administrador hace clic en Enviar. En un teléfono o una tableta se abre la aplicación de correo.
 
