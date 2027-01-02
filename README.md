@@ -1,3 +1,7 @@
+## v9.45 - Uitnodiging direct via Gmail van de beheerder
+Versie 9.45: op de computer opent de knop 📧 Verstuur uitnodiging in Beheer nu direct Gmail van zandtkasteel@gmail.com, met ontvanger, onderwerp en tekst ingevuld. De beheerder klikt zelf op Verzenden. Op een telefoon of tablet opent de mail-app.
+Technisch: #mailInvite in app.js opent op de computer een Gmail-opstellink via accounts.google.com/AccountChooser (gmailComposeUrl); op touch-apparaten blijft het mailto, omdat Gmail-opstellinks daar niet werken. firestore.rules niet gewijzigd (blijft v9.36).
+
 ## v9.44 - Uitnodiging: inloggen met of zonder Google
 Versie 9.44: de uitnodiging van de beheerder legt nu uit dat een Google-account niet verplicht is, met aparte stappen voor inloggen met en zonder Google.
 Technisch: alleen de teksten van spaansInvitation in pwa-actions.js. firestore.rules niet gewijzigd (blijft v9.36).

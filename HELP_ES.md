@@ -1,3 +1,6 @@
+### v9.45
+Versión 9.45: en el ordenador, el botón 📧 Enviar invitación de Administración abre ahora directamente el Gmail de zandtkasteel@gmail.com, con el destinatario, el asunto y el texto ya rellenados. El administrador hace clic en Enviar. En un teléfono o una tableta se abre la aplicación de correo.
+
 ### v9.44
 Versión 9.44: la invitación del administrador explica ahora que no hace falta una cuenta de Google, con pasos separados para iniciar sesión con y sin Google.
 

@@ -1,3 +1,6 @@
+### v9.45
+Versie 9.45: op de computer opent de knop 📧 Verstuur uitnodiging in Beheer nu direct Gmail van zandtkasteel@gmail.com, met ontvanger, onderwerp en tekst ingevuld. De beheerder klikt zelf op Verzenden. Op een telefoon of tablet opent de mail-app.
+
 ### v9.44
 Versie 9.44: de uitnodiging van de beheerder legt nu uit dat een Google-account niet verplicht is, met aparte stappen voor inloggen met en zonder Google.
 
