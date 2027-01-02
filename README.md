@@ -1,3 +1,7 @@
+## v9.46 - Standaardinstellingen voor nieuwe accounts
+Versie 9.46: nieuwe accounts starten met vaste standaardinstellingen: 10 vragen, automatisch doorgaan op Nooit, automatische Spaanse uitspraak aan, alle leerniveaus en deelname aan de weekcompetitie aan. Bestaande gebruikers houden hun eigen instellingen. Alles blijft aan te passen in Instellingen.
+Technisch: applyNewAccountDefaults in app.js, eenmalig na de registratie in verifyAccess. firestore.rules niet gewijzigd (blijft v9.36).
+
 ## v9.45 - Uitnodiging direct via Gmail van de beheerder
 Versie 9.45: op de computer opent de knop 📧 Verstuur uitnodiging in Beheer nu direct Gmail van zandtkasteel@gmail.com, met ontvanger, onderwerp en tekst ingevuld. De beheerder klikt zelf op Verzenden. Op een telefoon of tablet opent de mail-app.
 Technisch: #mailInvite in app.js opent op de computer een Gmail-opstellink via accounts.google.com/AccountChooser (gmailComposeUrl); op touch-apparaten blijft het mailto, omdat Gmail-opstellinks daar niet werken. firestore.rules niet gewijzigd (blijft v9.36).

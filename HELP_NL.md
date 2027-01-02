@@ -1,3 +1,6 @@
+### v9.46
+Versie 9.46: nieuwe accounts starten met vaste standaardinstellingen: 10 vragen, automatisch doorgaan op Nooit, automatische Spaanse uitspraak aan, alle leerniveaus en deelname aan de weekcompetitie aan. Bestaande gebruikers houden hun eigen instellingen. Alles blijft aan te passen in Instellingen.
+
 ### v9.45
 Versie 9.45: op de computer opent de knop 📧 Verstuur uitnodiging in Beheer nu direct Gmail van zandtkasteel@gmail.com, met ontvanger, onderwerp en tekst ingevuld. De beheerder klikt zelf op Verzenden. Op een telefoon of tablet opent de mail-app.
 
