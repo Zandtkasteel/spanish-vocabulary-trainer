@@ -2,9 +2,9 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,sendEmailVerification,updateProfile} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,getDoc,setDoc,updateDoc,collection,getDocs,writeBatch,serverTimestamp,onSnapshot,runTransaction,deleteDoc,increment,deleteField,getCountFromServer,getDocsFromServer} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import {firebaseConfig} from './firebase-config.js';
-import {deleteUserButton,refreshRequestHistory} from './admin-delete-user.js?v=9.45';
-import {speak} from './speech.js?v=9.45';
-import {watchVocabulary,unpack,packRef,packData,wordId,dbUnavailable,dbErrorText,PACKS} from './vocabulary-pack.js?v=9.45';
+import {deleteUserButton,refreshRequestHistory} from './admin-delete-user.js?v=9.46';
+import {speak} from './speech.js?v=9.46';
+import {watchVocabulary,unpack,packRef,packData,wordId,dbUnavailable,dbErrorText,PACKS} from './vocabulary-pack.js?v=9.46';
 // v8.94: altijd Google-accountkeuze tonen, zodat wisselen van account na uitloggen kan
 const googleProvider=()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return p;};
 const $=id=>document.getElementById(id),OWNER='zandtkasteel@gmail.com',CATS=['Woorden','Werkwoorden','Onregelmatige werkwoorden','Vervoegingen regelmatig','Vervoegingen onregelmatig','Getallen','Kloktijden','Jaardagen'];
@@ -28,7 +28,7 @@ let lastWeeklyWrite=0;
 async function recordNewProgress(ok){if(!me||!allowed)return;
  const day=isoDay(),key='spaans-goal-'+me.uid+'-'+day;
  try{localStorage.setItem(key,String(Math.min(10000,todayCount()+1)));}catch(_){}updateGoal();
- // Weekly XP is intentionally opt-in and only counts correct answers.
+ // Weekly XP only counts when participation is on (v9.46: on by default for new accounts) and for correct answers.
  if(!ok||localStorage.getItem('spaans-weekly-optin-'+me.uid)!=='yes')return;
  // v8.82: Firestore staat hooguit +10 XP per 2 seconden toe.
  if(Date.now()-lastWeeklyWrite<2500)return;lastWeeklyWrite=Date.now();
@@ -90,7 +90,7 @@ function stop(){practiceVariant=null;if(timer&&timer!=='saving')clearTimeout(tim
 function resetUI(){allowed=false;me=null;prefsReady=false;clearTimeout(prefsTimer);words=[];scores.clear();stop();rememberAnswer('');$('practice').hidden=true;$('adminSection').hidden=true;$('adminBtn').hidden=true;$('adminCompetitionReset').hidden=true;setStatusText('account','Niet ingelogd');if(streakUnsub)streakUnsub();streakUnsub=null;streakData=null;if(progressUnsub)progressUnsub();progressUnsub=null;progressWeeks={};setStatusText('dailyStreak','🔥 Leerreeks: nog geen oefendagen');if(unsubWords)unsubWords();if(unsubScores)unsubScores();unsubWords=unsubScores=null;if(accessTimer)clearInterval(accessTimer);accessEvent('reset',null);}
 /* v9.22: toegangsstatus voor access-requests.js (toegang aanvragen / goedkeuren door beheerder). */
 function accessEvent(state,u){window.spaansAccessState={state,uid:u?.uid||'',email:(u?.email||'').toLowerCase(),name:u?.displayName||''};document.dispatchEvent(new CustomEvent('spaans-access',{detail:{state,uid:u?.uid||'',email:(u?.email||'').toLowerCase(),name:u?.displayName||''}}));}
-async function verifyAccess(u){let ref=doc(db,'users',u.uid),user=await getDoc(ref);if(!user.exists()){if(u.email.toLowerCase()!==OWNER){let inv=await getDoc(doc(db,'invites',u.email.toLowerCase()));if(!inv.exists()||inv.data().status!=='invited'){accessEvent('not-invited',u);throw Error('Je hebt nog geen toegang tot de app.');}}const reg=writeBatch(db);reg.set(ref,{email:u.email.toLowerCase(),status:'active',createdAt:serverTimestamp()});if(u.email.toLowerCase()!==OWNER)reg.update(doc(db,'invites',u.email.toLowerCase()),{status:'accepted',uid:u.uid});await reg.commit();if(u.email.toLowerCase()!==OWNER){try{localStorage.setItem('spaans-install-after-approval','1');}catch(e){}}user=await getDoc(ref);}if(user.data().status!=='active'){accessEvent('blocked',u);throw Error('Dit account is geblokkeerd of verwijderd.');}allowed=true;accessEvent('ok',u);}
+async function verifyAccess(u){let ref=doc(db,'users',u.uid),user=await getDoc(ref);if(!user.exists()){if(u.email.toLowerCase()!==OWNER){let inv=await getDoc(doc(db,'invites',u.email.toLowerCase()));if(!inv.exists()||inv.data().status!=='invited'){accessEvent('not-invited',u);throw Error('Je hebt nog geen toegang tot de app.');}}const reg=writeBatch(db);reg.set(ref,{email:u.email.toLowerCase(),status:'active',createdAt:serverTimestamp()});if(u.email.toLowerCase()!==OWNER)reg.update(doc(db,'invites',u.email.toLowerCase()),{status:'accepted',uid:u.uid});await reg.commit();if(u.email.toLowerCase()!==OWNER){try{localStorage.setItem('spaans-install-after-approval','1');}catch(e){}applyNewAccountDefaults(u);}user=await getDoc(ref);}if(user.data().status!=='active'){accessEvent('blocked',u);throw Error('Dit account is geblokkeerd of verwijderd.');}allowed=true;accessEvent('ok',u);}
 function listen(){streakUnsub=onSnapshot(doc(db,'users',me.uid,'activity','daily'),d=>{streakData=d.exists()?d.data():null;renderStreak();},e=>status('Leerreeks ophalen mislukt: '+e.message));progressUnsub=onSnapshot(doc(db,'users',me.uid,'activity','progress'),d=>{progressWeeks=d.exists()&&d.data().weeks&&typeof d.data().weeks==='object'?d.data().weeks:{};pruneProgressWeeks();refreshVisibleDashboard();},e=>console.warn('Weekvoortgang ophalen mislukt',e));unsubWords=watchVocabulary(db,{onWords:list=>{words=list;window.dispatchEvent(new CustomEvent('spanishVocabularyUpdated',{detail:words}));renderSubcategories();$('vocabCountNumber').textContent=String(words.length);$('vocabCountHeader').hidden=false;refreshVisibleDashboard();},onMissing:list=>{if(adminOnly())void savePacks(list).catch(e=>console.warn('Woordpakketten aanmaken mislukt:',e.message));},onError:e=>status('Woorden ophalen mislukt: '+dbErrorText(e))});unsubScores=onSnapshot(collection(db,'users',me.uid,'scores'),s=>{scores=new Map(s.docs.map(d=>[d.id,d.data()]));refreshVisibleDashboard();},e=>status('Scores ophalen mislukt: '+e.message));}
 const displayUsername=name=>String(name||'');
 /* v9.25: na klikken op de bevestigingslink blijft de open app 'onbevestigd' tot opnieuw inloggen.
@@ -317,7 +317,7 @@ $('listenQuestion').onclick=()=>{if(session?.mode==='listening'&&current)speak(c
 $('exerciseMode').onchange=()=>{stop();syncModeChoices();};
 $('start').onclick=()=>{const mode=$('exerciseMode').value;
  // Oefenmodi die een eigen scherm of start hebben: niveautoetsen, dagelijkse uitdaging, fouten oefenen.
- if(mode==='levelTests'){if(session)stop();location.href='./tests.html?v=9.45';return;}
+ if(mode==='levelTests'){if(session)stop();location.href='./tests.html?v=9.46';return;}
  if(mode==='daily'){$('dailyChallenge').click();return;}
  if(mode==='mistakes'){$('practiceMistakes').click();return;}
  if(mode==='conversation'){if(session)stop();window.dispatchEvent(new Event('startSpanishConversation'));return;}start(mode==='exam');};$('stop').onclick=stop;$('filter').onchange=stop;
@@ -449,14 +449,14 @@ document.addEventListener('spaans-user-deleted',()=>{void refreshAdmin();window.
 $('inviteForm').onsubmit=async e=>{e.preventDefault();if(!adminOnly())return;let email=$('inviteEmail').value.trim().toLowerCase();try{await setDoc(doc(db,'invites',email),{status:'invited',invitedAt:serverTimestamp()});$('mailInvite').dataset.recipient=email;$('mailInvite').disabled=false;const invitation=window.spaansInvitation(email);$('inviteText').value=invitation.text;$('inviteText').dataset.subject=invitation.subject;await refreshAdmin();}catch(err){adminStatus(err.message);}};
 
 $('inviteEmail').addEventListener('input',()=>{$('mailInvite').disabled=true;delete $('mailInvite').dataset.recipient;});
-// v9.45: via de accountkeuze van Google, zodat Gmail altijd het account van de beheerder opent (niet ingelogd: eerst inloggen, daarna het bericht).
+// v9.46: via de accountkeuze van Google, zodat Gmail altijd het account van de beheerder opent (niet ingelogd: eerst inloggen, daarna het bericht).
 const gmailComposeUrl=(to,subject,body)=>{const e=encodeURIComponent,compose='https://mail.google.com/mail/u/?authuser='+e(OWNER)+'&view=cm&fs=1&tf=cm&to='+e(to)+'&su='+e(subject)+'&body='+e(body);return 'https://accounts.google.com/AccountChooser?Email='+e(OWNER)+'&continue='+e(compose);};
 $('mailInvite').addEventListener('click',()=>{
  const recipient=$('mailInvite').dataset.recipient;
  const body=$('inviteText').value.trim();
  if(!recipient||!body||!recipient.includes('@')){adminStatus('Maak eerst een uitnodiging aan met Uitnodigen.');return;}
  const subject=$('inviteText').dataset.subject||'Uitnodiging Spaanse Woordentrainer A1/A2';
- // v9.45: op de computer direct Gmail van de beheerder; op telefoon/tablet werkt zo'n Gmail-link niet, daar de mail-app.
+ // v9.46: op de computer direct Gmail van de beheerder; op telefoon/tablet werkt zo'n Gmail-link niet, daar de mail-app.
  const touch=/Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  if(touch){
   window.location.href='mailto:'+encodeURIComponent(recipient)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
@@ -591,6 +591,23 @@ const rawSetItem=Storage.prototype.setItem;
 function prefKey(name,uid){return PREF_KEYS[name].replace('{uid}',uid||'');}
 function prefNameOf(key){for(const n in PREF_KEYS){const k=PREF_KEYS[n];if(!k.includes('{uid}')){if(k===key)return n;}else if(me&&me.uid&&prefKey(n,me.uid)===key)return n;}return null;}
 Storage.prototype.setItem=function(k,v){let prev=null;try{prev=this.getItem(k);}catch(_){}rawSetItem.call(this,k,v);try{if(this!==window.localStorage||prefsApplying||prev===String(v))return;if(!prefNameOf(k))return;if(!me||!prefsReady){if(prev!==null)rawSetItem.call(this,PREF_PENDING,'1');return;}clearTimeout(prefsTimer);prefsTimer=setTimeout(saveUserPrefs,1500);}catch(_){}};
+// v9.46: standaardinstellingen voor een nieuw account, eenmalig direct na de registratie in verifyAccess.
+// Bestaande gebruikers houden hun eigen instellingen. loadUserPrefs bewaart deze waarden daarna in Firestore.
+// Op een gedeeld apparaat vervangen ze zo ook de keuzes van de vorige gebruiker.
+function applyNewAccountDefaults(u){
+ prefsApplying=true;
+ try{
+  const fire=(el,type)=>el?.dispatchEvent(new Event(type,{bubbles:true}));
+  const count=$('limit'),delay=$('autoAdvanceSeconds'),never=$('disableAutoAdvance'),speak=$('speak');
+  if(count){count.value='10';fire(count,'confirmed-setting');}
+  if(delay){delay.value='3';fire(delay,'confirmed-setting');}/* wachttijd zodra iemand Nooit uitzet */
+  if(never){never.checked=true;fire(never,'change');}
+  if(speak){speak.checked=true;fire(speak,'change');}
+  localStorage.setItem(prefKey('level',u.uid),'all');
+  localStorage.setItem(prefKey('weekly',u.uid),'yes');
+ }catch(e){console.warn('Standaardinstellingen niet toegepast',e);}
+ finally{prefsApplying=false;}
+}
 async function saveUserPrefs(){if(!me||!allowed||!prefsReady)return;const s={};for(const n in PREF_KEYS){let v=null;try{v=localStorage.getItem(prefKey(n,me.uid));}catch(_){}if(typeof v==='string'&&v.length<=600)s[n]=v;}try{await setDoc(doc(db,'users',me.uid,'prefs','app'),{s,updatedAt:serverTimestamp()});try{localStorage.removeItem(PREF_PENDING);}catch(_){}}catch(e){console.warn('Instellingen bewaren in Firestore mislukt',e);}}
 async function loadUserPrefs(u){prefsReady=false;let pending=false;try{pending=localStorage.getItem(PREF_PENDING)==='1';}catch(_){}try{const snap=await getDoc(doc(db,'users',u.uid,'prefs','app'));if(snap.exists()&&!pending){const s=snap.data().s||{};let reload=false;prefsApplying=true;try{for(const n in PREF_KEYS){const v=s[n];if(typeof v!=='string')continue;const key=prefKey(n,u.uid);if(localStorage.getItem(key)!==v){localStorage.setItem(key,v);if(!PREF_KEYS[n].includes('{uid}'))reload=true;}}}finally{prefsApplying=false;}
   // Algemene instellingen (taal, thema, aantal vragen...) worden bij het laden van de pagina gelezen: eenmalig herladen.

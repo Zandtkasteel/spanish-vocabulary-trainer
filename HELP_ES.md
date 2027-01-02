@@ -1,3 +1,6 @@
+### v9.46
+Versión 9.46: las cuentas nuevas empiezan con una configuración predeterminada: 10 preguntas, avance automático en Nunca, pronunciación automática en español activada, todos los niveles de aprendizaje y participación en la competición semanal activada. Los usuarios actuales conservan su propia configuración. Todo se puede cambiar en Configuración.
+
 ### v9.45
 Versión 9.45: en el ordenador, el botón 📧 Enviar invitación de Administración abre ahora directamente el Gmail de zandtkasteel@gmail.com, con el destinatario, el asunto y el texto ya rellenados. El administrador hace clic en Enviar. En un teléfono o una tableta se abre la aplicación de correo.
 

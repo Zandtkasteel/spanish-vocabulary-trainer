@@ -1,3 +1,6 @@
+### v9.46
+Version 9.46: new accounts start with fixed default settings: 10 questions, auto-advance set to Never, automatic Spanish pronunciation on, all learning levels and weekly competition participation on. Existing users keep their own settings. Everything can still be changed in Settings.
+
 ### v9.45
 Version 9.45: on a computer, the 📧 Send invitation button in Administration now opens Gmail for zandtkasteel@gmail.com directly, with the recipient, subject and text filled in. The administrator clicks Send. On a phone or tablet the mail app opens.
 
