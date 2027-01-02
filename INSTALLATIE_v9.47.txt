@@ -1,0 +1,19 @@
+Spaanse woordentrainer – versie 9.47
+====================================
+
+- Beheer > Gebruikers: "Verstuur uitnodiging" mailt de uitnodiging rechtstreeks vanuit zandtkasteel@gmail.com, op elk apparaat.
+- Bij Uitnodigingen staat of de mail is verstuurd of mislukt.
+- Gewijzigd: app.js, index.html (knop, handleiding, Over de app) en apps-script/Code.gs.
+- Help en README bijgewerkt. firestore.rules NIET gewijzigd (blijft v9.36).
+
+Eenmalig: nieuwe Code.gs plakken
+1. Open script.google.com als zandtkasteel@gmail.com en open het project met Code.gs.
+2. Open Code.gs, selecteer alles (Ctrl+A), plak de nieuwe Code.gs eroverheen en klik op Opslaan.
+   Dagrapport.gs en appsscript.json blijven zoals ze zijn.
+3. Kies bovenaan de functie checkAccessRequests en klik op Uitvoeren.
+   Verwacht: "Uitvoering voltooid", zonder foutmelding. De bestaande trigger van 5 minuten blijft werken.
+Zolang dit niet is gedaan, opent de knop Gmail of je mail-app, met een melding.
+
+Controleren
+1. Beheer > Gebruikers: vul een eigen tweede e-mailadres in zonder account en klik op Verstuur uitnodiging.
+2. Binnen ongeveer 5 minuten staat er "verstuurd" bij Uitnodigingen en is de mail binnen.

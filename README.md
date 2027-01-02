@@ -1,3 +1,7 @@
+## v9.47 - Uitnodigingen rechtstreeks gemaild
+Versie 9.47: de knop 📧 Verstuur uitnodiging in Beheer verstuurt de uitnodiging nu rechtstreeks vanuit zandtkasteel@gmail.com, ook vanaf een telefoon. De mail vertrekt binnen ongeveer 5 minuten en bij Uitnodigingen staat of hij is verstuurd of mislukt.
+Technisch: app.js zet mailStatus 'queued' met onderwerp en tekst op invites/{e-mail}; apps-script/Code.gs (zelf plakken in Apps Script) verstuurt de mail en schrijft 'sent' of 'failed' terug. Het script meldt zich in settings/mailer; is dat ouder dan een uur, dan valt de knop terug op Gmail of de mail-app. Oude uitnodigingen hebben geen mailStatus en worden nooit gemaild. firestore.rules niet gewijzigd (blijft v9.36).
+
 ## v9.45 - Uitnodiging direct via Gmail van de beheerder
 Versie 9.45: op de computer opent de knop 📧 Verstuur uitnodiging in Beheer nu direct Gmail van zandtkasteel@gmail.com, met ontvanger, onderwerp en tekst ingevuld. De beheerder klikt zelf op Verzenden. Op een telefoon of tablet opent de mail-app.
 Technisch: #mailInvite in app.js opent op de computer een Gmail-opstellink via accounts.google.com/AccountChooser (gmailComposeUrl); op touch-apparaten blijft het mailto, omdat Gmail-opstellinks daar niet werken. firestore.rules niet gewijzigd (blijft v9.36).

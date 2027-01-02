@@ -1,3 +1,6 @@
+### v9.47
+Versie 9.47: de knop 📧 Verstuur uitnodiging in Beheer verstuurt de uitnodiging nu rechtstreeks vanuit zandtkasteel@gmail.com, ook vanaf een telefoon. De mail vertrekt binnen ongeveer 5 minuten en bij Uitnodigingen staat of hij is verstuurd of mislukt.
+
 ### v9.45
 Versie 9.45: op de computer opent de knop 📧 Verstuur uitnodiging in Beheer nu direct Gmail van zandtkasteel@gmail.com, met ontvanger, onderwerp en tekst ingevuld. De beheerder klikt zelf op Verzenden. Op een telefoon of tablet opent de mail-app.
 
